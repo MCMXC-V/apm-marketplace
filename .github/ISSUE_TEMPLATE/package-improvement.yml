@@ -1,0 +1,76 @@
+name: Package improvement
+description: Propose an improvement to one delivery package, usually from its own reflection after a run.
+title: "[<package-name>] "
+labels: ["package-improvement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for improvements to a single package. Packages may draft these
+        proposals, but a human must review and file them. Do not paste secrets.
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: Directory name under packages/
+      placeholder: alice-delivery-pack
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: Run
+      description: Work item, island-hopper starting commit, and run ID
+      placeholder: TRIP-001 at abc1234, run 20261130T142501Z
+    validations:
+      required: true
+  - type: textarea
+    id: struggle
+    attributes:
+      label: What the package struggled with
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence from the run
+      description: Report lines, log excerpts, commands or files that show the problem
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected improved behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: regression
+    attributes:
+      label: Possible regression test
+      description: A test or fixture that would catch this if it came back
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source of this proposal
+      options:
+        - Drafted by the package's own reflection, reviewed by a human
+        - Written by the package owner
+        - Written by a reviewer
+    validations:
+      required: true

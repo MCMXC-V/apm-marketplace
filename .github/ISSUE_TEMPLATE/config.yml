@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/calum-tomeny-epam/apm-marketplace/security/advisories/new
+    about: Do not open public issues for vulnerabilities, leaked credentials or malicious packages.

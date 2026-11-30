@@ -1,0 +1,15 @@
+{
+  "name": "apm-marketplace",
+  "owner": {
+    "name": "EPAM Cyprus AI Exercise Maintainers",
+    "url": "https://github.com/calum-tomeny-epam/apm-marketplace"
+  },
+  "plugins": [
+    {
+      "name": "example-delivery-pack",
+      "description": "STRUCTURAL EXAMPLE ONLY: shows APM packaging, skill discovery, argument handling and the report location. It does not deliver work items.",
+      "version": "0.1.0",
+      "source": "./packages/example-delivery-pack"
+    }
+  ]
+}

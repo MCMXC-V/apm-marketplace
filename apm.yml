@@ -1,0 +1,30 @@
+name: apm-marketplace
+version: 0.1.0
+description: >-
+  Multi-contributor APM marketplace for the EPAM Cyprus AI-development
+  exercise. Each package provides its own /deliver-item skill for the
+  island-hopper React application.
+author: EPAM Cyprus AI Exercise Maintainers
+license: MIT
+marketplace:
+  owner:
+    name: EPAM Cyprus AI Exercise Maintainers
+    url: https://github.com/calum-tomeny-epam/apm-marketplace
+
+  # Every participant releases on their own schedule, so package versions are
+  # independent of the marketplace version. Checked by `apm pack --check-versions`.
+  versioning:
+    strategy: per_package
+
+  # Generated artifact: .claude-plugin/marketplace.json (commit it; CI runs
+  # `apm pack --check-clean` to catch a stale copy).
+  outputs:
+    claude: {}
+
+  # GENERATED SECTION. Do not edit by hand: run `make sync` (scripts/sync_marketplace.py),
+  # which calls `apm marketplace package add|set|remove` for every
+  # directory under packages/ except _template.
+  packages:
+  - name: example-delivery-pack
+    source: ./packages/example-delivery-pack
+    version: 0.1.0

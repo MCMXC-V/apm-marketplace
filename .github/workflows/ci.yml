@@ -1,0 +1,177 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Pull requests from forks run untrusted package content: read-only token,
+# no secrets, and no pull_request_target.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  APM_LOG_LEVEL: WARNING
+
+jobs:
+  repository:
+    name: repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install pinned tooling (APM CLI and PyYAML)
+        run: |
+          python -m pip install -r requirements-dev.txt
+          apm --version
+      - name: Validate YAML and JSON
+        run: make yaml
+      - name: Detect committed secrets
+        run: make secrets
+      - name: Validate every package (template, example, participants)
+        run: python scripts/validate_pack.py --all
+      - name: Marketplace metadata and stale generated artifacts
+        run: make marketplace-check
+      - name: Unit tests for scripts
+        run: make test
+
+  scripts-python38:
+    name: scripts on Python 3.8
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.8"
+      - name: Install PyYAML only (APM itself needs Python 3.11+)
+        run: python -m pip install PyYAML==6.0.2
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+  changes:
+    name: detect changed packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      packages: ${{ steps.detect.outputs.packages }}
+      base: ${{ steps.detect.outputs.base }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: python -m pip install PyYAML==6.0.2
+      - id: detect
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            base="$PR_BASE"
+          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            base="$PUSH_BEFORE"
+          else
+            base=""   # first push or manual run: treat every package as changed
+          fi
+          if [ -n "$base" ]; then
+            packages="$(python scripts/changed_packs.py --base "$base" --json --existing-only)"
+          else
+            packages="$(python scripts/changed_packs.py --all --json)"
+          fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+          echo "Changed packages: $packages"
+
+  boundaries:
+    name: package boundaries
+    if: github.event_name == 'pull_request'
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Check that the change respects package ownership
+        env:
+          BASE: ${{ needs.changes.outputs.base }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python scripts/check_boundaries.py --base "$BASE" --author "$AUTHOR"
+
+  package:
+    name: package ${{ matrix.package }}
+    needs: changes
+    if: needs.changes.outputs.packages != '[]' && needs.changes.outputs.packages != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.changes.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install pinned tooling
+        run: python -m pip install -r requirements-dev.txt
+      - name: Validate package (submission mode for participant packages)
+        env:
+          PACK: ${{ matrix.package }}
+        run: |
+          case "$PACK" in
+            _template|example-delivery-pack) python scripts/validate_pack.py "$PACK" ;;
+            *) python scripts/validate_pack.py "$PACK" --submission ;;
+          esac
+      - name: Clean-consumer install and /deliver-item discovery
+        if: matrix.package != '_template'
+        env:
+          PACK: ${{ matrix.package }}
+        run: bash scripts/test-install.sh "$PACK"
+      - name: Package's own smoke test
+        if: matrix.package != '_template'
+        env:
+          PACK: ${{ matrix.package }}
+        run: bash "packages/$PACK/tests/smoke-install.sh"
+
+  scaffold:
+    name: scaffold, validate and install a throwaway package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install pinned tooling
+        run: python -m pip install -r requirements-dev.txt
+      - name: create-pack -> sync -> validate -> marketplace-check -> test-install
+        run: make scaffold-smoke

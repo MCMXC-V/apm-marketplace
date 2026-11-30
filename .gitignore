@@ -1,0 +1,22 @@
+# APM install outputs (never commit installed dependencies into the marketplace)
+apm_modules/
+.apm-local/
+build/
+
+# Evidence belongs in island-hopper runs and pull-request descriptions, not here
+.verification/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env
+.env.*

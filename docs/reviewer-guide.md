@@ -52,6 +52,17 @@ claude
 # > /deliver-item TRIP-001
 ```
 
+Either form records the dependency pinned to the commit in `apm.yml`
+(`calum-tomeny-epam/apm-marketplace/packages/<pack>#<sha>`). If the
+marketplace was registered without `--ref`, pin per install instead:
+
+```bash
+apm install "$PACK@apm-marketplace#$MKT_SHA" --target claude
+```
+
+Without either, APM warns that the dependency is unpinned (the lockfile still
+records the resolved commit).
+
 Alternative without the marketplace registration, from a local clone of this
 repository checked out at `$MKT_SHA`:
 

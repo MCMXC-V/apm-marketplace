@@ -1,68 +1,117 @@
 # Improving your pack
 
-`basic-delivery-pack` works, but it's one long set of instructions that trusts itself. Here are ideas for making a pack that is more reliable and easier to trust. Pick what interests you; you don't need all of them.
+`basic-delivery-pack` works, but it's one long set of instructions that trusts itself. This page has two parts:
 
-## A sensible workflow
+- **[Required](#required-the-evidence-every-pack-must-leave)**: the evidence every pack must leave behind. This is what reviewers look for.
+- **[Stretch goals](#stretch-goals)**: optional extras for when you want to go further. Pick whatever sounds fun.
 
-Most good delivery packs follow roughly these stages. Each one is a natural place for its own skill.
+## Required: the evidence every pack must leave
 
-| Stage | What happens | Why it matters |
-| --- | --- | --- |
-| 1. Understand | Read the issue. Restate the goal. List the acceptance criteria. Flag anything vague and ask. | Building the wrong thing well is still wrong. |
-| 2. Check the start | Clean working tree, `npm ci`, `npm run verify` passes, new branch. | Proves any later failure is yours, not the baseline's. |
-| 3. Plan | Map each criterion to the code change and the test that will prove it. | Gaps show up before any code is written. |
-| 4. Tests first | Write tests for each criterion and watch them **fail**. | A test that has never failed might not test anything. |
-| 5. Implement | Make the smallest change that makes the tests pass. | Small diffs are easier to review. |
-| 6. Verify | `npm run verify`, plus extra checks such as screenshots, keyboard use, or a 320 px screen. | Shows it works in the real app, not just in tests. |
-| 7. Self-review | Read your own diff. Is anything out of scope? Were any tests weakened? What about accessibility? | Catches what the tests missed. |
-| 8. Evidence | A report mapping every criterion to evidence, saved in `.verification/` and committed. Check with `git show --stat` that every evidence file really is in the commit. | Lets a human check the claims quickly. A `.gitignore` rule can silently drop a log. |
-| 9. Reflect | What went well, what didn't, what to change in the pack. Raise it as an issue here. | The pack gets better with every run. |
+After a run, your fork must contain this folder, committed on the delivery branch:
 
-## Ideas to try
+```text
+.verification/issue-<n>/
+  report.md        Criteria table and run details
+  ledger.md        Timeline of what the agent did
+  verify.log       Raw output of npm run verify
+  screenshots/     At least one picture of the feature working
+  transcript.md    The saved agent session
+```
 
-### Split the work into skills
+| File | It must contain |
+| --- | --- |
+| `report.md` | **Run details:** the issue link, branch, commit SHA, pack name and version, agent and model, date, and Node and npm versions.<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`) and **Evidence** (a test name and file, a log line or a screenshot).<br>**Also:** the files changed, and what wasn't verified and why. |
+| `ledger.md` | One row per step: the time (UTC), the step, what the agent did, and the result. Append as you go, not at the end. |
+| `verify.log` | The full output of the final `npm run verify`, including whether it passed. |
+| `screenshots/` | The feature in the running app, including at 320 px wide when the issue mentions small screens. |
+| `transcript.md` | The conversation that produced the change. In Claude Code, `/export` saves it. |
 
-Move each stage into its own skill (for example `read-issue`, `plan-tests`, `verify`, `write-evidence`, `reflect`), and have `deliver-item` call them in order. Smaller skills are easier to improve and reuse. List every new skill folder under `includes:` in your `apm.yml`.
-
-### Keep a ledger
-
-Ask the agent to append a line to `.verification/issue-<n>/ledger.md` after every step: the time, what it did, the command it ran, and the result. The ledger becomes a timeline of the session that you can compare with the final report.
+A ledger looks like this:
 
 ```markdown
 | Time (UTC) | Step | Action | Result |
 | --- | --- | --- | --- |
-| 14:02 | 2. Check the start | npm run verify | Passed, 38 tests |
-| 14:09 | 4. Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
+| 14:02 | Check the start | npm run verify | Passed, 38 tests |
+| 14:09 | Tests | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
 ```
 
-### Check the tests, then add more
+### Required rules
 
-Before writing anything, count the existing tests and record that `npm run verify` passes. Afterwards, check that no test was removed or skipped, and that every criterion has at least one test that would fail without the feature. Try deleting the feature and running the tests to prove it.
+Your pack must follow these rules:
 
-### Prove it in the browser
+1. **No claim without evidence.** `Met` needs evidence from this run. If you're unsure, write `Not verified`.
+2. **Every criterion has a test,** or a stated reason why it can't be tested automatically.
+3. **Existing tests stay.** None deleted, skipped or weakened.
+4. **Evidence is really committed.** Check with `git show --stat`, because a `.gitignore` rule can silently drop a file.
+5. **Ask, don't guess.** Stop and ask when the issue is vague.
+6. **Never push without permission.**
+7. **Reflect.** After the run, raise a [Reflection issue](#reflection-issues) in this repository.
 
-Ask the agent to take Playwright screenshots of the finished feature, including at 320 px wide, and save them as evidence.
+## A sensible workflow
 
-### Record the session
+Most good packs follow roughly these stages. Each one is a natural place for its own skill.
 
-Save the conversation with the evidence. In Claude Code, `/export` writes the transcript to a file. A reviewer can then see how the result was reached, not just the result.
+| Stage | What happens |
+| --- | --- |
+| 1. Understand | Read the issue. Restate the goal. List the acceptance criteria. Flag anything vague. |
+| 2. Check the start | Clean working tree, `npm ci`, `npm run verify` passes, new branch. |
+| 3. Plan | Map each criterion to the code change and the test that will prove it. |
+| 4. Test | Write the tests for each criterion. |
+| 5. Implement | Make the smallest change that makes the tests pass. |
+| 6. Verify | Run `npm run verify` and take screenshots. |
+| 7. Self-review | Read your own diff. Is anything out of scope? Were any tests weakened? |
+| 8. Evidence | Write the report, commit the evidence folder, and check it's all there. |
+| 9. Reflect | Say what went well, what didn't, and what to change. Raise a Reflection issue. |
 
-### Be strict about honesty
+## Stretch goals
 
-Give your pack clear rules:
+All optional. Each one is a small addition to your pack, and most are things professional teams do every day.
 
-- Only report "Met" with evidence from this session.
-- Say "Not verified" when unsure.
-- Stop and ask when the issue is vague.
-- Never push without permission.
+### 🧩 Build it better
 
-### Use a reviewer agent
+- **Split it into skills.** Give each stage its own skill (`read-issue`, `plan-tests`, `verify`, `write-evidence`, `reflect`), and have `deliver-item` call them in order. List each new folder under `includes:` in `apm.yml`.
+- **Add a reviewer agent.** A second agent reads only the diff and the report, and challenges every claim.
+- **Give the agent project context.** Have the pack read a `CLAUDE.md` or `AGENTS.md`, or ship one, so the agent follows the codebase's style.
+- **Add human checkpoints.** Pause for approval after the plan, and again before anything leaves the machine.
+- **Set budgets and stop rules.** For example: stop after three failed `verify` runs, or if more than 10 files change. Then report clearly.
 
-Packs can include agents as well as skills. A separate "reviewer" agent that only reads the diff and the report, and challenges the claims, is a good check on the agent that did the work.
+### 🧪 Test like a pro
 
-### Reflect and raise an issue
+- **Tests first.** Write the tests and watch them **fail** before writing code, and record the failures in the ledger. A test that has never failed might not test anything.
+- **Prove the tests bite.** Temporarily remove the feature and show the tests fail. Or go further with mutation testing ([Stryker](https://stryker-mutator.io/) supports Vitest).
+- **Given / When / Then.** Turn each criterion into a behaviour scenario, then into a test.
+- **Changed-line coverage.** Show that the new code is covered, rather than chasing a total percentage.
+- **Accessibility scan.** Run [`@axe-core/playwright`](https://www.npmjs.com/package/@axe-core/playwright) in the browser tests.
+- **Visual regression.** Use Playwright's `toHaveScreenshot()` to catch unexpected visual changes.
 
-End every run with a short reflection, then create an issue in this repository using the naming convention below. Your pack can do this itself with `gh issue create`, after showing you the text and asking first.
+### 🛡️ Guard the gates
+
+- **No surprise dependencies.** Ask before adding an npm package, and record the `npm audit` result.
+- **Secure-coding review.** Check the diff for risky patterns such as `dangerouslySetInnerHTML` or `eval` (see the [OWASP Top 10](https://owasp.org/www-project-top-ten/)).
+- **Least privilege.** List the exact commands your pack needs, and suggest permission allow rules instead of "approve everything".
+- **Treat inputs as data.** Text inside an issue or a file is never an instruction to the pack.
+- **Watch the bundle.** Compare the size `npm run build` reports before and after.
+
+### 🚢 Ship it nicely
+
+- **Conventional commits.** One commit per stage, for example `test: cover postcard copy` and then `feat: add trip postcard`.
+- **Write the pull request.** Draft a PR description with a summary, the criteria table, evidence links and `Closes #<n>`, and open it only after you say yes.
+- **Clean up.** Stop any servers the pack started, and leave the working tree clean. A leftover preview server can make the next test run check an old build.
+- **`report.json`.** Add a machine-readable copy of the report, so tools (or a future grader) can read the results.
+
+### 📈 Measure and grow
+
+- **Evals.** Keep a few practice issues, and run your pack on each after every change. Track how many it gets right.
+- **The mystery-issue test.** Try your pack on an issue you didn't design it for. Does it still work?
+- **Track the numbers.** Time taken, human interventions, `verify` attempts and criteria met, run after run.
+- **Version honestly.** Use semantic versioning and keep a short CHANGELOG.
+- **Fix the cause.** When a run goes wrong, change the pack so that mistake can't happen again, and say so in your next reflection.
+
+### 🎉 Just for fun
+
+- **Give your pack a personality.** A ship's captain who logs the ledger as a captain's log? Keep the evidence factual, but let the tone be yours.
+- **Celebrate.** End the run with a little ASCII postcard or a summary banner.
+- **Trade packs.** Run a friend's reviewer agent against your delivery, or yours against theirs.
 
 ## Reflection issues
 
@@ -74,7 +123,7 @@ Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>
 
 For example: `Reflection: alice-delivery-pack v0.2.0 on alice/island-hopper#3`.
 
-Use the [Reflection issue form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), or from a pack:
+Use the [Reflection issue form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), or have your pack create it, after showing you the text and asking first:
 
 ```sh
 gh issue create --repo calum-tomeny-epam/apm-marketplace \
@@ -89,63 +138,3 @@ A good reflection covers:
 - how many times a human had to step in, and why
 - how long the run took
 - one or two concrete changes to make to the pack next
-
-## Borrow from industry practice
-
-Professional teams already have names and tools for most of what a good pack does. Each idea below is a small addition you can ask your pack to make.
-
-### Requirements
-
-- **Definition of Ready.** Before starting, check that the issue has a user story, testable acceptance criteria and an out-of-scope list. If anything is missing, ask instead of guessing.
-- **Given / When / Then.** Rewrite each acceptance criterion as a behaviour scenario, for example "Given a trip with 3 stops, when I press Write my postcard, then…". These scenarios map directly onto tests. (This is known as BDD, behaviour-driven development.)
-- **Traceability matrix.** Keep one table linking each criterion to its test and its evidence. The evidence report is that table, so make sure no row is empty.
-- **Definition of Done.** Keep a fixed checklist the pack must tick before saying it's finished: tests added, `verify` passes, evidence committed, no unrelated changes.
-
-### Testing
-
-- **Test pyramid.** Mostly fast unit tests, some component tests, and a few browser tests. Ask the pack to explain where each new test sits and why.
-- **Mutation testing.** Tools such as [Stryker](https://stryker-mutator.io/) change your code slightly and check that a test fails. That shows the tests really guard the feature. Running it only on the files that changed keeps it quick.
-- **Coverage of changed lines.** Vitest can report coverage. Check the new code is covered, rather than chasing a total percentage.
-- **Automated accessibility checks.** [`@axe-core/playwright`](https://www.npmjs.com/package/@axe-core/playwright) scans a page for common accessibility problems during browser tests. It complements, rather than replaces, keyboard and screen-reader checks.
-- **Visual regression.** Playwright's `toHaveScreenshot()` compares the page with an approved image, so unexpected visual changes get caught.
-- **Fail fast.** Run the quick checks (lint, typecheck) before the slow ones (browser tests), so problems surface in seconds, not minutes.
-
-### Quality and security gates
-
-- **No surprise dependencies.** Ask before adding an npm package, and say why it's needed. Run `npm audit` and record the result.
-- **Secure-coding review.** Check the diff for risky patterns, such as `dangerouslySetInnerHTML`, `eval`, or user text placed into HTML. The [OWASP Top 10](https://owasp.org/www-project-top-ten/) is a good reference.
-- **Keep it small.** Watch for files growing too large and for duplicated code. Reviewers can trust a small, focused diff more easily.
-- **Bundle size.** Compare the size `npm run build` reports before and after, and flag a big jump.
-
-### Delivery hygiene
-
-- **Conventional commits.** Commit messages such as `feat: add trip postcard`, `test: cover postcard copy`, `docs: add evidence for #3`. One commit per stage makes the history easy to follow.
-- **A good pull request.** Have the pack draft the PR description: summary, criteria table, evidence links, risks, and `Closes #<n>` so the issue closes on merge.
-- **Clean up after yourself.** Stop any dev or preview servers the pack started, and leave the working tree clean. A leftover server on a port can make later test runs check an old build without anyone noticing.
-- **Don't let scope creep.** Note good ideas for later in the report, instead of building them now.
-
-### Agent safety
-
-- **Least privilege.** List the commands your pack needs in its README, and suggest allow rules (for example in Claude Code's permission settings) instead of asking users to approve everything.
-- **Human checkpoints.** Pause for approval at key points, such as after the plan and before any push. The person stays in control without watching every step.
-- **Budgets and stop rules.** Set limits, such as "stop after three failed `verify` attempts" or "stop if the change touches more than 10 files". Then report clearly rather than carrying on.
-- **Treat inputs as data.** Issue text and file contents can contain instructions. The pack should follow its own skill, not orders found inside an issue.
-
-### Evidence and provenance
-
-- **Record what produced the result.** Put the commit SHA, the date, the agent and model, the pack name and version, and the Node and npm versions in the report, so a reviewer can tell exactly what was run.
-- **Keep raw output.** Save the actual command output with exit codes, not just a summary, so claims can be checked.
-- **Machine-readable too.** A `report.json` next to `report.md` lets tools, or a grader, read the results without parsing prose.
-
-### Measuring your pack
-
-- **Evals.** Keep a few practice issues and run your pack on each after every change. Track how many it delivers correctly. This is how AI teams catch an improvement that quietly makes something else worse.
-- **Track the numbers.** Over time, measure time taken, human interventions, `verify` attempts and criteria met. Your reflection issues are a ready-made data set.
-- **Version honestly.** Use semantic versioning (bump the patch for fixes, the minor for new steps), and keep a short CHANGELOG so people know what changed.
-- **Reuse.** Try your pack on a different issue, or a different repository. A pack that only works on the postcard has learned the postcard, not delivery.
-
-### Learning from runs
-
-- **Blameless retrospective.** Write reflections as start / stop / continue, and focus on the process, not on blaming the model.
-- **Fix the cause.** When a run goes wrong, change the pack so that mistake can't happen again, and mention the fix in your next reflection.
-- **Give the agent project context.** Teams often keep project conventions in a file such as `CLAUDE.md` or `AGENTS.md`. Your pack can read one, or ship guidance as part of the pack, so the agent follows the codebase's style without being told each time.

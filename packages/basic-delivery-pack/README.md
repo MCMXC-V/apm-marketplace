@@ -34,4 +34,11 @@ Then start Claude Code and run `/deliver-item <issue-number>`.
 
 ## Known limits
 
-It's basic on purpose. It does everything in one long skill, keeps no ledger of what happened, doesn't write tests before the code, doesn't review its own diff, doesn't take screenshots, and doesn't reflect afterwards. See [Improving your pack](../../docs/improving-your-pack.md) for ideas.
+It's basic on purpose, and it does **not** meet all the [required evidence](../../docs/improving-your-pack.md#required-the-evidence-every-pack-must-leave). It writes `report.md` and `verify.log`, but:
+
+- the report has no run details (commit, pack version, agent, model)
+- there's no ledger, screenshots or transcript
+- it doesn't check that the evidence was committed
+- it doesn't raise a Reflection issue
+
+Adding those is the first step for your own pack. After that, try the [stretch goals](../../docs/improving-your-pack.md#stretch-goals).

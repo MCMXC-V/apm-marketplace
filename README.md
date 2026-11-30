@@ -97,7 +97,10 @@ After you edit the pack, run the same command again to pick up the changes. Then
 
 Run `/deliver-item <issue-number>`, check the result, and improve the pack. Repeat.
 
-The basic pack is basic on purpose. Ideas for making yours better are in **[Improving your pack](docs/improving-your-pack.md)**: a clear step-by-step workflow, separate skills, a ledger, writing tests first, browser evidence, recording the session, and reflecting at the end.
+**[Improving your pack](docs/improving-your-pack.md)** has two parts:
+
+- **Required:** the evidence every pack must leave behind (a report with run details, a ledger, the `verify` log, screenshots and the session transcript), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
+- **Stretch goals:** optional extras grouped by theme, from testing like a pro to giving your pack a personality.
 
 When you bump your pack's version in its `apm.yml`, update the marketplace too:
 

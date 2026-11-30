@@ -1,4 +1,3 @@
-# Tooling used by scripts/ and CI. Versions are pinned; bump deliberately.
-# APM CLI version recorded in docs/apm-version.md.
+# Tooling used by CI. Versions are pinned; bump deliberately.
+# APM CLI version recorded in README.md.
 apm-cli==0.36.1
-PyYAML==6.0.2

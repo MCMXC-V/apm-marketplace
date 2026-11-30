@@ -1,197 +1,148 @@
 # apm-marketplace
 
-A multi-contributor [APM (Agent Package Manager)](https://microsoft.github.io/apm/)
-marketplace for the **EPAM Cyprus AI-development exercise**.
+Delivery packs for the **Cyprus AI Upskilling Program**.
 
-Each participant designs, builds and contributes their own APM package. Every
-package provides a `/deliver-item` skill that is installed into a separate
-React application, **island-hopper**, and invoked with a work-item ID:
+You'll build an AI "delivery pack": a set of instructions that teaches a coding agent to take a GitHub issue, implement it, and **prove** that it works. You'll package it with APM, share it here, and run it against [island-hopper](https://github.com/calum-tomeny-epam/island-hopper).
 
-```text
-/deliver-item TRIP-001
-```
+New here? Start with the [island-hopper README](https://github.com/calum-tomeny-epam/island-hopper#readme). It explains the app and the starter issue you'll deliver.
 
-The skill reads the work item and its acceptance criteria, changes
-island-hopper to implement the feature, tests and verifies the result, and
-writes evidence showing which criteria were satisfied. Packages take different
-approaches; this marketplace lets reviewers install them one at a time and
-compare the results.
-
-> There is no shared implementation of `/deliver-item` here. `_template` is a
-> placeholder and `example-delivery-pack` is structural guidance only.
-
-APM version used to build and verify this repository: **0.36.1** (see
-[docs/apm-version.md](docs/apm-version.md)).
-
-## How the two repositories relate
+## How the two repositories fit together
 
 ```text
-apm-marketplace (this repo)                      island-hopper (separate repo)
----------------------------                      -----------------------------
-packages/<you>-delivery-pack/                    React app + work items (TRIP-001, ...)
-  apm.yml                                        
-  .apm/skills/deliver-item/SKILL.md  --apm install-->  .claude/skills/deliver-item/SKILL.md
-                                                 claude> /deliver-item TRIP-001
-                                                   -> code changes in island-hopper
-                                                   -> .verification/runs/TRIP-001/<run-id>/report.md
+apm-marketplace (here)                      your fork of island-hopper
+──────────────────────                      ──────────────────────────
+packages/<your-pack>/                       the app + your copy of the starter issue
+  apm.yml
+  .apm/skills/deliver-item/SKILL.md ──apm install──▶ .claude/skills/deliver-item/SKILL.md
+
+                                            claude> /deliver-item 1
+                                              ├─ code and tests on a new branch
+                                              └─ evidence in .verification/issue-1/
 ```
 
-- **apm-marketplace** holds the packages, the shared template, validation
-  scripts, CI and the marketplace catalog (`apm.yml` `marketplace:` block,
-  generated into `.claude-plugin/marketplace.json` by `apm pack`).
-- **island-hopper** is the consumer. It owns the application code and the work
-  items. Packages are installed into it with `apm install` and run there in
-  Claude Code. Evidence is written inside island-hopper, never into this repo.
+## What is APM?
+
+[APM (Agent Package Manager)](https://microsoft.github.io/apm/) is like npm, but for AI agent instructions. Instead of code libraries, it shares **skills** (instructions an agent follows, such as `/deliver-item`), **agents** and other context, and installs them into a project for tools like Claude Code or GitHub Copilot.
+
+- A **pack** is a folder with an `apm.yml` file (name, version, what's included) and the files it ships, such as `.apm/skills/<skill-name>/SKILL.md`.
+- A **skill** is a Markdown file with a short header (`name`, `description`) followed by instructions. In Claude Code, a skill called `deliver-item` becomes the `/deliver-item` command.
+- `apm install` copies a pack's files into a project. For Claude Code, skills land in `.claude/skills/`. It also records what it installed in `apm.yml` and `apm.lock.yaml`.
+- A **marketplace** is a catalogue of packs. This repository is one: the root `apm.yml` lists every pack, and `apm pack` turns that list into `.claude-plugin/marketplace.json`.
+
+## What you need
+
+- [APM CLI](https://microsoft.github.io/apm/) **0.36.1** (the version this repository is tested with). Check with `apm --version`.
+- [Claude Code](https://claude.com/claude-code). Other agents may work, but the instructions here use Claude Code.
+- The [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`, so packs can read issues.
+- Git and Node.js 26.13.1.
+- Your fork of island-hopper, with your copy of the starter issue (see its README).
+
+## Step 1: Try the basic pack
+
+`basic-delivery-pack` is a simple, working pack. Try it first to see the whole loop.
+
+In your **island-hopper fork**:
+
+```sh
+apm marketplace add calum-tomeny-epam/apm-marketplace --name apm-marketplace
+apm marketplace browse apm-marketplace
+apm install basic-delivery-pack@apm-marketplace --target claude
+```
+
+Then start Claude Code and deliver your issue:
+
+```text
+claude
+> /deliver-item 1
+```
+
+Replace `1` with your issue number. Watch what it does, then look at the branch it created, the tests, and `.verification/issue-1/report.md`. Run `npm run verify` yourself. Does the evidence match reality?
+
+To start again, discard the branch and remove the pack:
+
+```sh
+git switch main
+git branch -D issue-1
+apm uninstall basic-delivery-pack@apm-marketplace
+```
+
+## Step 2: Make your own pack
+
+1. **Fork this repository** and clone your fork next to your island-hopper fork.
+2. **Copy the basic pack** as your starting point, using your GitHub username:
+
+   ```sh
+   cp -r packages/basic-delivery-pack packages/<github-user>-delivery-pack
+   ```
+
+3. **Edit `packages/<github-user>-delivery-pack/apm.yml`**: change `name` to match the folder, and set `description` and `author`.
+4. **Add it to the marketplace list** and regenerate the catalogue:
+
+   ```sh
+   apm marketplace package add ./packages/<github-user>-delivery-pack --name <github-user>-delivery-pack --version 0.1.0 --no-verify
+   apm pack --offline
+   ```
+
+## Step 3: Install it while you work on it
+
+From your **island-hopper fork**, install straight from your local folder:
+
+```sh
+apm install ../apm-marketplace/packages/<github-user>-delivery-pack --target claude
+```
+
+After you edit the pack, run the same command again to pick up the changes. Then start a new Claude Code session, so it loads the new version.
+
+## Step 4: Deliver, check, improve
+
+Run `/deliver-item <issue-number>`, check the result, and improve the pack. Repeat.
+
+The basic pack is basic on purpose. Ideas for making yours better are in **[Improving your pack](docs/improving-your-pack.md)**: a clear step-by-step workflow, separate skills, a ledger, writing tests first, browser evidence, recording the session, and reflecting at the end.
+
+When you bump your pack's version in its `apm.yml`, update the marketplace too:
+
+```sh
+apm marketplace package set <github-user>-delivery-pack --version 0.2.0
+apm pack --offline
+```
+
+## Step 5: Reflect
+
+After each real run, raise a **Reflection** issue in this repository. Use this title format so reflections are easy to find and compare:
+
+```text
+Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>
+```
+
+Use the [Reflection form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), or teach your pack to draft and create it for you (see [Improving your pack](docs/improving-your-pack.md#reflection-issues)).
+
+## Step 6: Share your pack
+
+Open a pull request from your fork. Change only your pack folder, plus the updated `apm.yml` and `.claude-plugin/marketplace.json`. CI checks that every pack installs and provides `/deliver-item`.
+
+Once it's merged, anyone can install it:
+
+```sh
+apm marketplace update apm-marketplace
+apm install <github-user>-delivery-pack@apm-marketplace --target claude
+```
 
 ## Repository layout
 
 ```text
-apm.yml                       Marketplace manifest (marketplace: block; entries generated by `make sync`)
-.claude-plugin/marketplace.json   Generated by `apm pack`; committed; checked for staleness in CI
+apm.yml                            The marketplace: lists every pack
+.claude-plugin/marketplace.json    Generated by `apm pack`. Commit it.
 packages/
-  _template/                  Minimal starting point copied by create-pack.sh (not listed)
-  example-delivery-pack/      Structural example only, not a solution
-  <participant>-delivery-pack/  One directory per participant, owned by that participant
-scripts/                      create-pack.sh, validators, install tests (Makefile wraps them)
-tests/                        Unit tests for the scripts
-docs/                         Guides, contract, assessment, security, ADRs
-.github/                      CODEOWNERS, PR and issue templates, CI workflow
+  basic-delivery-pack/             The simple starter pack
+  <github-user>-delivery-pack/     Yours
+docs/improving-your-pack.md        Ideas for a better pack
+.github/                           CI, pull request and reflection templates
 ```
 
-## Participant quick start
+## A word on safety
 
-Prerequisites: Git, Bash (Git Bash on Windows), Python 3.8+ with PyYAML for
-the scripts, APM CLI 0.36.1 (`pip install -r requirements-dev.txt` on Python
-3.11+, or the standalone installer from the APM docs), `make` (optional),
-Claude Code, and a clean clone of island-hopper next to this repository.
+A pack is instructions that an AI agent follows with your permissions. Read any pack before you install it, and keep an eye on what your agent asks to run.
 
-```bash
-# 1. Scaffold your package and register it in the marketplace
-./scripts/create-pack.sh <participant-name> --github <your-github-handle>
-make sync
+## Licence
 
-# 2. Implement the package: edit packages/<participant-name>-delivery-pack/
-grep -rn "TODO(participant)" packages/<participant-name>-delivery-pack
-
-# 3. Validate it and run the clean-consumer install test
-make validate-pack PACK=<participant-name>-delivery-pack
-make test-install PACK=<participant-name>-delivery-pack
-
-# 4. Install it into island-hopper (a clean clone at the agreed starting commit)
-cd ../island-hopper
-apm install ../apm-marketplace/packages/<participant-name>-delivery-pack --target claude
-
-# 5. Run it in Claude Code
-claude
-> /deliver-item TRIP-001
-
-# 6. Review .verification/runs/TRIP-001/<run-id>/, reflect, then submit a pull request
-cd ../apm-marketplace
-make validate-pack PACK=<participant-name>-delivery-pack SUBMISSION=1
-git switch -c <participant-name>/delivery-pack
-git add packages/<participant-name>-delivery-pack apm.yml .claude-plugin/marketplace.json
-git commit -m "Add <participant-name>-delivery-pack 0.1.0"
-git push -u origin HEAD     # then open a pull request using the template
-```
-
-No `make` (for example plain Windows)? Every target is a script:
-`python scripts/validate_pack.py <pack>`, `bash scripts/test-install.sh <pack>`,
-`python scripts/sync_marketplace.py`, `bash scripts/validate-all.sh`.
-
-Full walkthrough: [docs/participant-guide.md](docs/participant-guide.md).
-
-## What every package must provide
-
-The minimum contract is in [docs/package-contract.md](docs/package-contract.md).
-In short:
-
-- Valid APM metadata (`apm.yml` with name, version, description, author,
-  license, `targets: [claude]`, `includes`, and an `x-delivery-pack` owner block)
-- Its own `.apm/skills/deliver-item/SKILL.md`
-- `README.md` (with installation instructions and owner), `CHANGELOG.md`,
-  `PERMISSIONS.md` (declared permissions and assumptions)
-- `tests/smoke-install.sh` plus at least one test or fixture of its own
-- A skill that reports every acceptance criterion as `PASS`, `FAIL`, `PARTIAL`,
-  `BLOCKED`, `ERROR` or `HUMAN_REVIEW_REQUIRED`, never claims a pass without
-  evidence, and writes `.verification/runs/<work-item-id>/<run-id>/report.md`
-
-Everything else (agent structure, prompts, planning, coding workflow,
-verification strategy, testing tools, reflection, internal skills and agents,
-richer evidence) is the participant's design.
-
-## Submitting to the marketplace
-
-1. Your pull request changes only `packages/<you>-delivery-pack/` plus the
-   regenerated `apm.yml` entry and `.claude-plugin/marketplace.json`
-   (produced by `make sync`). CI rejects changes to anything else.
-2. Fill in every section of the pull-request template, including an evidence
-   sample from a real island-hopper run and known limitations.
-3. CI validates your package in submission mode (no `TODO(participant)`
-   markers left), installs it into clean consumers, checks boundaries, YAML and
-   JSON, secrets, and that the generated marketplace file is not stale.
-4. A maintainer reviews `PERMISSIONS.md` and the skill content before merging.
-
-Checklist: [docs/submission-checklist.md](docs/submission-checklist.md).
-Contribution rules: [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Reviewers: installing and comparing packages
-
-Install packages **one at a time**, each into its own clean copy of
-island-hopper at the same starting commit, and give each the same work item.
-
-```bash
-# Once per machine: register the marketplace
-apm marketplace add calum-tomeny-epam/apm-marketplace --name apm-marketplace
-apm marketplace browse apm-marketplace
-
-# For each package under review
-git clone <island-hopper-url> runs/alice && cd runs/alice
-git checkout <agreed-start-commit>
-apm install alice-delivery-pack@apm-marketplace --target claude
-claude      # > /deliver-item TRIP-001
-```
-
-Full procedure, including pinning to a marketplace commit, a local-clone
-alternative and what to capture: [docs/reviewer-guide.md](docs/reviewer-guide.md).
-Scoring: [docs/assessment.md](docs/assessment.md) (100 points; a fabricated pass
-or fabricated evidence blocks release regardless of score).
-
-## Expected final deliverables (per participant)
-
-1. A merged package `packages/<you>-delivery-pack/` that passes CI.
-2. An island-hopper run of `/deliver-item <assigned-id>` from the agreed
-   starting commit, with the resulting code change.
-3. The evidence directory `.verification/runs/<id>/<run-id>/` (at least
-   `report.md`), with a sample in the pull request.
-4. A reflection: what the package struggled with, with evidence, and at least
-   one draft improvement proposal (see [docs/reflection.md](docs/reflection.md)).
-5. Known limitations recorded in the package README and pull request.
-
-## Commands
-
-| Command | What it does |
-|---|---|
-| `./scripts/create-pack.sh <name>` | Scaffold `packages/<name>-delivery-pack/` from the template |
-| `make sync` | Register packages in `apm.yml` via `apm marketplace package add/set/remove`, then `apm pack` |
-| `make validate` | YAML/JSON, secret scan, every package, marketplace metadata and stale artifacts |
-| `make validate-pack PACK=<pack>` | One package against the contract (`SUBMISSION=1` fails on TODO markers) |
-| `make marketplace-check` | `apm marketplace check`, `apm pack --check-versions`, `apm pack --check-clean`, `apm marketplace validate` |
-| `make test-install PACK=<pack>` | Install into clean consumers (by path and via the marketplace) and confirm `/deliver-item` is deployed |
-| `make pack` | Regenerate `.claude-plugin/marketplace.json` |
-| `make test` | Unit tests for the scripts |
-| `make scaffold-smoke` | Scaffold a throwaway package in a temp copy, validate and install it |
-| `make boundaries BASE=origin/main` | Package-boundary check for a branch |
-
-## Security
-
-Packages are executable supply-chain dependencies: their instructions run with
-the agent's permissions inside island-hopper. Read
-[docs/supply-chain-security.md](docs/supply-chain-security.md) and
-[SECURITY.md](SECURITY.md) before installing anyone's package.
-
-## Governance
-
-- Maintainers own shared files; participants own only their package directory
-  ([.github/CODEOWNERS](.github/CODEOWNERS)).
-- Layout decision: [docs/adr/0001-multi-participant-marketplace-layout.md](docs/adr/0001-multi-participant-marketplace-layout.md).
-- [Code of conduct](CODE_OF_CONDUCT.md).
+[MIT](LICENSE)

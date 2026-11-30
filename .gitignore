@@ -3,7 +3,7 @@ apm_modules/
 .apm-local/
 build/
 
-# Evidence belongs in island-hopper runs and pull-request descriptions, not here
+# Evidence belongs in island-hopper forks, not here
 .verification/
 
 # Python

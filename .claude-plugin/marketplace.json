@@ -1,15 +1,15 @@
 {
   "name": "apm-marketplace",
   "owner": {
-    "name": "EPAM Cyprus AI Exercise Maintainers",
+    "name": "Cyprus AI Upskilling Program",
     "url": "https://github.com/calum-tomeny-epam/apm-marketplace"
   },
   "plugins": [
     {
-      "name": "example-delivery-pack",
-      "description": "STRUCTURAL EXAMPLE ONLY: shows APM packaging, skill discovery, argument handling and the report location. It does not deliver work items.",
+      "name": "basic-delivery-pack",
+      "description": "A simple /deliver-item skill: reads a GitHub issue, implements it with tests, runs npm run verify and saves evidence.",
       "version": "0.1.0",
-      "source": "./packages/example-delivery-pack"
+      "source": "./packages/basic-delivery-pack"
     }
   ]
 }

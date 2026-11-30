@@ -6,8 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Pull requests from forks run untrusted package content: read-only token,
-# no secrets, and no pull_request_target.
+# Pull requests from forks run untrusted pack content: read-only token, no secrets.
 permissions:
   contents: read
 
@@ -15,163 +14,44 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  PYTHON_VERSION: "3.12"
-  PIP_DISABLE_PIP_VERSION_CHECK: "1"
-  APM_LOG_LEVEL: WARNING
-
 jobs:
-  repository:
-    name: repository checks
+  check:
+    name: marketplace and packs
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: Install pinned tooling (APM CLI and PyYAML)
+          python-version: "3.12"
+
+      - name: Install the APM CLI
         run: |
-          python -m pip install -r requirements-dev.txt
+          python -m pip install --disable-pip-version-check -r requirements-dev.txt
           apm --version
-      - name: Validate YAML and JSON
-        run: make yaml
-      - name: Detect committed secrets
-        run: make secrets
-      - name: Validate every package (template, example, participants)
-        run: python scripts/validate_pack.py --all
-      - name: Marketplace metadata and stale generated artifacts
-        run: make marketplace-check
-      - name: Unit tests for scripts
-        run: make test
 
-  scripts-python38:
-    name: scripts on Python 3.8
-    runs-on: ubuntu-22.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.8"
-      - name: Install PyYAML only (APM itself needs Python 3.11+)
-        run: python -m pip install PyYAML==6.0.2
-      - name: Unit tests
-        run: python -m unittest discover -s tests -v
+      - name: Every pack listed in apm.yml can be found
+        run: apm marketplace check --offline
 
-  changes:
-    name: detect changed packages
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      packages: ${{ steps.detect.outputs.packages }}
-      base: ${{ steps.detect.outputs.base }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - run: python -m pip install PyYAML==6.0.2
-      - id: detect
-        env:
-          EVENT: ${{ github.event_name }}
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
+      - name: .claude-plugin/marketplace.json is up to date (run `apm pack --offline` if this fails)
+        run: apm pack --check-clean --offline
+
+      - name: Every pack installs and provides /deliver-item
         run: |
-          if [ "$EVENT" = "pull_request" ]; then
-            base="$PR_BASE"
-          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
-            base="$PUSH_BEFORE"
-          else
-            base=""   # first push or manual run: treat every package as changed
-          fi
-          if [ -n "$base" ]; then
-            packages="$(python scripts/changed_packs.py --base "$base" --json --existing-only)"
-          else
-            packages="$(python scripts/changed_packs.py --all --json)"
-          fi
-          echo "base=$base" >> "$GITHUB_OUTPUT"
-          echo "packages=$packages" >> "$GITHUB_OUTPUT"
-          echo "Changed packages: $packages"
-
-  boundaries:
-    name: package boundaries
-    if: github.event_name == 'pull_request'
-    needs: changes
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - run: python -m pip install PyYAML==6.0.2
-      - name: Check that the change respects package ownership
-        env:
-          BASE: ${{ needs.changes.outputs.base }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: python scripts/check_boundaries.py --base "$BASE" --author "$AUTHOR"
-
-  package:
-    name: package ${{ matrix.package }}
-    needs: changes
-    if: needs.changes.outputs.packages != '[]' && needs.changes.outputs.packages != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        package: ${{ fromJSON(needs.changes.outputs.packages) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: Install pinned tooling
-        run: python -m pip install -r requirements-dev.txt
-      - name: Validate package (submission mode for participant packages)
-        env:
-          PACK: ${{ matrix.package }}
-        run: |
-          case "$PACK" in
-            _template|example-delivery-pack) python scripts/validate_pack.py "$PACK" ;;
-            *) python scripts/validate_pack.py "$PACK" --submission ;;
-          esac
-      - name: Clean-consumer install and /deliver-item discovery
-        if: matrix.package != '_template'
-        env:
-          PACK: ${{ matrix.package }}
-        run: bash scripts/test-install.sh "$PACK"
-      - name: Package's own smoke test
-        if: matrix.package != '_template'
-        env:
-          PACK: ${{ matrix.package }}
-        run: bash "packages/$PACK/tests/smoke-install.sh"
-
-  scaffold:
-    name: scaffold, validate and install a throwaway package
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: Install pinned tooling
-        run: python -m pip install -r requirements-dev.txt
-      - name: create-pack -> sync -> validate -> marketplace-check -> test-install
-        run: make scaffold-smoke
+          set -euo pipefail
+          export APM_HOME="$RUNNER_TEMP/apm-home"
+          apm marketplace add ./apm.yml --name local --offline
+          for dir in packages/*/; do
+            pack="$(basename "$dir")"
+            echo "::group::$pack"
+            consumer="$RUNNER_TEMP/consumer-$pack"
+            mkdir -p "$consumer" && cd "$consumer" && git init -q
+            apm install "$pack@local" --target claude
+            test -f .claude/skills/deliver-item/SKILL.md || { echo "::error::$pack does not provide a deliver-item skill"; exit 1; }
+            apm audit --ci
+            cd "$GITHUB_WORKSPACE"
+            echo "::endgroup::"
+          done

@@ -1,0 +1,48 @@
+name: Reflection
+description: How did a /deliver-item run go? Share what worked and what you'll change.
+title: "Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>"
+labels: [reflection]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the title format: `Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>`.
+  - type: input
+    id: issue
+    attributes:
+      label: Delivered issue
+      description: Link to the issue in your island-hopper fork.
+      placeholder: https://github.com/alice/island-hopper/issues/3
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Result per acceptance criterion
+      description: Met, Not met or Not verified, with a pointer to the evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: went-well
+    attributes:
+      label: What went well
+  - type: textarea
+    id: went-wrong
+    attributes:
+      label: What went wrong
+      description: Include evidence, such as a log line, a test or a ledger entry.
+  - type: input
+    id: interventions
+    attributes:
+      label: Human interventions
+      description: How many times did you have to step in, and why?
+  - type: input
+    id: duration
+    attributes:
+      label: Time taken
+  - type: textarea
+    id: next
+    attributes:
+      label: What you'll change in the pack next
+    validations:
+      required: true

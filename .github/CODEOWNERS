@@ -1,16 +1,3 @@
-# Code owners. The last matching pattern wins.
-#
-# Maintainers own every shared file. MAINTAINERS PLACEHOLDER: replace or extend
-# @calum-tomeny-epam with the exercise maintainers (or a team such as
-# @<org>/apm-marketplace-maintainers once the repository moves to an org).
-*                                   @calum-tomeny-epam
-
-# Maintainer-owned packages
-/packages/_template/                @calum-tomeny-epam
-/packages/example-delivery-pack/    @calum-tomeny-epam
-
-# Participant packages: each participant owns only their own directory.
-# Maintainers add one line per package when it is first merged, using the
-# handle in x-delivery-pack.owner.github, and stay co-owners for review.
-# PARTICIPANT PLACEHOLDERS:
-# /packages/<participant>-delivery-pack/   @<participant-github-handle> @calum-tomeny-epam
+# Maintainers review every change. Participants can add themselves for their own pack:
+# /packages/<your-pack>/   @<your-github-user> @calum-tomeny-epam
+*                              @calum-tomeny-epam

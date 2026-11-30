@@ -4,7 +4,7 @@ Delivery packs for the **Cyprus AI Upskilling Program - Agentic Software Deliver
 
 You'll build an AI "delivery pack": a set of instructions that teaches a coding agent to take a GitHub issue, implement it, and **prove** that it works. You'll package it with APM, share it here, and run it against [island-hopper](https://github.com/calum-tomeny-epam/island-hopper).
 
-New here? Start with the [island-hopper README](https://github.com/calum-tomeny-epam/island-hopper#readme). It explains the app and the starter issue you'll deliver.
+New here? Start with the [four-week curriculum](docs/curriculum.md). It takes you from setup to demo day, and week 1 begins with the [island-hopper README](https://github.com/calum-tomeny-epam/island-hopper#readme), which explains the app and the starter issue you'll deliver.
 
 ## Program guides
 
@@ -15,6 +15,7 @@ New here? Start with the [island-hopper README](https://github.com/calum-tomeny-
 | ⚙️ [Deterministic code vs AI judgement](docs/deterministic-vs-ai.md) | What belongs in Python scripts and hooks, and what needs the model |
 | 🪙 [Tokens, cost and choosing models](docs/tokens-and-models.md) | Measuring and reducing token use, and picking the right model |
 | 📚 [Resources](docs/resources.md) | Links for anyone new to agents, APM, specs, testing or accessibility |
+| 🎓 [How grading works](grades/README.md) | How a pack is scored, and how to ask for a grade |
 | 🏆 [Leaderboard](LEADERBOARD.md) | Graded packs, ranks and badges |
 
 ## How the two repositories fit together

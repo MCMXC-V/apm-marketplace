@@ -1,5 +1,7 @@
 # apm-marketplace
 
+![A little sailing boat carries a delivery pack from the marketplace island to the Island Hopper island](docs/images/banner.svg)
+
 Delivery packs for the **Cyprus AI Upskilling Program - Agentic Software Delivery**.
 
 You'll build an AI "delivery pack": a set of instructions that teaches a coding agent to take a GitHub issue, implement it, and **prove** that it works. You'll package it with APM, share it here, and run it against [island-hopper](https://github.com/calum-tomeny-epam/island-hopper).
@@ -20,6 +22,11 @@ New here? Start with the [four-week curriculum](docs/curriculum.md). It takes yo
 
 ## How the two repositories fit together
 
+![Your pack lives in apm-marketplace. apm install copies its skill into your island-hopper fork, where /deliver-item writes the code, the tests and the evidence on a new branch.](docs/images/how-it-fits.svg)
+
+<details>
+<summary>The same picture as text</summary>
+
 ```text
 apm-marketplace (here)                      your fork of island-hopper
 ──────────────────────                      ──────────────────────────
@@ -32,13 +39,15 @@ packages/<your-pack>/                       the app + your copy of the starter i
                                               └─ evidence in .verification/issue-1/
 ```
 
+</details>
+
 ## What is APM?
 
 [APM (Agent Package Manager)](https://microsoft.github.io/apm/) is like npm, but for AI agent instructions. Instead of code libraries, it shares **skills** (instructions an agent follows, such as `/deliver-item`), **agents** and other context, and installs them into a project for tools like Claude Code or GitHub Copilot.
 
 - A **pack** is a folder with an `apm.yml` file (name, version, what's included) and the files it ships, such as `.apm/skills/<skill-name>/SKILL.md`.
 - A **skill** is a Markdown file with a short header (`name`, `description`) followed by instructions. In Claude Code, a skill called `deliver-item` becomes the `/deliver-item` command.
-- `apm install` copies a pack's files into a project. For Claude Code, skills land in `.claude/skills/`. It also records what it installed in `apm.yml` and `apm.lock.yaml`.
+- `apm install` copies a pack's files into a project. For Claude Code, skills land in `.claude/skills/`. It also records what it installed in `apm.yml` and `apm.lock.yaml`. island-hopper's `.gitignore` keeps these files out of your commits, so installing a pack never leaves your working tree dirty.
 - A **marketplace** is a catalogue of packs. This repository is one: the root `apm.yml` lists every pack, and `apm pack` turns that list into `.claude-plugin/marketplace.json`.
 
 ## What you need
@@ -48,7 +57,7 @@ packages/<your-pack>/                       the app + your copy of the starter i
 - Python 3, if your pack uses scripts or hooks (see [Deterministic code vs AI judgement](docs/deterministic-vs-ai.md)).
 - The [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`, so packs can read issues.
 - Git and Node.js 26.13.1.
-- Your fork of island-hopper, with your copy of the starter issue (see its README).
+- Your fork of island-hopper, with your copy of the starter issue (see its README). In your fork's folder, run `gh repo set-default <github-user>/island-hopper` once, so `gh` reads issues from **your fork** and not from the original repository.
 
 ## Step 1: Try the basic pack
 
@@ -110,6 +119,12 @@ After you edit the pack, run the same command again to pick up the changes. Then
 
 Run `/deliver-item <issue-number>`, check the result, and improve the pack. Repeat.
 
+When you're happy with a run, push the delivery branch to your fork, so others (and the grader) can see it:
+
+```sh
+git push -u origin issue-<issue-number>
+```
+
 **[Improving your pack](docs/improving-your-pack.md)** has two parts:
 
 - **Required:** the evidence every pack must leave behind (a report with run details, a ledger, the `verify` log, screenshots and the session transcript), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
@@ -132,22 +147,22 @@ Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>
 
 Use the [Reflection form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), or teach your pack to draft and create it for you (see [Improving your pack](docs/improving-your-pack.md#reflection-issues)).
 
-## Step 6: Get graded
-
-Ask a maintainer for a grade, giving your pack name, its version and the link to your delivery branch. They run `/grade-pack` in this repository. It checks your evidence, re-runs `npm run verify` on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
-
-See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/README.md). Each new version of your pack can be graded again.
-
-## Step 7: Share your pack
+## Step 6: Share your pack
 
 Open a pull request from your fork. Change only your pack folder, plus the updated `apm.yml` and `.claude-plugin/marketplace.json`. CI checks that every pack installs and provides `/deliver-item`.
 
-Once it's merged, anyone can install it:
+Share early: open the pull request as soon as your pack has had one real run (week 2 in the [curriculum](docs/curriculum.md)), then open a new one for each new version. Once it's merged, anyone can install it:
 
 ```sh
 apm marketplace update apm-marketplace
 apm install <github-user>-delivery-pack@apm-marketplace --target claude
 ```
+
+## Step 7: Get graded
+
+Ask a maintainer for a grade, giving your pack name, its version, the link to your pull request, and the link to your pushed delivery branch. They run `/grade-pack` in this repository. It checks your evidence, re-runs `npm run verify` on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
+
+See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/README.md). Each new version of your pack can be graded again.
 
 ## Repository layout
 

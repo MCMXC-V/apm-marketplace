@@ -5,7 +5,7 @@ Every graded pack version gets a file here: `grades/<pack>-v<version>.md`. The [
 ## How a pack is graded
 
 1. You deliver an island-hopper issue with your pack, and commit the [required evidence](../docs/improving-your-pack.md#required-the-evidence-every-pack-must-leave) on a branch in your fork.
-2. You raise a Reflection issue, then ask a maintainer for a grade. Give them your pack name, its version and the link to your delivery branch.
+2. You push the delivery branch, raise a Reflection issue, and open a pull request that adds this version of your pack to the marketplace. Then ask a maintainer for a grade, giving them your pack name, its version, your pull request and the link to your delivery branch.
 3. A maintainer runs `/grade-pack <pack> <branch-link>` in this repository. The skill lives in [`.claude/skills/grade-pack/`](../.claude/skills/grade-pack/).
 4. The skill checks the evidence, re-runs `npm run verify` on your delivery, scores it against the [rubric](../.claude/skills/grade-pack/rubric.md), and opens a pull request titled `Grade: <pack> v<version>`.
 5. A maintainer reviews the grade and merges it. Your pack appears on the leaderboard.

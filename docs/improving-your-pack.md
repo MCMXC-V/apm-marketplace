@@ -20,6 +20,8 @@ After a run, your fork must contain this folder, committed on the delivery branc
   transcript.md    The saved agent session
 ```
 
+The starter issue also asks for `plan.md` and `tasks.md` in the same folder. They aren't scored as required evidence, but writing them before the code is the heart of spec-driven development, and it earns the 📐 Spec Driven badge.
+
 | File | It must contain |
 | --- | --- |
 | `report.md` | **Run details:** the issue link, branch, commit SHA, pack name and version, agent and model, date, Node and npm versions, and token use if your agent shows it (`/usage` in Claude Code).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`) and **Evidence** (a test name and file, a log line or a screenshot).<br>**Also:** the files changed, and what wasn't verified and why. |

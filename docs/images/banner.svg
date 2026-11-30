@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="t d">
+  <title id="t">apm-marketplace</title>
+  <desc id="d">A little sailing boat carries a crate labelled SKILL.md across the sea, from the marketplace island with its striped market stall to the Island Hopper island with its palm tree and flag.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8ecf6"/>
+      <stop offset="1" stop-color="#f7eedc"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b5c8a"/>
+      <stop offset="1" stop-color="#08425f"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="400" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="400" fill="url(#sky)"/>
+
+    <!-- Sun and clouds -->
+    <circle cx="92" cy="74" r="38" fill="#f6c453"/>
+    <circle cx="92" cy="74" r="52" fill="#f6c453" opacity="0.25"/>
+    <g fill="#ffffff" opacity="0.9">
+      <ellipse cx="250" cy="150" rx="46" ry="16"/><ellipse cx="280" cy="138" rx="30" ry="18"/>
+      <ellipse cx="930" cy="60" rx="40" ry="13"/><ellipse cx="955" cy="50" rx="24" ry="14"/><ellipse cx="1110" cy="96" rx="34" ry="11"/>
+    </g>
+
+    <!-- Sea -->
+    <path d="M0 270 Q 60 258 120 270 T 240 270 T 360 270 T 480 270 T 600 270 T 720 270 T 840 270 T 960 270 T 1080 270 T 1200 270 V 400 H 0 Z" fill="url(#sea)"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round">
+      <path d="M90 320 q14 -8 28 0 t28 0"/><path d="M300 352 q14 -8 28 0 t28 0"/>
+      <path d="M520 330 q14 -8 28 0 t28 0"/><path d="M760 362 q14 -8 28 0 t28 0"/>
+      <path d="M980 330 q14 -8 28 0 t28 0"/><path d="M640 380 q14 -8 28 0 t28 0"/>
+    </g>
+
+    <!-- Route -->
+    <path d="M300 250 C 420 170, 760 170, 900 250" fill="none" stroke="#a8461f" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+
+    <!-- Marketplace island -->
+    <ellipse cx="200" cy="282" rx="170" ry="40" fill="#e6d4b0"/>
+    <ellipse cx="200" cy="276" rx="150" ry="30" fill="#f7eedc"/>
+    <g transform="translate(110 168)">
+      <rect x="10" y="40" width="8" height="66" fill="#8a5a2b"/>
+      <rect x="152" y="40" width="8" height="66" fill="#8a5a2b"/>
+      <rect x="0" y="70" width="170" height="38" rx="4" fill="#c98b52"/>
+      <path d="M-6 42 h182 l-14 -34 h-154 z" fill="#ffffff"/>
+      <path d="M8 8 h22 l-8 34 h-28 z M52 8 h22 l-2 34 h-28 z M96 8 h22 l4 34 h-28 z M140 8 h22 l10 34 h-28 z" fill="#a8461f"/>
+      <rect x="22" y="56" width="30" height="24" rx="3" fill="#e6d4b0" stroke="#8a5a2b" stroke-width="2"/>
+      <rect x="62" y="52" width="30" height="28" rx="3" fill="#d8ecf6" stroke="#0b5c8a" stroke-width="2"/>
+      <rect x="102" y="56" width="30" height="24" rx="3" fill="#f6c453" stroke="#8a5a2b" stroke-width="2"/>
+    </g>
+
+    <!-- Island Hopper island -->
+    <ellipse cx="1000" cy="282" rx="170" ry="40" fill="#e6d4b0"/>
+    <ellipse cx="1000" cy="276" rx="150" ry="30" fill="#f7eedc"/>
+    <path d="M1040 268 C 1036 220, 1050 190, 1068 160" fill="none" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#2f8a5b">
+      <path d="M1068 160 q-46 -14 -72 14 q34 -6 72 -14 z"/>
+      <path d="M1068 160 q-30 -36 -66 -30 q34 10 66 30 z"/>
+      <path d="M1068 160 q10 -42 46 -48 q-26 22 -46 48 z"/>
+      <path d="M1068 160 q44 -10 66 18 q-34 -8 -66 -18 z"/>
+    </g>
+    <rect x="938" y="196" width="5" height="76" fill="#1d2a33"/>
+    <path d="M943 198 h46 l-12 15 l12 15 h-46 z" fill="#0b5c8a"/>
+    <circle cx="966" cy="213" r="5" fill="#f6c453"/>
+
+    <!-- Boat with a pack on board -->
+    <g transform="translate(548 186)">
+      <path d="M0 58 h112 l-20 26 h-72 z" fill="#a8461f"/>
+      <rect x="54" y="-34" width="5" height="92" fill="#1d2a33"/>
+      <path d="M61 -28 l40 70 h-40 z" fill="#ffffff" stroke="#e6d4b0" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M52 -18 l-34 60 h34 z" fill="#f6c453" stroke="#e6d4b0" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="14" y="40" width="34" height="18" rx="2" fill="#e6d4b0" stroke="#8a5a2b" stroke-width="2"/>
+      <path d="M59 -34 l20 7 l-20 7 z" fill="#0b5c8a"/>
+      <path d="M-10 88 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- Labels -->
+    <g font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+      <rect x="100" y="318" width="200" height="34" rx="17" fill="#ffffff"/>
+      <text x="200" y="341" font-size="18" fill="#08425f">apm-marketplace</text>
+      <rect x="900" y="318" width="200" height="34" rx="17" fill="#ffffff"/>
+      <text x="1000" y="341" font-size="18" fill="#08425f">your island-hopper</text>
+      <text x="604" y="312" font-size="18" fill="#ffffff">apm install</text>
+    </g>
+
+    <!-- Title -->
+    <g font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+      <text x="600" y="72" font-size="52" font-weight="800" fill="#08425f">apm-marketplace</text>
+      <text x="600" y="112" font-size="22" fill="#1d2a33">Pack your skills. Ship them to the island. Prove they work.</text>
+    </g>
+  </g>
+</svg>

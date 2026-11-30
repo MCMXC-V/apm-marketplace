@@ -35,7 +35,8 @@ def main():
         return 0
 
     folder = f".verification/issue-{match.group(1)}/"
-    committed = set(git(repo, "ls-files", folder).splitlines())
+    # Read the last commit, not the index: a staged but uncommitted file doesn't count.
+    committed = set(git(repo, "ls-tree", "-r", "--name-only", "HEAD", "--", folder).splitlines())
     missing = [folder + name for name in REQUIRED_FILES if folder + name not in committed]
     if not any(path.startswith(folder + "screenshots/") for path in committed):
         missing.append(folder + "screenshots/ (at least one image)")

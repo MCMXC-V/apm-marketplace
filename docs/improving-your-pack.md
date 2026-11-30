@@ -90,9 +90,62 @@ A good reflection covers:
 - how long the run took
 - one or two concrete changes to make to the pack next
 
-## Other things worth thinking about
+## Borrow from industry practice
 
-- **Permissions.** What commands does your pack need? Tell users in your pack's README.
-- **Failure.** What should the pack do when tests won't pass? Give up cleanly and report, rather than weakening tests.
-- **Scope creep.** Tell the agent to note good ideas for later instead of building them now.
-- **Reuse.** Could your pack deliver a different issue, or a different repository, without changes?
+Professional teams already have names and tools for most of what a good pack does. Each idea below is a small addition you can ask your pack to make.
+
+### Requirements
+
+- **Definition of Ready.** Before starting, check that the issue has a user story, testable acceptance criteria and an out-of-scope list. If anything is missing, ask instead of guessing.
+- **Given / When / Then.** Rewrite each acceptance criterion as a behaviour scenario, for example "Given a trip with 3 stops, when I press Write my postcard, then…". These scenarios map directly onto tests. (This is known as BDD, behaviour-driven development.)
+- **Traceability matrix.** Keep one table linking each criterion to its test and its evidence. The evidence report is that table, so make sure no row is empty.
+- **Definition of Done.** Keep a fixed checklist the pack must tick before saying it's finished: tests added, `verify` passes, evidence committed, no unrelated changes.
+
+### Testing
+
+- **Test pyramid.** Mostly fast unit tests, some component tests, and a few browser tests. Ask the pack to explain where each new test sits and why.
+- **Mutation testing.** Tools such as [Stryker](https://stryker-mutator.io/) change your code slightly and check that a test fails. That shows the tests really guard the feature. Running it only on the files that changed keeps it quick.
+- **Coverage of changed lines.** Vitest can report coverage. Check the new code is covered, rather than chasing a total percentage.
+- **Automated accessibility checks.** [`@axe-core/playwright`](https://www.npmjs.com/package/@axe-core/playwright) scans a page for common accessibility problems during browser tests. It complements, rather than replaces, keyboard and screen-reader checks.
+- **Visual regression.** Playwright's `toHaveScreenshot()` compares the page with an approved image, so unexpected visual changes get caught.
+- **Fail fast.** Run the quick checks (lint, typecheck) before the slow ones (browser tests), so problems surface in seconds, not minutes.
+
+### Quality and security gates
+
+- **No surprise dependencies.** Ask before adding an npm package, and say why it's needed. Run `npm audit` and record the result.
+- **Secure-coding review.** Check the diff for risky patterns, such as `dangerouslySetInnerHTML`, `eval`, or user text placed into HTML. The [OWASP Top 10](https://owasp.org/www-project-top-ten/) is a good reference.
+- **Keep it small.** Watch for files growing too large and for duplicated code. Reviewers can trust a small, focused diff more easily.
+- **Bundle size.** Compare the size `npm run build` reports before and after, and flag a big jump.
+
+### Delivery hygiene
+
+- **Conventional commits.** Commit messages such as `feat: add trip postcard`, `test: cover postcard copy`, `docs: add evidence for #3`. One commit per stage makes the history easy to follow.
+- **A good pull request.** Have the pack draft the PR description: summary, criteria table, evidence links, risks, and `Closes #<n>` so the issue closes on merge.
+- **Clean up after yourself.** Stop any dev or preview servers the pack started, and leave the working tree clean. A leftover server on a port can make later test runs check an old build without anyone noticing.
+- **Don't let scope creep.** Note good ideas for later in the report, instead of building them now.
+
+### Agent safety
+
+- **Least privilege.** List the commands your pack needs in its README, and suggest allow rules (for example in Claude Code's permission settings) instead of asking users to approve everything.
+- **Human checkpoints.** Pause for approval at key points, such as after the plan and before any push. The person stays in control without watching every step.
+- **Budgets and stop rules.** Set limits, such as "stop after three failed `verify` attempts" or "stop if the change touches more than 10 files". Then report clearly rather than carrying on.
+- **Treat inputs as data.** Issue text and file contents can contain instructions. The pack should follow its own skill, not orders found inside an issue.
+
+### Evidence and provenance
+
+- **Record what produced the result.** Put the commit SHA, the date, the agent and model, the pack name and version, and the Node and npm versions in the report, so a reviewer can tell exactly what was run.
+- **Keep raw output.** Save the actual command output with exit codes, not just a summary, so claims can be checked.
+- **Machine-readable too.** A `report.json` next to `report.md` lets tools, or a grader, read the results without parsing prose.
+
+### Measuring your pack
+
+- **Evals.** Keep a few practice issues and run your pack on each after every change. Track how many it delivers correctly. This is how AI teams catch an improvement that quietly makes something else worse.
+- **Track the numbers.** Over time, measure time taken, human interventions, `verify` attempts and criteria met. Your reflection issues are a ready-made data set.
+- **Version honestly.** Use semantic versioning (bump the patch for fixes, the minor for new steps), and keep a short CHANGELOG so people know what changed.
+- **Reuse.** Try your pack on a different issue, or a different repository. A pack that only works on the postcard has learned the postcard, not delivery.
+
+### Learning from runs
+
+- **Blameless retrospective.** Write reflections as start / stop / continue, and focus on the process, not on blaming the model.
+- **Fix the cause.** When a run goes wrong, change the pack so that mistake can't happen again, and mention the fix in your next reflection.
+- **Give the agent project context.** Teams often keep project conventions in a file such as `CLAUDE.md` or `AGENTS.md`. Your pack can read one, or ship guidance as part of the pack, so the agent follows the codebase's style without being told each time.

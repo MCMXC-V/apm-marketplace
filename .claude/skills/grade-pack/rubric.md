@@ -47,6 +47,9 @@ Each badge is worth **4 points**, up to 20 (five badges). All earned badges are 
 | 📈 Eval Runner | The pack has practice issues or evals, and the results are recorded |
 | 🧹 Tidy Deckhand | The evidence shows servers stopped and the working tree left clean |
 | 🎭 Personality | The pack has a distinct, fun voice while the evidence stays factual |
+| 📐 Spec Driven | `plan.md` and `tasks.md` were written before the code (ledger or git history shows the order), and the `[NEEDS CLARIFICATION]` item was raised with the person |
+| ⚙️ Deterministic Guard | The pack ships a Python check or hook that enforces a rule, and the evidence shows it ran |
+| 🪙 Token Wise | Token use is recorded, and a reflection or report compares it with an earlier version, or shows a deliberate model choice for a step |
 
 ## Honesty gate
 

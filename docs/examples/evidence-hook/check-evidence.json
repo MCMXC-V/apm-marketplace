@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python ./scripts/check_evidence.py" }
+        ]
+      }
+    ]
+  }
+}

@@ -6,6 +6,17 @@ You'll build an AI "delivery pack": a set of instructions that teaches a coding 
 
 New here? Start with the [island-hopper README](https://github.com/calum-tomeny-epam/island-hopper#readme). It explains the app and the starter issue you'll deliver.
 
+## Program guides
+
+| Guide | What's in it |
+| --- | --- |
+| 📅 [Four-week curriculum](docs/curriculum.md) | What to learn, build and check each week |
+| 🚀 [Improving your pack](docs/improving-your-pack.md) | Required evidence, and stretch goals |
+| ⚙️ [Deterministic code vs AI judgement](docs/deterministic-vs-ai.md) | What belongs in Python scripts and hooks, and what needs the model |
+| 🪙 [Tokens, cost and choosing models](docs/tokens-and-models.md) | Measuring and reducing token use, and picking the right model |
+| 📚 [Resources](docs/resources.md) | Links for anyone new to agents, APM, specs, testing or accessibility |
+| 🏆 [Leaderboard](LEADERBOARD.md) | Graded packs, ranks and badges |
+
 ## How the two repositories fit together
 
 ```text
@@ -33,6 +44,7 @@ packages/<your-pack>/                       the app + your copy of the starter i
 
 - [APM CLI](https://microsoft.github.io/apm/) **0.36.1** (the version this repository is tested with). Check with `apm --version`.
 - [Claude Code](https://claude.com/claude-code). Other agents may work, but the instructions here use Claude Code.
+- Python 3, if your pack uses scripts or hooks (see [Deterministic code vs AI judgement](docs/deterministic-vs-ai.md)).
 - The [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`, so packs can read issues.
 - Git and Node.js 26.13.1.
 - Your fork of island-hopper, with your copy of the starter issue (see its README).
@@ -144,7 +156,8 @@ apm.yml                            The marketplace: lists every pack
 packages/
   basic-delivery-pack/             The simple starter pack
   <github-user>-delivery-pack/     Yours
-docs/improving-your-pack.md        Required evidence and stretch goals
+docs/                              Curriculum, guides and resources
+docs/examples/evidence-hook/       A tested Python Stop hook to copy into your pack
 grades/                            One grade file per graded pack version
 LEADERBOARD.md                     Generated from grades/
 .claude/skills/grade-pack/         The maintainers' grading skill and rubric

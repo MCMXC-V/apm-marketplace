@@ -5,6 +5,8 @@
 - **[Required](#required-the-evidence-every-pack-must-leave)**: the evidence every pack must leave behind. This is what reviewers look for.
 - **[Stretch goals](#stretch-goals)**: optional extras for when you want to go further. Pick whatever sounds fun.
 
+Two companion guides go deeper: [Deterministic code vs AI judgement](deterministic-vs-ai.md) and [Tokens, cost and choosing models](tokens-and-models.md). New to the topics? See [Resources](resources.md).
+
 ## Required: the evidence every pack must leave
 
 After a run, your fork must contain this folder, committed on the delivery branch:
@@ -20,7 +22,7 @@ After a run, your fork must contain this folder, committed on the delivery branc
 
 | File | It must contain |
 | --- | --- |
-| `report.md` | **Run details:** the issue link, branch, commit SHA, pack name and version, agent and model, date, and Node and npm versions.<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`) and **Evidence** (a test name and file, a log line or a screenshot).<br>**Also:** the files changed, and what wasn't verified and why. |
+| `report.md` | **Run details:** the issue link, branch, commit SHA, pack name and version, agent and model, date, Node and npm versions, and token use if your agent shows it (`/usage` in Claude Code).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`) and **Evidence** (a test name and file, a log line or a screenshot).<br>**Also:** the files changed, and what wasn't verified and why. |
 | `ledger.md` | One row per step: the time (UTC), the step, what the agent did, and the result. Append as you go, not at the end. |
 | `verify.log` | The full output of the final `npm run verify`, including whether it passed. |
 | `screenshots/` | The feature in the running app, including at 320 px wide when the issue mentions small screens. |
@@ -49,13 +51,14 @@ Your pack must follow these rules:
 
 ## A sensible workflow
 
-Most good packs follow roughly these stages. Each one is a natural place for its own skill.
+The starter issue is written as a **spec** ([spec-driven development](https://github.com/github/spec-kit)): it says what and why, not how. Most good packs follow roughly these stages. Each one is a natural place for its own skill.
 
 | Stage | What happens |
 | --- | --- |
-| 1. Understand | Read the issue. Restate the goal. List the acceptance criteria. Flag anything vague. |
+| 1. Understand the spec | Read the issue. Restate the goal. List the requirements and acceptance criteria. Ask about anything marked `[NEEDS CLARIFICATION]` or vague. |
 | 2. Check the start | Clean working tree, `npm ci`, `npm run verify` passes, new branch. |
-| 3. Plan | Map each criterion to the code change and the test that will prove it. |
+| 3. Plan | Write `plan.md`: how each requirement will be met, which files change, and which test proves each criterion. |
+| 3b. Tasks | Write `tasks.md`: a short ordered checklist, ticked off as you go. |
 | 4. Test | Write the tests for each criterion. |
 | 5. Implement | Make the smallest change that makes the tests pass. |
 | 6. Verify | Run `npm run verify` and take screenshots. |
@@ -81,8 +84,24 @@ All optional. Each one is a small addition to your pack, and most are things pro
 - **Prove the tests bite.** Temporarily remove the feature and show the tests fail. Or go further with mutation testing ([Stryker](https://stryker-mutator.io/) supports Vitest).
 - **Given / When / Then.** Turn each criterion into a behaviour scenario, then into a test.
 - **Changed-line coverage.** Show that the new code is covered, rather than chasing a total percentage.
-- **Accessibility scan.** Run [`@axe-core/playwright`](https://www.npmjs.com/package/@axe-core/playwright) in the browser tests.
+- **Accessibility scan.** Run [`@axe-core/playwright`](https://playwright.dev/docs/accessibility-testing) in the browser tests.
 - **Visual regression.** Use Playwright's `toHaveScreenshot()` to catch unexpected visual changes.
+
+### ⚙️ Make rules deterministic
+
+- **Python checks.** Move yes-or-no checks (evidence committed, title format, tests not skipped) into scripts. See [Deterministic code vs AI judgement](deterministic-vs-ai.md).
+- **Hooks.** Ship a Claude Code hook in `.apm/hooks/` so a rule runs whether or not the agent remembers it. Start from the tested [evidence hook example](examples/evidence-hook/).
+- **Constrain the output.** Ask for a fixed table or JSON shape, then validate it with code.
+- **Run it twice.** Deliver the same issue twice and compare. What changed is where you need a rule.
+
+### 🪙 Spend tokens wisely
+
+- **Measure.** Record `/usage` in every report, and compare across versions.
+- **Right model, right job.** Use a small model in a subagent for summarising and formatting, and a larger one for planning and tricky code.
+- **Read less, print less.** Search instead of opening whole files, and send long command output to a log file.
+- **Keep skills lean.** Short `SKILL.md`, with reference material in separate files loaded only when needed.
+
+See [Tokens, cost and choosing models](tokens-and-models.md).
 
 ### 🛡️ Guard the gates
 

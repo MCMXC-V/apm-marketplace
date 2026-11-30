@@ -119,7 +119,13 @@ Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>
 
 Use the [Reflection form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), or teach your pack to draft and create it for you (see [Improving your pack](docs/improving-your-pack.md#reflection-issues)).
 
-## Step 6: Share your pack
+## Step 6: Get graded
+
+Ask a maintainer for a grade, giving your pack name, its version and the link to your delivery branch. They run `/grade-pack` in this repository. It checks your evidence, re-runs `npm run verify` on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
+
+See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/README.md). Each new version of your pack can be graded again.
+
+## Step 7: Share your pack
 
 Open a pull request from your fork. Change only your pack folder, plus the updated `apm.yml` and `.claude-plugin/marketplace.json`. CI checks that every pack installs and provides `/deliver-item`.
 
@@ -138,7 +144,10 @@ apm.yml                            The marketplace: lists every pack
 packages/
   basic-delivery-pack/             The simple starter pack
   <github-user>-delivery-pack/     Yours
-docs/improving-your-pack.md        Ideas for a better pack
+docs/improving-your-pack.md        Required evidence and stretch goals
+grades/                            One grade file per graded pack version
+LEADERBOARD.md                     Generated from grades/
+.claude/skills/grade-pack/         The maintainers' grading skill and rubric
 .github/                           CI, pull request and reflection templates
 ```
 

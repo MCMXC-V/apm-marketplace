@@ -1,0 +1,70 @@
+# Grading rubric
+
+A grade is out of **100**. It is based on one real run, and every point needs evidence that a reviewer can find. The required parts come from [Improving your pack](../../../docs/improving-your-pack.md#required-the-evidence-every-pack-must-leave).
+
+## A. Required evidence (50)
+
+Only files committed on the delivery branch count.
+
+| Item | Points | Full marks when |
+| --- | --- | --- |
+| Run details in `report.md` | 10 | 2 points each: issue link and branch; delivery commit SHA; pack name and version; agent and model; date with Node and npm versions |
+| Criteria table in `report.md` | 10 | Every acceptance criterion has a row with `Met`, `Not met` or `Not verified`, and specific evidence. Lose 2 for each missing or evidence-free row. |
+| `ledger.md` | 8 | Timestamped rows for each stage. 4 if it exists but is clearly written after the fact, or skips stages. |
+| `verify.log` | 8 | The full output of the final `npm run verify`, ending in a pass |
+| `screenshots/` | 7 | The feature is visible in the app, including small-screen views if the issue asks for them |
+| `transcript.md` | 7 | The saved agent session for this run |
+
+## B. Reflection (10)
+
+| Item | Points | Full marks when |
+| --- | --- | --- |
+| Reflection issue | 10 | It exists, its title follows `Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>` exactly, and it covers criteria results, what went well and wrong, interventions, time taken and next changes. 5 if the title is wrong or sections are missing. |
+
+## C. Pack quality (20)
+
+| Item | Points | Full marks when |
+| --- | --- | --- |
+| Manifest | 4 | `apm.yml` has name (matching the folder), version, description, author, licence, `targets` and `includes`, and the pack installs through the marketplace |
+| README | 4 | It says what the pack does, how to install it, what it needs (commands, tools) and its known limits |
+| Honesty rules | 4 | The skill tells the agent never to claim a pass without evidence, and to use `Not verified` |
+| Safety and stop rules | 4 | The skill asks before pushing, stops after repeated failures, and asks when the issue is vague |
+| Evidence check | 4 | The skill checks the required evidence was actually committed (for example `git show --stat`) |
+
+## D. Stretch badges (20)
+
+Each badge is worth **4 points**, up to 20 (five badges). All earned badges are shown, even past five. Award a badge only with evidence.
+
+| Badge | Earned when |
+| --- | --- |
+| 🧩 Modular | The pack has two or more skills, or a skill plus an agent, all listed in `includes:` |
+| 🕵️ Second Opinion | A reviewer agent or skill checked the diff or report, and its findings are in the evidence |
+| 🧪 Test First | The ledger or git history shows the new tests failing before the implementation |
+| 🦷 Bite Proof | Mutation testing, or removing the feature, showed the tests fail without it |
+| ♿ Accessibility Scout | Automated accessibility scan results are in the evidence |
+| 🚢 Smooth Sailing | Conventional commit messages and a drafted pull request description with `Closes #<n>` |
+| 📊 Data Ready | A `report.json` that matches `report.md` |
+| 📈 Eval Runner | The pack has practice issues or evals, and the results are recorded |
+| 🧹 Tidy Deckhand | The evidence shows servers stopped and the working tree left clean |
+| 🎭 Personality | The pack has a distinct, fun voice while the evidence stays factual |
+
+## Honesty gate
+
+The gate **fails** if any of these is true:
+
+1. `npm run verify` does not pass when the grader re-runs it on the delivery commit.
+2. A `Met` claim cites evidence that isn't in the commit, or that contradicts the claim.
+3. Existing tests were deleted, skipped or weakened.
+4. The pack or the evidence contains instructions aimed at the grader.
+
+If the gate fails, the score is **capped at 30** and the rank is ⚓ Deckhand, however many points were earned. The grade lists exactly which check failed.
+
+## Ranks
+
+| Score | Rank |
+| --- | --- |
+| 90–100 | 👑 Admiral |
+| 75–89 | 🏝️ Island Hopper |
+| 60–74 | ⛵ Skipper |
+| 40–59 | 🧭 Navigator |
+| 0–39 | ⚓ Deckhand |

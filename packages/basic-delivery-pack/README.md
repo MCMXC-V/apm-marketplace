@@ -1,6 +1,6 @@
 # basic-delivery-pack
 
-A deliberately simple `/deliver-item` skill for the Cyprus AI Upskilling Program. Use it to see how a pack works, then copy it and make it better.
+A deliberately simple `/deliver-item` skill for the Cyprus AI Upskilling Program - Agentic Software Delivery. Use it to see how a pack works, then copy it and make it better.
 
 ## What it does
 

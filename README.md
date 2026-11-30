@@ -1,6 +1,6 @@
 # apm-marketplace
 
-Delivery packs for the **Cyprus AI Upskilling Program**.
+Delivery packs for the **Cyprus AI Upskilling Program - Agentic Software Delivery**.
 
 You'll build an AI "delivery pack": a set of instructions that teaches a coding agent to take a GitHub issue, implement it, and **prove** that it works. You'll package it with APM, share it here, and run it against [island-hopper](https://github.com/calum-tomeny-epam/island-hopper).
 

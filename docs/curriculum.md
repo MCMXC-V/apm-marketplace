@@ -1,6 +1,6 @@
 # Four-week curriculum
 
-The Cyprus AI Upskilling Program runs over four weeks, at about 3 to 5 hours a week. Each week has a goal, something to read, something to build, and a checkpoint. Links are in [Resources](resources.md).
+The Cyprus AI Upskilling Program - Agentic Software Delivery runs over four weeks. Each week has a goal, something to read, something to build, and a checkpoint. Links are in [Resources](resources.md).
 
 | Week | Theme | You finish with |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ The Cyprus AI Upskilling Program runs over four weeks, at about 3 to 5 hours a w
 
 ## For facilitators
 
-- **Weekly session (about 1 hour):** 15 minutes on the week's theme, 30 minutes of hands-on help, 15 minutes of show-and-tell of reflections.
+- **Weekly session:** the week's theme, hands-on help, and show-and-tell of reflections.
 - **Pairing:** pair people for the week 3 efficiency change, and swap reviewer agents in week 4.
 - **Grading:** grade at the end of week 2 (to check the required evidence) and again at the end of week 4. Each new pack version can be graded, so people can see their progress.
 - **Prizes, if you like:** top of the leaderboard, Most Improved (week 2 grade to week 4 grade), Thriftiest (best result with the fewest tokens) and Best Reflection.

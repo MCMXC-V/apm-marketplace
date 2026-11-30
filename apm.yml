@@ -1,13 +1,14 @@
 name: apm-marketplace
 version: 0.1.0
 description: >-
-  Delivery packs for the Cyprus AI Upskilling Program. Each pack provides a
-  /deliver-item skill that delivers a GitHub issue in island-hopper.
-author: Cyprus AI Upskilling Program
+  Delivery packs for the Cyprus AI Upskilling Program - Agentic Software
+  Delivery. Each pack provides a /deliver-item skill that delivers a GitHub
+  issue in island-hopper.
+author: Cyprus AI Upskilling Program - Agentic Software Delivery
 license: MIT
 marketplace:
   owner:
-    name: Cyprus AI Upskilling Program
+    name: Cyprus AI Upskilling Program - Agentic Software Delivery
     url: https://github.com/calum-tomeny-epam/apm-marketplace
 
   # Each pack has its own version.

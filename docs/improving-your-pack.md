@@ -15,7 +15,7 @@ Most good delivery packs follow roughly these stages. Each one is a natural plac
 | 5. Implement | Make the smallest change that makes the tests pass. | Small diffs are easier to review. |
 | 6. Verify | `npm run verify`, plus extra checks such as screenshots, keyboard use, or a 320 px screen. | Shows it works in the real app, not just in tests. |
 | 7. Self-review | Read your own diff. Is anything out of scope? Were any tests weakened? What about accessibility? | Catches what the tests missed. |
-| 8. Evidence | A report mapping every criterion to evidence, saved in `.verification/` and committed. | Lets a human check the claims quickly. |
+| 8. Evidence | A report mapping every criterion to evidence, saved in `.verification/` and committed. Check with `git show --stat` that every evidence file really is in the commit. | Lets a human check the claims quickly. A `.gitignore` rule can silently drop a log. |
 | 9. Reflect | What went well, what didn't, what to change in the pack. Raise it as an issue here. | The pack gets better with every run. |
 
 ## Ideas to try

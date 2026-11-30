@@ -1,6 +1,6 @@
 ---
 name: deliver-item
-description: Deliver a GitHub issue in this repository from start to finish. Reads the issue, implements it with tests, runs npm run verify, and saves evidence for each acceptance criterion. Use when the user runs /deliver-item <issue-number>.
+description: Deliver a GitHub issue in this repository from start to finish. Reads the issue, implements it with tests, runs the project's verify command, and saves evidence for each acceptance criterion. Use when the user runs /deliver-item <issue-number>.
 argument-hint: <issue-number>
 ---
 
@@ -20,19 +20,20 @@ You are delivering one GitHub issue in the current repository. Work through the 
 ## 2. Check the starting point
 
 - Run `git status`. If there are uncommitted changes, stop and ask the user what to do with them.
-- Run `npm ci` if `node_modules` is missing, then `npm run verify`. If it fails before you have changed anything, stop and report it. Don't fix unrelated problems.
+- Read the project's stack adapter: the `evidence-adapter` block in `AGENTS.md`. Note its `setup` and `verify` commands. If there's no adapter, ask the user which command verifies the project.
+- Run `setup` if the project isn't set up yet (for example, `node_modules` is missing), then `verify`. If it fails before you have changed anything, stop and report it. Don't fix unrelated problems.
 - Create a branch: `git switch -c issue-<number>`.
 
 ## 3. Implement
 
 - Make the smallest change that meets the acceptance criteria. Follow the existing code style.
-- Add tests for every criterion that can be tested automatically: unit and component tests in `tests/`, browser tests in `tests/e2e/`.
+- Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
 - Don't delete, skip or weaken existing tests.
 
 ## 4. Verify
 
 - Create `.verification/issue-<number>/`.
-- Run `npm run verify > .verification/issue-<number>/verify.log 2>&1` and read the result.
+- Run the adapter's `verify` command with its output saved: `<verify> > .verification/issue-<number>/verify.log 2>&1`. Read the result.
 - If it fails, fix the problem and run it again. If it still fails after three attempts, stop and report what is failing.
 
 ## 5. Write the evidence
@@ -40,8 +41,9 @@ You are delivering one GitHub issue in the current repository. Work through the 
 Write `.verification/issue-<number>/report.md` with:
 
 - the issue title and link
-- a table with one row per acceptance criterion and the columns **Criterion**, **Result** and **Evidence**
+- a table with one row per acceptance criterion and the columns **Criterion**, **Result**, **Evidence type** and **Evidence**
   - **Result** is `Met`, `Not met` or `Not verified`
+  - **Evidence type** is `test`, `runtime` or `static`, as described in `AGENTS.md`
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
 - the files you changed
 - the commands you ran

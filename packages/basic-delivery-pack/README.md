@@ -7,10 +7,10 @@ A deliberately simple `/deliver-item` skill for the Cyprus AI Upskilling Program
 `/deliver-item <issue-number>` asks the agent to:
 
 1. Read the GitHub issue and list its acceptance criteria.
-2. Check that the repository is clean and `npm run verify` passes before changing anything.
+2. Read the project's stack adapter (`AGENTS.md`), and check that the repository is clean and its verify command passes before changing anything.
 3. Implement the issue on a new branch, with tests.
-4. Run `npm run verify` and save the output.
-5. Write `.verification/issue-<number>/report.md`, with one row per acceptance criterion and the evidence for each.
+4. Run the verify command and save the output.
+5. Write `.verification/issue-<number>/report.md`, with one row per acceptance criterion, its evidence type (test, runtime or static) and the evidence.
 6. Commit everything. It doesn't push.
 
 All of it is in one file: [`.apm/skills/deliver-item/SKILL.md`](.apm/skills/deliver-item/SKILL.md).
@@ -29,15 +29,15 @@ Then start Claude Code and run `/deliver-item <issue-number>`.
 ## What it needs
 
 - The `gh` CLI, signed in, so it can read the issue. Without it, the skill asks you to paste the issue text.
-- Node.js and the Playwright browser (see the island-hopper README).
-- Permission to run `git`, `npm` and `gh` commands, and to edit files in the repository.
+- A repository with an `AGENTS.md` stack adapter, such as island-hopper, and the toolchain it names (for island-hopper, Node.js and the Playwright browser).
+- Permission to run `git`, `gh` and the project's commands (`npm` for island-hopper), and to edit files in the repository.
 
 ## Known limits
 
 It's basic on purpose, and it does **not** meet all the [required evidence](../../docs/improving-your-pack.md#required-the-evidence-every-pack-must-leave). It writes `report.md` and `verify.log`, but:
 
 - the report has no run details (commit, pack version, agent, model)
-- there's no ledger, screenshots or transcript
+- there's no ledger, runtime evidence (screenshots) or transcript
 - it doesn't check that the evidence was committed
 - it doesn't raise a Reflection issue
 

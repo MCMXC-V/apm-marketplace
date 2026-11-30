@@ -8,6 +8,9 @@ This is deterministic: the same repository state always gives the same answer.
 - Exit 2: evidence is missing. Claude Code shows stderr to the agent and sends it back to work.
 - If the agent has already been sent back once (stop_hook_active), it warns instead of blocking,
   so the session can never get stuck in a loop.
+- The runtime evidence folder comes from the repository's stack adapter: the `evidence-adapter`
+  block in AGENTS.md (`runtime_evidence: screenshots/` in island-hopper). Without one, it
+  expects screenshots/.
 """
 import json
 import os
@@ -16,11 +19,26 @@ import subprocess
 import sys
 
 REQUIRED_FILES = ["report.md", "ledger.md", "verify.log"]
+DEFAULT_RUNTIME_EVIDENCE = "screenshots/"
 
 
 def git(repo, *args):
     result = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
     return result.stdout.strip()
+
+
+def read_adapter(repo):
+    """Return the key: value pairs in AGENTS.md's ```yaml evidence-adapter block, or {}."""
+    try:
+        with open(os.path.join(repo, "AGENTS.md"), encoding="utf-8") as file:
+            text = file.read()
+    except OSError:
+        return {}
+    block = re.search(r"^```ya?ml evidence-adapter\s*\n(.*?)^```", text, re.MULTILINE | re.DOTALL)
+    if not block:
+        return {}
+    pairs = re.findall(r"^([A-Za-z_]+):\s*(.+?)\s*$", block.group(1), re.MULTILINE)
+    return dict(pairs)
 
 
 def main():
@@ -38,8 +56,9 @@ def main():
     # Read the last commit, not the index: a staged but uncommitted file doesn't count.
     committed = set(git(repo, "ls-tree", "-r", "--name-only", "HEAD", "--", folder).splitlines())
     missing = [folder + name for name in REQUIRED_FILES if folder + name not in committed]
-    if not any(path.startswith(folder + "screenshots/") for path in committed):
-        missing.append(folder + "screenshots/ (at least one image)")
+    runtime = read_adapter(repo).get("runtime_evidence", DEFAULT_RUNTIME_EVIDENCE).strip("/") + "/"
+    if not any(path.startswith(folder + runtime) for path in committed):
+        missing.append(folder + runtime + " (at least one file of runtime evidence)")
 
     if not missing:
         return 0

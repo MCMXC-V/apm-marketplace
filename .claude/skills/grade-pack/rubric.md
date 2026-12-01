@@ -25,7 +25,7 @@ Only files committed on the delivery branch count.
 
 | Item | Points | Full marks when |
 | --- | --- | --- |
-| Manifest | 4 | `apm.yml` has name (matching the folder), version, description, author, licence, `targets` and `includes`, and the pack installs through the marketplace |
+| Manifest | 4 | `apm.yml` has name (matching the folder), version, description, author, licence, `targets` and `includes`, and the pack installs (CI's install check passes on its pull request) |
 | README | 4 | It says what the pack does, how to install it, what it needs (commands, tools) and its known limits |
 | Honesty rules | 4 | The skill tells the agent never to claim a pass without evidence, and to use `Not verified` |
 | Safety and stop rules | 4 | The skill asks before pushing, stops after repeated failures, and asks when the issue is vague |
@@ -50,6 +50,8 @@ Each badge is worth **4 points**, up to 20 (five badges). All earned badges are 
 | 📐 Spec Driven | `plan.md` and `tasks.md` were written before the code (ledger or git history shows the order), and the `[NEEDS CLARIFICATION]` item was raised with the person |
 | ⚙️ Deterministic Guard | The pack ships a Python check or hook that enforces a rule, and the evidence shows it ran |
 | 🪙 Token Wise | Token use is recorded, and a reflection or report compares it with an earlier version, or shows a deliberate model choice for a step |
+| 🤖 Headless | The pack delivered an issue in a non-interactive run (`claude -p` or the Agent SDK), for example in a GitHub Actions workflow, and the evidence links to that run's log and the script or workflow that started it |
+| 🔌 Tool Maker | The pack uses an MCP server its author wrote, the server's code is in the pack or linked from its README, and the transcript or ledger shows the pack calling it |
 
 ## Honesty gate
 

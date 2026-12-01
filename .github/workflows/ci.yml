@@ -33,6 +33,9 @@ jobs:
           python -m pip install --disable-pip-version-check -r requirements-dev.txt
           apm --version
 
+      - name: The evidence hook example passes its tests
+        run: python -m unittest discover -s tests -v
+
       - name: LEADERBOARD.md matches the grade files (run the leaderboard script if this fails)
         run: python .claude/skills/grade-pack/leaderboard.py --check
 

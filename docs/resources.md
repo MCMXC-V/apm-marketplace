@@ -10,6 +10,11 @@ New to some of this? Start with the ⭐ links in each section.
 - [Claude Code hooks](https://code.claude.com/docs/en/hooks): deterministic rules the agent can't skip
 - [Claude Code: manage costs](https://code.claude.com/docs/en/costs): token usage and how to reduce it
 - [Claude Code best practices](https://www.anthropic.com/engineering/claude-code-best-practices): tips from the team that builds it
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless): `claude -p`, for scripts and CI
+- [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions): running an agent in a workflow
+- [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview): Claude Code as a library, for building your own agents
+- [Claude Code and MCP](https://code.claude.com/docs/en/mcp): connecting tools, and sharing them with `.mcp.json`
+- [Model Context Protocol](https://modelcontextprotocol.io/): the standard behind MCP, and how to [build a server](https://modelcontextprotocol.io/docs/develop/build-server)
 
 ## Writing good instructions (prompting)
 

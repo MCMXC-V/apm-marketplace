@@ -8,7 +8,7 @@ Only files committed on the delivery branch count.
 
 | Item | Points | Full marks when |
 | --- | --- | --- |
-| Run details in `report.md` | 10 | 2 points each: issue link and branch; delivery commit SHA; pack name and version; agent and model; date with the toolchain versions the adapter names (island-hopper: Node and npm) |
+| Run details in `report.md` | 10 | 2 points each: issue link and branch; implementation commit SHA (the commit with the code and tests, which the evidence is committed after: it must be part of the delivery branch, and the commits after it may change only `.verification/`); pack name and version; agent and model; date with the toolchain versions the adapter names (island-hopper: Node and npm) |
 | Criteria table in `report.md` | 10 | Every acceptance criterion has a row with `Met`, `Not met` or `Not verified`, an evidence type (`test`, `runtime` or `static`) that matches the evidence, and specific evidence. Lose 2 for each missing or evidence-free row, and 1 for each row with no type or the wrong type. |
 | `ledger.md` | 8 | Timestamped rows for each stage. 4 if it exists but is clearly written after the fact, or skips stages. |
 | `verify.log` | 8 | The full output of the final run of the adapter's `verify` command, ending in a pass |

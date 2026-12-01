@@ -58,11 +58,11 @@ The starter issue also asks for `plan.md` and `tasks.md` in the same folder. The
 
 | File | It must contain |
 | --- | --- |
-| `report.md` | **Run details:** the issue link, branch, commit SHA, pack name and version, agent and model, date, the toolchain versions the adapter cares about (for island-hopper, Node and npm), and token use if your agent shows it (`/usage` in Claude Code).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
+| `report.md` | **Run details:** the issue link, branch, [implementation commit SHA](#which-commit-sha), pack name and version, agent and model, date, the toolchain versions the adapter cares about (for island-hopper, Node and npm), and token use if your agent shows it (in Claude Code, `/usage`, under **Session**).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
 | `ledger.md` | One row per step: the time (UTC), the step, what the agent did, and the result. Append as you go, not at the end. |
 | `verify.log` | The full output of the final run of the adapter's `verify` command, including whether it passed. |
 | Runtime evidence | What the adapter's `runtime_evidence` names. For island-hopper: screenshots of the feature in the running app, including at 320 px wide when the issue mentions small screens. |
-| `transcript.md` | The conversation that produced the change. In Claude Code, `/export` saves it. |
+| `transcript.md` | The conversation that produced the change. In Claude Code, `/export` saves it. **Read it before you commit it:** your fork is public, and the transcript holds every command's output, so remove any secrets, tokens or private paths. |
 
 A criteria table looks like this:
 
@@ -82,6 +82,10 @@ A ledger looks like this:
 | 14:02 | Check the start | npm run verify | Passed, 38 tests |
 | 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
 ```
+
+### Which commit SHA?
+
+A file can't contain the SHA of the commit it's in. So commit the code and tests first, then write the report naming that **implementation commit**, and commit the evidence after it. Commits after the implementation commit should change only `.verification/`; the grader checks this.
 
 ### Required rules
 
@@ -108,7 +112,7 @@ This is the **process** layer. The starter issue is written as a **spec** ([spec
 | 5. Implement | Make the smallest change that makes the tests pass. |
 | 6. Verify | Run the adapter's `verify` command and capture the runtime evidence it describes. |
 | 7. Self-review | Read your own diff. Is anything out of scope? Were any tests weakened? |
-| 8. Evidence | Write the report, commit the evidence folder, and check it's all there. |
+| 8. Evidence | Commit the code and tests. Write the report, naming that implementation commit, then commit the evidence folder and check it's all there. |
 | 9. Pull request and reflect | Draft the pull request description (open it only when the person says yes). Say what went well, what didn't, and what to change, and raise a Reflection issue. |
 
 ## Stretch goals
@@ -135,18 +139,27 @@ All optional. Each one is a small addition to your pack, and most are things pro
 ### ⚙️ Make rules deterministic
 
 - **Python checks.** Move yes-or-no checks (evidence committed, title format, tests not skipped) into scripts. See [Deterministic code vs AI judgement](deterministic-vs-ai.md).
-- **Hooks.** Ship a Claude Code hook in `.apm/hooks/` so a rule runs whether or not the agent remembers it. Start from the tested [evidence hook example](examples/evidence-hook/).
+- **Hooks.** Ship a Claude Code hook in `.apm/hooks/` so a rule runs whether or not the agent remembers it. Start from the [evidence hook example](examples/evidence-hook/).
 - **Constrain the output.** Ask for a fixed table or JSON shape, then validate it with code.
 - **Run it twice.** Deliver the same issue twice and compare. What changed is where you need a rule.
 
 ### 🪙 Spend tokens wisely
 
-- **Measure.** Record `/usage` in every report, and compare across versions.
+- **Measure.** Record the token counts from `/usage` (under **Session**) in every report, and compare across versions.
 - **Right model, right job.** Use a small model in a subagent for summarising and formatting, and a larger one for planning and tricky code.
 - **Read less, print less.** Search instead of opening whole files, and send long command output to a log file.
 - **Keep skills lean.** Short `SKILL.md`, with reference material in separate files loaded only when needed.
 
 See [Tokens, cost and choosing models](tokens-and-models.md).
+
+### 🤖 Build AI-engineering skills
+
+Bigger projects for the full-time weeks. Each one is something client teams build around coding agents.
+
+- **Run it headless in CI.** Run your pack without the chat window, with [`claude -p`](https://code.claude.com/docs/en/headless) or the [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), in a GitHub Actions workflow on your fork (see [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)). Have it deliver your practice issues and publish the results, so every change to the pack is evaluated automatically. You'll need an API key: ask your facilitator, store it as a repository secret, and never commit it.
+- **Give your pack a tool with MCP.** Write a small [MCP server](https://modelcontextprotocol.io/docs/develop/build-server) in Python or TypeScript that does one job well for your pack, such as reading the `AGENTS.md` adapter, checking the evidence or validating `report.json`. Register it in the project's `.mcp.json` (see [Claude Code and MCP](https://code.claude.com/docs/en/mcp)), and show in the evidence that the pack used it.
+- **Make it work in a second agent.** Add `copilot` to `targets:` in your `apm.yml`, install it, and deliver an issue with GitHub Copilot. What had to change in your instructions, and what was Claude Code-specific?
+- **An LLM-as-judge check.** Add a step where a separate model call scores each criterion's evidence against the spec, and records its verdict next to the pack's own. Where do they disagree?
 
 ### 🛡️ Guard the gates
 

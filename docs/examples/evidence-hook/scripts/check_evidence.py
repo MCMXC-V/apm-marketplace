@@ -4,6 +4,9 @@
 This is deterministic: the same repository state always gives the same answer.
 
 - It only acts on branches named issue-<n>. Any other branch passes.
+- It only acts once .verification/issue-<n>/report.md exists in the working tree, which means the
+  agent has reached the evidence stage. Before that, the agent may stop to ask a question or to
+  wait for approval of its plan, and blocking it then would push it to guess instead of asking.
 - Exit 0: nothing to do, or all evidence is present.
 - Exit 2: evidence is missing. Claude Code shows stderr to the agent and sends it back to work.
 - If the agent has already been sent back once (stop_hook_active), it warns instead of blocking,
@@ -53,6 +56,10 @@ def main():
         return 0
 
     folder = f".verification/issue-{match.group(1)}/"
+    # No report yet: the agent hasn't reached the evidence stage, so let it stop (to ask, for example).
+    if not os.path.isfile(os.path.join(repo, folder, "report.md")):
+        return 0
+
     # Read the last commit, not the index: a staged but uncommitted file doesn't count.
     committed = set(git(repo, "ls-tree", "-r", "--name-only", "HEAD", "--", folder).splitlines())
     missing = [folder + name for name in REQUIRED_FILES if folder + name not in committed]

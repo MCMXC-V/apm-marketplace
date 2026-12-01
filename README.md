@@ -175,7 +175,8 @@ packages/
   basic-delivery-pack/             The simple starter pack
   <github-user>-delivery-pack/     Yours
 docs/                              Curriculum, guides and resources
-docs/examples/evidence-hook/       A tested Python Stop hook to copy into your pack
+docs/examples/evidence-hook/       A Python Stop hook to copy into your pack
+tests/                             Tests for the evidence hook, run by CI
 grades/                            One grade file per graded pack version
 LEADERBOARD.md                     Generated from grades/
 .claude/skills/grade-pack/         The maintainers' grading skill and rubric

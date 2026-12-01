@@ -99,7 +99,7 @@ apm uninstall basic-delivery-pack@apm-marketplace
 
 3. **Edit `packages/<github-user>-delivery-pack/apm.yml`**: change `name` to match the folder, and set `version` to `0.1.0`, `description` and `author`.
 
-Don't edit the root `apm.yml` or `.claude-plugin/marketplace.json`. Everyone's pack is listed there, so a maintainer adds yours after your pull request is merged (step 6). That way, people's pull requests don't conflict with each other.
+Don't edit the root `apm.yml` or `.claude-plugin/marketplace.json`. Maintainers list everyone's pack there at the end of the course (step 6), so people's pull requests don't conflict with each other.
 
 ## Step 3: Install it while you work on it
 
@@ -140,7 +140,7 @@ git push -u origin issue-<issue-number>
 
 Your pack says what to do and what proof to leave; island-hopper's `AGENTS.md`, which is loaded into every session, says how to do it there ([more](docs/improving-your-pack.md#your-pack-and-the-projects-agentsmd)).
 
-When you make a new version, bump `version` in your pack's own `apm.yml`. A maintainer updates the marketplace after merging.
+When you make a new version, bump `version` in your pack's own `apm.yml`.
 
 ## Step 5: Reflect
 
@@ -156,7 +156,9 @@ Use the [Reflection form](https://github.com/calum-tomeny-epam/apm-marketplace/i
 
 Open a pull request from your fork that changes **only your pack folder**. CI checks that every pack installs and provides `/deliver-item`.
 
-Share early: open the pull request as soon as your pack has had one real run (week 2 in the [curriculum](docs/curriculum.md)), then open a new one for each new version. Once it's merged and a maintainer has added it to the marketplace, anyone can install it:
+Share early: open the pull request as soon as your pack has had one real run (week 2 in the [curriculum](docs/curriculum.md)), then open a new one for each new version. During the course, others install it from your fork (step 3).
+
+At the end of the course, maintainers add every finished pack to the marketplace in one go. After that, anyone can install it by name:
 
 ```sh
 apm marketplace update apm-marketplace
@@ -164,19 +166,19 @@ apm install <github-user>-delivery-pack@apm-marketplace --target claude
 ```
 
 <details>
-<summary>For maintainers: adding a merged pack to the marketplace</summary>
+<summary>For maintainers: listing the packs at the end of the course</summary>
 
-On an up-to-date `main`, register a new pack, or update an existing pack's version, then regenerate the catalogue and commit both files:
+On an up-to-date `main`, register each new pack, or update an existing pack's version, then regenerate the catalogue and commit both files in one commit:
 
 ```sh
 apm marketplace package add ./packages/<pack> --name <pack> --version <version> --no-verify   # new pack
 apm marketplace package set <pack> --version <version>                                        # new version
 apm pack --offline
 git add apm.yml .claude-plugin/marketplace.json
-git commit -m "List <pack> v<version> in the marketplace"
+git commit -m "List the course's packs in the marketplace"
 ```
 
-Batch several packs into one commit if you're merging a few at once.
+Run the `add` or `set` line once per pack before `apm pack`. Packs that aren't listed still work in the course: CI installs them from their folders, and the grader reads them from `packages/`.
 
 </details>
 

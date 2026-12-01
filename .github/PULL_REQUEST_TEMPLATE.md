@@ -15,6 +15,6 @@
 
 ## Checklist
 
-- [ ] My changes are only in `packages/<my-pack>/` (a maintainer adds the pack to `apm.yml` and `.claude-plugin/marketplace.json` after merging)
+- [ ] My changes are only in `packages/<my-pack>/` (maintainers list packs in `apm.yml` and `.claude-plugin/marketplace.json` at the end of the course)
 - [ ] My pack has a README that says what it does and what it needs
 - [ ] I've installed it into my island-hopper fork and run it

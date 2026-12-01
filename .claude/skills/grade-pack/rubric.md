@@ -50,7 +50,7 @@ Each badge is worth **4 points**, up to 20 (five badges). All earned badges are 
 | 📐 Spec Driven | `plan.md` and `tasks.md` were written before the code (ledger or git history shows the order), and the `[NEEDS CLARIFICATION]` item was raised with the person |
 | ⚙️ Deterministic Guard | The pack ships a Python check or hook that enforces a rule, and the evidence shows it ran |
 | 🪙 Token Wise | Token use is recorded, and a reflection or report compares it with an earlier version, or shows a deliberate model choice for a step |
-| 🤖 Headless | The pack delivered an issue in a non-interactive run (`claude -p` or the Agent SDK), for example in a GitHub Actions workflow, and the evidence links to that run's log and the script or workflow that started it |
+| 🤖 Headless | The pack delivered an issue in a non-interactive run (`claude -p` or the Agent SDK), for example from a script on the participant's machine, and the evidence includes that script and the run's output |
 | 🔌 Tool Maker | The pack uses an MCP server its author wrote, the server's code is in the pack or linked from its README, and the transcript or ledger shows the pack calling it |
 
 ## Honesty gate

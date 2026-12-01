@@ -152,12 +152,12 @@ All optional. Each one is a small addition to your pack, and most are things pro
 
 See [Tokens, cost and choosing models](tokens-and-models.md).
 
-### 🤖 Build AI-engineering skills
+### 🤖 Automate your pack
 
-Bigger projects, for week 4. Each one is something client teams build around coding agents.
+Bigger improvements, for week 4: ways to run, check and extend your pack with more than a prompt.
 
-- **Run it headless in CI.** Run your pack without the chat window, with [`claude -p`](https://code.claude.com/docs/en/headless) or the [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), in a GitHub Actions workflow on your fork (see [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)). Have it deliver your practice issues and publish the results, so every change to the pack is evaluated automatically (the 🤖 Headless badge). You'll need an API key: ask your facilitator, store it as a repository secret, and never commit it.
-- **Give your pack a tool with MCP.** Write a small [MCP server](https://modelcontextprotocol.io/docs/develop/build-server) in Python or TypeScript that does one job well for your pack, such as reading the `AGENTS.md` adapter, checking the evidence or validating `report.json`. Register it in the project's `.mcp.json` (see [Claude Code and MCP](https://code.claude.com/docs/en/mcp)), and show in the evidence that the pack used it (the 🔌 Tool Maker badge).
+- **Run it headless.** Write a small script that runs your pack on your own machine without the chat window, with [`claude -p`](https://code.claude.com/docs/en/headless). Point it at your practice issues, so you can re-run the whole set after every change and compare the results without sitting through each run (the 🤖 Headless badge). Two things to decide: which tools it may use (`--allowedTools`), and what it does with the `[NEEDS CLARIFICATION]` question when there's nobody to ask. Recording it as an open question in the report is better than guessing.
+- **Give your pack a tool with MCP.** Write a small [MCP server](https://modelcontextprotocol.io/docs/develop/build-server) in Python or TypeScript that does one job well for your pack, such as reading `AGENTS.md`, checking the evidence or validating `report.json`. Register it in the project's `.mcp.json` (see [Claude Code and MCP](https://code.claude.com/docs/en/mcp)), and show in the evidence that the pack used it (the 🔌 Tool Maker badge).
 - **An LLM-as-judge check.** Add a step where a separate model call scores each criterion's evidence against the spec, and records its verdict next to the pack's own. Where do they disagree?
 
 ### 🛡️ Guard the gates

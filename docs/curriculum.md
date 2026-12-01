@@ -10,7 +10,7 @@ The Cyprus AI Upskilling Program - Agentic Software Delivery runs over four week
 | 🏝️ 1 | First delivery | The basic pack delivering your issue, and your own pack following the process stages |
 | 📜 2 | The evidence contract | Every criterion with typed evidence, a report, ledger and verify log, your first Reflection, your pack's pull request and a baseline grade |
 | 🛡️ 3 | Guards and efficiency | All the required evidence, a Python check, a token comparison, evals, a pack review with a partner and the mystery-issue test |
-| 🎉 4 | Level up and show off | An AI-engineering project, stretch goals, a final grade and a demo |
+| 🎉 4 | Level up and show off | A bigger pack improvement, stretch goals, a final grade and a demo |
 
 ## What you'll be able to do
 
@@ -20,7 +20,7 @@ By the end, you'll be able to:
 - write and package agent instructions (skills, agents and hooks) that a team can install and reuse
 - decide what belongs in deterministic code and what needs the model, and enforce rules with scripts and hooks
 - measure and reduce an agent's token use, time and the human interventions it needs
-- run an agent outside the chat window, for example in CI, and evaluate it on more than one issue
+- run your pack from a script, without the chat window, and evaluate it on more than one issue
 
 ## One idea to hold on to
 
@@ -97,10 +97,10 @@ Tick every box before the first session, so week 1 is spent delivering, not inst
 
 **Do**
 1. Fix in the pack whatever went wrong on the mystery issue, run it again, and re-run your eval set.
-2. **Do one AI-engineering project** from the [stretch goals](improving-your-pack.md#-build-ai-engineering-skills): run your pack headless in CI (🤖 Headless), or give it a tool through an MCP server you write (🔌 Tool Maker).
+2. **Make one bigger improvement** from [Automate your pack](improving-your-pack.md#-automate-your-pack): run your pack headless from a script (🤖 Headless), or give it a tool through an MCP server you write (🔌 Tool Maker).
 3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example splitting the pack into skills, a reviewer agent, `report.json`, an accessibility scan, or writing an adapter for another repository you know.
 4. Bump your pack's version, open a pull request for it, push the delivery branch, and ask for your final grade. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
-5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your AI-engineering project, and your grade.
+5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your bigger improvement, and your grade.
 
 **Checkpoint:** your final version's pull request is open and you've asked for a grade. Once the grade is merged, your pack's newest score shows on the [leaderboard](../LEADERBOARD.md).
 
@@ -120,7 +120,7 @@ Read each one when you reach the moment in the first column, not before. Starred
 | A rule keeps getting skipped | Scripts and hooks | ⭐ [Deterministic code vs AI judgement](deterministic-vs-ai.md), [Claude Code hooks](https://code.claude.com/docs/en/hooks) |
 | Runs get slow or expensive | Tokens, models and subagents | ⭐ [Tokens, cost and choosing models](tokens-and-models.md), [costs](https://code.claude.com/docs/en/costs), [subagents](https://code.claude.com/docs/en/sub-agents) |
 | Building your eval set | Evaluating agents | ⭐ [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [Stretch goals: Measure and grow](improving-your-pack.md#-measure-and-grow) |
-| Running your pack in CI | Headless agents and the Agent SDK | ⭐ [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), [GitHub Actions](https://code.claude.com/docs/en/github-actions), [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) |
+| Running your pack from a script | Headless runs | ⭐ [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) |
 | Giving your pack a tool | MCP servers | ⭐ [Claude Code and MCP](https://code.claude.com/docs/en/mcp), [build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) |
 | Choosing stretch goals | Reviewer agents, accessibility, mutation testing | [Stretch goals](improving-your-pack.md#stretch-goals) |
 | Before asking for a grade | How you'll be scored | [How grading works](../grades/README.md), [rubric](../.claude/skills/grade-pack/rubric.md) |

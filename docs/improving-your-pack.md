@@ -10,7 +10,7 @@ Two companion guides go deeper: [Deterministic code vs AI judgement](determinist
 
 ## Your pack and the project's `AGENTS.md`
 
-Your pack says **what to do** and **what proof to leave**. The project's [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md) says **how** to do it in that project: the verify command, where tests live and how to take screenshots.
+Your pack says **what to do** and **what proof to leave**. The project's [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md) says **how** to do it in that project: the verify command, where tests live and how to record screenshots and video.
 
 island-hopper's `CLAUDE.md` loads `AGENTS.md` into every Claude Code session, so the agent already knows these details. Your pack can say "run the project's verify command" and leave the details to `AGENTS.md`, rather than copying them in.
 
@@ -21,7 +21,7 @@ Every row of your criteria table names one of these:
 | Type | What it proves | In island-hopper |
 | --- | --- | --- |
 | **Test** | Automated, repeatable behaviour | Vitest, React Testing Library and Playwright tests |
-| **Runtime observation** | It really works when running | Screenshots of the running app, 320 px wide when the issue asks |
+| **Runtime observation** | It really works when running | Screenshots and a video of the running app, at desktop size and 320 px wide (`npm run evidence`) |
 | **Static check** | The code is well formed | Lint and type-check lines in `verify.log` |
 
 ### For scripts: the block in `AGENTS.md`
@@ -46,7 +46,7 @@ After a run, your fork must contain this folder, committed on the delivery branc
   report.md          Criteria table and run details
   ledger.md          Timeline of what the agent did
   verify.log         Full output of the project's verify command
-  <runtime evidence> As AGENTS.md describes (island-hopper: screenshots/)
+  <runtime evidence> As AGENTS.md describes (island-hopper: screenshots/ and video/)
   transcript.md      The saved agent session
 ```
 
@@ -57,7 +57,7 @@ The starter issue also asks for `plan.md` and `tasks.md` in the same folder. The
 | `report.md` | **Run details:** the issue link, branch, [implementation commit SHA](#which-commit-sha), pack name and version, agent and model, date, the toolchain versions that matter for the project (for island-hopper, Node and npm), and token use if your agent shows it (in Claude Code, `/usage`, under **Session**).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
 | `ledger.md` | One row per step: the time (UTC), the step, what the agent did, and the result. Append as you go, not at the end. |
 | `verify.log` | The full output of the final run of the project's `verify` command, including whether it passed. |
-| Runtime evidence | What `AGENTS.md` describes as runtime evidence. For island-hopper: screenshots of the feature in the running app, including at 320 px wide when the issue mentions small screens. |
+| Runtime evidence | What `AGENTS.md` describes as runtime evidence. For island-hopper: screenshots and a video of the feature in the running app, at desktop size and 320 px wide. `npm run evidence` records both from a short walkthrough your pack writes (see island-hopper's `AGENTS.md`). |
 | `transcript.md` | The conversation that produced the change. In Claude Code, `/export` saves it. **Read it before you commit it:** your fork is public, and the transcript holds every command's output, so remove any secrets, tokens or private paths. |
 
 A criteria table looks like this:
@@ -66,7 +66,7 @@ A criteria table looks like this:
 | # | Criterion | Result | Evidence type | Evidence |
 | --- | --- | --- | --- | --- |
 | 2 | Postcard text matches the example | Met | test | tests/component/Postcard.test.tsx › "shows the example postcard line by line" |
-| 6 | Usable at 320 px | Met | runtime | screenshots/postcard-320px.png |
+| 6 | Usable at 320 px | Met | runtime | screenshots/postcard-small-screen.png, video/copy-the-postcard-small-screen.webm |
 | 7 | verify passes | Met | static | verify.log: lint, typecheck, 46 tests, build and 5 browser tests passed |
 ```
 

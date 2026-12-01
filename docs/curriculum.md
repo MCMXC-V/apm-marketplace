@@ -4,21 +4,13 @@
 
 The Cyprus AI Upskilling Program - Agentic Software Delivery runs over four weeks. There's no separate foundation phase: **you deliver a real issue in week 1**, and learn agents, skills and APM by using them. The [skills list](#skills-to-pick-up-along-the-way) at the end tells you what to read, and when.
 
-## Time
-
-- **Before week 1:** setup, on your own time. It isn't part of the weekly hours.
-- **Weeks 1 and 2: at least 8 hours a week**, including the weekly session. Each week's tasks are sized to fit in 8 hours.
-- **Weeks 3 and 4: full-time.** This is where you go deeper: a second stack, evals, and building AI tooling of your own.
-
-A full delivery run, plus reading what it produced, takes roughly 30 to 60 minutes, so plan for a few runs a week in weeks 1 and 2.
-
-| Week | Time | Theme | You finish with |
-| --- | --- | --- | --- |
-| ⚓ Before week 1 | Your own time | Ready to start | Every box on the [checklist](#before-week-1-ready-to-start) ticked |
-| 🏝️ 1 | 8+ hours | First delivery | The basic pack delivering your issue, and your own pack following the process stages |
-| 📜 2 | 8+ hours | The evidence contract | Every criterion with typed evidence, a report, ledger and verify log, your first Reflection, your pack's pull request and a baseline grade |
-| 🛡️ 3 | Full-time | Guards and efficiency | All the required evidence, a Python check, a token comparison, evals, a pack review with a partner and the mystery-issue test |
-| 🎉 4 | Full-time | Level up and show off | An AI-engineering project, stretch goals, a final grade and a demo |
+| Week | Theme | You finish with |
+| --- | --- | --- |
+| ⚓ Before week 1 | Ready to start | Every box on the [checklist](#before-week-1-ready-to-start) ticked |
+| 🏝️ 1 | First delivery | The basic pack delivering your issue, and your own pack following the process stages |
+| 📜 2 | The evidence contract | Every criterion with typed evidence, a report, ledger and verify log, your first Reflection, your pack's pull request and a baseline grade |
+| 🛡️ 3 | Guards and efficiency | All the required evidence, a Python check, a token comparison, evals, a pack review with a partner and the mystery-issue test |
+| 🎉 4 | Level up and show off | An AI-engineering project, stretch goals, a final grade and a demo |
 
 ## What you'll be able to do
 
@@ -85,7 +77,7 @@ Tick every box before the first session, so week 1 is spent delivering, not inst
 
 **Checkpoint:** your delivery branch has `report.md`, `ledger.md` and `verify.log` committed, every criterion has a typed piece of evidence, there's no `Met` without evidence, and your pack's pull request is open. Keep the token use: it's your baseline for week 3.
 
-## Week 3: Guards and efficiency (full-time)
+## Week 3: Guards and efficiency
 
 **Goal:** finish the required evidence, move rules out of the prompt and into code, spend fewer tokens, and find out how your pack does on issues it wasn't built for.
 
@@ -100,7 +92,7 @@ Tick every box before the first session, so week 1 is spent delivering, not inst
 
 **Checkpoint:** a Reflection issue comparing your week 2 and week 3 versions with numbers, your eval results, and what the mystery issue showed.
 
-## Week 4: Level up and show off (full-time)
+## Week 4: Level up and show off
 
 **Goal:** fix what the mystery issue found, build something new, get graded, and share what you learned.
 
@@ -137,8 +129,7 @@ Read each one when you reach the moment in the first column, not before. Starred
 ## For facilitators
 
 - **Setup:** send the ready-to-start checklist a few days before week 1, and offer a drop-in session for anyone who gets stuck. Installing tools can take a whole session for some people.
-- **Time:** weeks 1 and 2 are at least 8 hours each, including the weekly session; weeks 3 and 4 are full-time. Keep weeks 1 and 2 to their task lists, so nobody starts the full-time weeks behind.
-- **Weekly session:** the week's theme, hands-on help, and show-and-tell of reflections. In the full-time weeks, add a short daily check-in.
+- **Weekly session:** the week's theme, hands-on help, and show-and-tell of reflections.
 - **Pairing:** pair people at the start of week 3 for the pack review, and keep the pairs for swapping reviewer agents in week 4.
 - **Mystery issue:** post a small new spec at the start of week 3. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it. Best of all, put it in a second practice repository on a different stack (for example a small Python or Java API) with its own `AGENTS.md` adapter: that's the real test of whether packs hard-code nothing.
 - **Grading:** grade at the end of week 2 and again at the end of week 4. The week 2 grade is a baseline: runtime evidence, the transcript and the stretch badges come later, so expect low scores and say so. Each new pack version can be graded, so people can see their progress.

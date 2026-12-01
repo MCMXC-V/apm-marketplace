@@ -154,7 +154,7 @@ See [Tokens, cost and choosing models](tokens-and-models.md).
 
 ### 🤖 Build AI-engineering skills
 
-Bigger projects for the full-time weeks. Each one is something client teams build around coding agents.
+Bigger projects, for week 4. Each one is something client teams build around coding agents.
 
 - **Run it headless in CI.** Run your pack without the chat window, with [`claude -p`](https://code.claude.com/docs/en/headless) or the [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), in a GitHub Actions workflow on your fork (see [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)). Have it deliver your practice issues and publish the results, so every change to the pack is evaluated automatically. You'll need an API key: ask your facilitator, store it as a repository secret, and never commit it.
 - **Give your pack a tool with MCP.** Write a small [MCP server](https://modelcontextprotocol.io/docs/develop/build-server) in Python or TypeScript that does one job well for your pack, such as reading the `AGENTS.md` adapter, checking the evidence or validating `report.json`. Register it in the project's `.mcp.json` (see [Claude Code and MCP](https://code.claude.com/docs/en/mcp)), and show in the evidence that the pack used it.

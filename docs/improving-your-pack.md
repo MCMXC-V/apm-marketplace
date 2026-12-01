@@ -158,7 +158,6 @@ Bigger projects, for week 4. Each one is something client teams build around cod
 
 - **Run it headless in CI.** Run your pack without the chat window, with [`claude -p`](https://code.claude.com/docs/en/headless) or the [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), in a GitHub Actions workflow on your fork (see [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)). Have it deliver your practice issues and publish the results, so every change to the pack is evaluated automatically (the 🤖 Headless badge). You'll need an API key: ask your facilitator, store it as a repository secret, and never commit it.
 - **Give your pack a tool with MCP.** Write a small [MCP server](https://modelcontextprotocol.io/docs/develop/build-server) in Python or TypeScript that does one job well for your pack, such as reading the `AGENTS.md` adapter, checking the evidence or validating `report.json`. Register it in the project's `.mcp.json` (see [Claude Code and MCP](https://code.claude.com/docs/en/mcp)), and show in the evidence that the pack used it (the 🔌 Tool Maker badge).
-- **Make it work in a second agent.** Add `copilot` to `targets:` in your `apm.yml`, install it, and deliver an issue with GitHub Copilot. What had to change in your instructions, and what was Claude Code-specific?
 - **An LLM-as-judge check.** Add a step where a separate model call scores each criterion's evidence against the spec, and records its verdict next to the pack's own. Where do they disagree?
 
 ### 🛡️ Guard the gates

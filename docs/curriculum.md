@@ -97,7 +97,7 @@ Tick every box before the first session, so week 1 is spent delivering, not inst
 
 **Do**
 1. Fix in the pack whatever went wrong on the mystery issue, run it again, and re-run your eval set.
-2. **Do one AI-engineering project** from the [stretch goals](improving-your-pack.md#-build-ai-engineering-skills): run your pack headless in CI, give it a tool through an MCP server you write, or make it work in a second agent such as GitHub Copilot.
+2. **Do one AI-engineering project** from the [stretch goals](improving-your-pack.md#-build-ai-engineering-skills): run your pack headless in CI (🤖 Headless), or give it a tool through an MCP server you write (🔌 Tool Maker).
 3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example splitting the pack into skills, a reviewer agent, `report.json`, an accessibility scan, or writing an adapter for another repository you know.
 4. Bump your pack's version, open a pull request for it, push the delivery branch, and ask for your final grade. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
 5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your AI-engineering project, and your grade.

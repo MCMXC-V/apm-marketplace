@@ -41,6 +41,14 @@ body:
     attributes:
       label: Time taken
   - type: textarea
+    id: tokens
+    attributes:
+      label: Token use
+      description: From /usage in Claude Code, under Session (input, output and cache tokens, by model). If you're comparing with an earlier version of your pack, give both runs' numbers.
+      placeholder: |
+        v0.3.0: claude-sonnet-5-5 210k input, 18k output
+        v0.2.0: claude-sonnet-5-5 340k input, 25k output
+  - type: textarea
     id: next
     attributes:
       label: What you'll change in the pack next

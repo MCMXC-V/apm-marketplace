@@ -97,13 +97,9 @@ apm uninstall basic-delivery-pack@apm-marketplace
    cp -r packages/basic-delivery-pack packages/<github-user>-delivery-pack
    ```
 
-3. **Edit `packages/<github-user>-delivery-pack/apm.yml`**: change `name` to match the folder, and set `description` and `author`.
-4. **Add it to the marketplace list** and regenerate the catalogue:
+3. **Edit `packages/<github-user>-delivery-pack/apm.yml`**: change `name` to match the folder, and set `version` to `0.1.0`, `description` and `author`.
 
-   ```sh
-   apm marketplace package add ./packages/<github-user>-delivery-pack --name <github-user>-delivery-pack --version 0.1.0 --no-verify
-   apm pack --offline
-   ```
+Don't edit the root `apm.yml` or `.claude-plugin/marketplace.json`. Everyone's pack is listed there, so a maintainer adds yours after your pull request is merged (step 6). That way, people's pull requests don't conflict with each other.
 
 ## Step 3: Install it while you work on it
 
@@ -114,6 +110,18 @@ apm install ../apm-marketplace/packages/<github-user>-delivery-pack --target cla
 ```
 
 After you edit the pack, run the same command again to pick up the changes. Then start a new Claude Code session, so it loads the new version.
+
+**Trying a partner's pack** (week 3): their pack isn't in the marketplace yet, so install it from their fork. Both packs provide `/deliver-item`, so use a second clone of your island-hopper fork and keep your own setup untouched. From the folder that holds both your forks:
+
+```sh
+git clone https://github.com/<their-github-user>/apm-marketplace partner-marketplace
+git clone https://github.com/<github-user>/island-hopper island-hopper-partner
+cd island-hopper-partner
+gh repo set-default <github-user>/island-hopper
+apm install ../partner-marketplace/packages/<their-github-user>-delivery-pack --target claude
+```
+
+Then run `npm ci`, start `claude` there, and deliver one of your practice issues.
 
 ## Step 4: Deliver, check, improve
 
@@ -130,14 +138,9 @@ git push -u origin issue-<issue-number>
 - **Required:** the evidence every pack must leave behind (a report with run details and typed evidence for every criterion, a ledger, the `verify` log, runtime evidence such as screenshots, and the session transcript), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
 - **Stretch goals:** optional extras grouped by theme, from testing like a pro to giving your pack a personality.
 
-It starts with the idea that holds it all together: [three layers](docs/improving-your-pack.md#three-layers-process-evidence-contract-stack-adapter). Your pack owns the process and the evidence contract; each repository's `AGENTS.md` says how to produce the evidence there.
+Your pack says what to do and what proof to leave; island-hopper's `AGENTS.md`, which is loaded into every session, says how to do it there ([more](docs/improving-your-pack.md#your-pack-and-the-projects-agentsmd)).
 
-When you bump your pack's version in its `apm.yml`, update the marketplace too:
-
-```sh
-apm marketplace package set <github-user>-delivery-pack --version 0.2.0
-apm pack --offline
-```
+When you make a new version, bump `version` in your pack's own `apm.yml`. A maintainer updates the marketplace after merging.
 
 ## Step 5: Reflect
 
@@ -151,14 +154,31 @@ Use the [Reflection form](https://github.com/calum-tomeny-epam/apm-marketplace/i
 
 ## Step 6: Share your pack
 
-Open a pull request from your fork. Change only your pack folder, plus the updated `apm.yml` and `.claude-plugin/marketplace.json`. CI checks that every pack installs and provides `/deliver-item`.
+Open a pull request from your fork that changes **only your pack folder**. CI checks that every pack installs and provides `/deliver-item`.
 
-Share early: open the pull request as soon as your pack has had one real run (week 2 in the [curriculum](docs/curriculum.md)), then open a new one for each new version. Once it's merged, anyone can install it:
+Share early: open the pull request as soon as your pack has had one real run (week 2 in the [curriculum](docs/curriculum.md)), then open a new one for each new version. Once it's merged and a maintainer has added it to the marketplace, anyone can install it:
 
 ```sh
 apm marketplace update apm-marketplace
 apm install <github-user>-delivery-pack@apm-marketplace --target claude
 ```
+
+<details>
+<summary>For maintainers: adding a merged pack to the marketplace</summary>
+
+On an up-to-date `main`, register a new pack, or update an existing pack's version, then regenerate the catalogue and commit both files:
+
+```sh
+apm marketplace package add ./packages/<pack> --name <pack> --version <version> --no-verify   # new pack
+apm marketplace package set <pack> --version <version>                                        # new version
+apm pack --offline
+git add apm.yml .claude-plugin/marketplace.json
+git commit -m "List <pack> v<version> in the marketplace"
+```
+
+Batch several packs into one commit if you're merging a few at once.
+
+</details>
 
 ## Step 7: Get graded
 
@@ -169,13 +189,14 @@ See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/RE
 ## Repository layout
 
 ```text
-apm.yml                            The marketplace: lists every pack
-.claude-plugin/marketplace.json    Generated by `apm pack`. Commit it.
+apm.yml                            The marketplace: lists every pack (maintainers edit it)
+.claude-plugin/marketplace.json    Generated by `apm pack` (maintainers commit it)
 packages/
   basic-delivery-pack/             The simple starter pack
   <github-user>-delivery-pack/     Yours
 docs/                              Curriculum, guides and resources
-docs/examples/evidence-hook/       A tested Python Stop hook to copy into your pack
+docs/examples/evidence-hook/       A Python Stop hook to copy into your pack
+tests/                             Tests for the evidence hook, run by CI
 grades/                            One grade file per graded pack version
 LEADERBOARD.md                     Generated from grades/
 .claude/skills/grade-pack/         The maintainers' grading skill and rubric

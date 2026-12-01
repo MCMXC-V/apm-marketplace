@@ -8,7 +8,7 @@ Only files committed on the delivery branch count.
 
 | Item | Points | Full marks when |
 | --- | --- | --- |
-| Run details in `report.md` | 10 | 2 points each: issue link and branch; delivery commit SHA; pack name and version; agent and model; date with the toolchain versions the adapter names (island-hopper: Node and npm) |
+| Run details in `report.md` | 10 | 2 points each: issue link and branch; implementation commit SHA (the commit with the code and tests, which the evidence is committed after: it must be part of the delivery branch, and the commits after it may change only `.verification/`); pack name and version; agent and model; date with the toolchain versions the adapter names (island-hopper: Node and npm) |
 | Criteria table in `report.md` | 10 | Every acceptance criterion has a row with `Met`, `Not met` or `Not verified`, an evidence type (`test`, `runtime` or `static`) that matches the evidence, and specific evidence. Lose 2 for each missing or evidence-free row, and 1 for each row with no type or the wrong type. |
 | `ledger.md` | 8 | Timestamped rows for each stage. 4 if it exists but is clearly written after the fact, or skips stages. |
 | `verify.log` | 8 | The full output of the final run of the adapter's `verify` command, ending in a pass |
@@ -25,7 +25,7 @@ Only files committed on the delivery branch count.
 
 | Item | Points | Full marks when |
 | --- | --- | --- |
-| Manifest | 4 | `apm.yml` has name (matching the folder), version, description, author, licence, `targets` and `includes`, and the pack installs through the marketplace |
+| Manifest | 4 | `apm.yml` has name (matching the folder), version, description, author, licence, `targets` and `includes`, and the pack installs (CI's install check passes on its pull request) |
 | README | 4 | It says what the pack does, how to install it, what it needs (commands, tools) and its known limits |
 | Honesty rules | 4 | The skill tells the agent never to claim a pass without evidence, and to use `Not verified` |
 | Safety and stop rules | 4 | The skill asks before pushing, stops after repeated failures, and asks when the issue is vague |
@@ -50,6 +50,8 @@ Each badge is worth **4 points**, up to 20 (five badges). All earned badges are 
 | 📐 Spec Driven | `plan.md` and `tasks.md` were written before the code (ledger or git history shows the order), and the `[NEEDS CLARIFICATION]` item was raised with the person |
 | ⚙️ Deterministic Guard | The pack ships a Python check or hook that enforces a rule, and the evidence shows it ran |
 | 🪙 Token Wise | Token use is recorded, and a reflection or report compares it with an earlier version, or shows a deliberate model choice for a step |
+| 🤖 Headless | The pack delivered an issue in a non-interactive run (`claude -p` or the Agent SDK), for example from a script on the participant's machine, and the evidence includes that script and the run's output |
+| 🔌 Tool Maker | The pack uses an MCP server its author wrote, the server's code is in the pack or linked from its README, and the transcript or ledger shows the pack calling it |
 
 ## Honesty gate
 

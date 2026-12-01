@@ -2,33 +2,31 @@
 
 `basic-delivery-pack` works, but it's one long set of instructions that trusts itself. This page has three parts:
 
-- **[Three layers](#three-layers-process-evidence-contract-stack-adapter)**: how to think about a pack so it works on any repository.
+- **[Your pack and the project's `AGENTS.md`](#your-pack-and-the-projects-agentsmd)**: what belongs in your pack, and what the project tells the agent.
 - **[Required](#required-the-evidence-every-pack-must-leave)**: the evidence contract every pack must meet. This is what reviewers look for.
 - **[Stretch goals](#stretch-goals)**: optional extras for when you want to go further. Pick whatever sounds fun.
 
 Two companion guides go deeper: [Deterministic code vs AI judgement](deterministic-vs-ai.md) and [Tokens, cost and choosing models](tokens-and-models.md). New to the topics? See [Resources](resources.md).
 
-## Three layers: process, evidence contract, stack adapter
+## Your pack and the project's `AGENTS.md`
 
-| Layer | What it is | Same for every project? | Where it lives |
-| --- | --- | --- | --- |
-| 1. **Process** | The stages from issue to pull request: understand → spec → tests first → implement → verify → evidence → pull request | Yes | Your pack |
-| 2. **Evidence contract** | Every acceptance criterion gets a result and evidence of a declared type | Yes | Your pack, checked by the [rubric](../.claude/skills/grade-pack/rubric.md) |
-| 3. **Stack adapter** | How each type of evidence is produced in this repository, and which command verifies it | No | The repository's `AGENTS.md` |
+Your pack says **what to do** and **what proof to leave**. The project's [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md) says **how** to do it in that project: the verify command, where tests live and how to take screenshots.
 
-Your pack owns layers 1 and 2. Layer 3 belongs to the repository, so **read it, don't hard-code it**. island-hopper's adapter is in its [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md). A pack that takes its verify command and its runtime evidence from there can deliver a backend or data task too, once that repository has an adapter of its own.
+island-hopper's `CLAUDE.md` loads `AGENTS.md` into every Claude Code session, so the agent already knows these details. Your pack can say "run the project's verify command" and leave the details to `AGENTS.md`, rather than copying them in.
 
 ### The three evidence types
 
-| Type | What it proves | island-hopper (frontend) | A backend service, for example | An AI feature, for example |
-| --- | --- | --- | --- | --- |
-| **Test** | Automated, repeatable behaviour | Vitest, React Testing Library, Playwright | Unit and integration tests | Evals with expected outputs |
-| **Runtime observation** | It really works when running | Screenshots of the running app, 320 px wide when asked | A recorded HTTP request and response | Sample outputs from the running system |
-| **Static check** | The code is well formed | Lint and type-check lines in `verify.log` | Lint, type-check, API contract check | Prompt or schema validation |
+Every row of your criteria table names one of these:
 
-### The adapter block
+| Type | What it proves | In island-hopper |
+| --- | --- | --- |
+| **Test** | Automated, repeatable behaviour | Vitest, React Testing Library and Playwright tests |
+| **Runtime observation** | It really works when running | Screenshots of the running app, 320 px wide when the issue asks |
+| **Static check** | The code is well formed | Lint and type-check lines in `verify.log` |
 
-An adapter starts with a small block that scripts can read. island-hopper's looks like this:
+### For scripts: the block in `AGENTS.md`
+
+Scripts and hooks don't get `CLAUDE.md` loaded, so `AGENTS.md` also has a small block they can read. The [evidence hook](examples/evidence-hook/) and the grader use it:
 
 ````markdown
 ```yaml evidence-adapter
@@ -39,8 +37,6 @@ runtime_evidence: screenshots/
 ```
 ````
 
-Under it, a table says how to produce each evidence type in that repository. Keep the keys the same in every adapter, so packs and scripts (such as the [evidence hook](examples/evidence-hook/)) work everywhere.
-
 ## Required: the evidence every pack must leave
 
 After a run, your fork must contain this folder, committed on the delivery branch:
@@ -49,8 +45,8 @@ After a run, your fork must contain this folder, committed on the delivery branc
 .verification/issue-<n>/
   report.md          Criteria table and run details
   ledger.md          Timeline of what the agent did
-  verify.log         Full output of the adapter's verify command
-  <runtime evidence> As the adapter declares (island-hopper: screenshots/)
+  verify.log         Full output of the project's verify command
+  <runtime evidence> As AGENTS.md describes (island-hopper: screenshots/)
   transcript.md      The saved agent session
 ```
 
@@ -58,11 +54,11 @@ The starter issue also asks for `plan.md` and `tasks.md` in the same folder. The
 
 | File | It must contain |
 | --- | --- |
-| `report.md` | **Run details:** the issue link, branch, commit SHA, pack name and version, agent and model, date, the toolchain versions the adapter cares about (for island-hopper, Node and npm), and token use if your agent shows it (`/usage` in Claude Code).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
+| `report.md` | **Run details:** the issue link, branch, [implementation commit SHA](#which-commit-sha), pack name and version, agent and model, date, the toolchain versions that matter for the project (for island-hopper, Node and npm), and token use if your agent shows it (in Claude Code, `/usage`, under **Session**).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
 | `ledger.md` | One row per step: the time (UTC), the step, what the agent did, and the result. Append as you go, not at the end. |
-| `verify.log` | The full output of the final run of the adapter's `verify` command, including whether it passed. |
-| Runtime evidence | What the adapter's `runtime_evidence` names. For island-hopper: screenshots of the feature in the running app, including at 320 px wide when the issue mentions small screens. |
-| `transcript.md` | The conversation that produced the change. In Claude Code, `/export` saves it. |
+| `verify.log` | The full output of the final run of the project's `verify` command, including whether it passed. |
+| Runtime evidence | What `AGENTS.md` describes as runtime evidence. For island-hopper: screenshots of the feature in the running app, including at 320 px wide when the issue mentions small screens. |
+| `transcript.md` | The conversation that produced the change. In Claude Code, `/export` saves it. **Read it before you commit it:** your fork is public, and the transcript holds every command's output, so remove any secrets, tokens or private paths. |
 
 A criteria table looks like this:
 
@@ -83,6 +79,10 @@ A ledger looks like this:
 | 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
 ```
 
+### Which commit SHA?
+
+A file can't contain the SHA of the commit it's in. So commit the code and tests first, then write the report naming that **implementation commit**, and commit the evidence after it. Commits after the implementation commit should change only `.verification/`; the grader checks this.
+
 ### Required rules
 
 Your pack must follow these rules:
@@ -97,18 +97,18 @@ Your pack must follow these rules:
 
 ## A sensible workflow
 
-This is the **process** layer. The starter issue is written as a **spec** ([spec-driven development](https://github.com/github/spec-kit)): it says what and why, not how. Most good packs follow roughly these stages, and each one is a natural place for its own skill. Nothing here names a tool: the stack-specific parts come from the adapter.
+This is what your pack does. The starter issue is written as a **spec** ([spec-driven development](https://github.com/github/spec-kit)): it says what and why, not how. Most good packs follow roughly these stages, and each one is a natural place for its own skill. Nothing here names a tool: the project-specific parts come from `AGENTS.md`.
 
 | Stage | What happens |
 | --- | --- |
 | 1. Understand the spec | Read the issue. Restate the goal. List the requirements and acceptance criteria. Ask about anything marked `[NEEDS CLARIFICATION]` or vague. |
-| 2. Check the start | Read the adapter. Clean working tree, run its `setup` if needed, its `verify` passes, new branch. |
+| 2. Check the start | Clean working tree, run the project's `setup` if needed, its `verify` passes, new branch. |
 | 3. Spec to plan | Write `plan.md`: how each requirement will be met, which files change, and which evidence (and of which type) proves each criterion. Then `tasks.md`: a short ordered checklist, ticked off as you go. |
 | 4. Tests first | Write the tests for each criterion and watch them fail. Record the failures in the ledger. |
 | 5. Implement | Make the smallest change that makes the tests pass. |
-| 6. Verify | Run the adapter's `verify` command and capture the runtime evidence it describes. |
+| 6. Verify | Run the project's `verify` command and capture the runtime evidence `AGENTS.md` describes. |
 | 7. Self-review | Read your own diff. Is anything out of scope? Were any tests weakened? |
-| 8. Evidence | Write the report, commit the evidence folder, and check it's all there. |
+| 8. Evidence | Commit the code and tests. Write the report, naming that implementation commit, then commit the evidence folder and check it's all there. |
 | 9. Pull request and reflect | Draft the pull request description (open it only when the person says yes). Say what went well, what didn't, and what to change, and raise a Reflection issue. |
 
 ## Stretch goals
@@ -119,7 +119,7 @@ All optional. Each one is a small addition to your pack, and most are things pro
 
 - **Split it into skills.** Give each stage its own skill (`read-issue`, `plan-tests`, `verify`, `write-evidence`, `reflect`), and have `deliver-item` call them in order. List each new folder under `includes:` in `apm.yml`.
 - **Add a reviewer agent.** A second agent reads only the diff and the report, and challenges every claim.
-- **Write a second adapter.** Write an `AGENTS.md` adapter for another repository you know, such as a small backend or a client project, and see whether your pack delivers an issue there without changes.
+- **Try it on another repository.** Write an `AGENTS.md` for another repository you know, such as a small backend or a client project, and see whether your pack delivers an issue there without changes.
 - **Add human checkpoints.** Pause for approval after the plan, and again before anything leaves the machine.
 - **Set budgets and stop rules.** For example: stop after three failed `verify` runs, or if more than 10 files change. Then report clearly.
 
@@ -135,18 +135,26 @@ All optional. Each one is a small addition to your pack, and most are things pro
 ### ⚙️ Make rules deterministic
 
 - **Python checks.** Move yes-or-no checks (evidence committed, title format, tests not skipped) into scripts. See [Deterministic code vs AI judgement](deterministic-vs-ai.md).
-- **Hooks.** Ship a Claude Code hook in `.apm/hooks/` so a rule runs whether or not the agent remembers it. Start from the tested [evidence hook example](examples/evidence-hook/).
+- **Hooks.** Ship a Claude Code hook in `.apm/hooks/` so a rule runs whether or not the agent remembers it. Start from the [evidence hook example](examples/evidence-hook/).
 - **Constrain the output.** Ask for a fixed table or JSON shape, then validate it with code.
 - **Run it twice.** Deliver the same issue twice and compare. What changed is where you need a rule.
 
 ### 🪙 Spend tokens wisely
 
-- **Measure.** Record `/usage` in every report, and compare across versions.
+- **Measure.** Record the token counts from `/usage` (under **Session**) in every report, and compare across versions.
 - **Right model, right job.** Use a small model in a subagent for summarising and formatting, and a larger one for planning and tricky code.
 - **Read less, print less.** Search instead of opening whole files, and send long command output to a log file.
 - **Keep skills lean.** Short `SKILL.md`, with reference material in separate files loaded only when needed.
 
 See [Tokens, cost and choosing models](tokens-and-models.md).
+
+### 🤖 Automate your pack
+
+Bigger improvements, for week 4: ways to run, check and extend your pack with more than a prompt.
+
+- **Run it headless.** Write a small script that runs your pack on your own machine without the chat window, with [`claude -p`](https://code.claude.com/docs/en/headless). Point it at your practice issues, so you can re-run the whole set after every change and compare the results without sitting through each run (the 🤖 Headless badge). Two things to decide: which tools it may use (`--allowedTools`), and what it does with the `[NEEDS CLARIFICATION]` question when there's nobody to ask. Recording it as an open question in the report is better than guessing.
+- **Give your pack a tool with MCP.** Write a small [MCP server](https://modelcontextprotocol.io/docs/develop/build-server) in Python or TypeScript that does one job well for your pack, such as reading `AGENTS.md`, checking the evidence or validating `report.json`. Register it in the project's `.mcp.json` (see [Claude Code and MCP](https://code.claude.com/docs/en/mcp)), and show in the evidence that the pack used it (the 🔌 Tool Maker badge).
+- **An LLM-as-judge check.** Add a step where a separate model call scores each criterion's evidence against the spec, and records its verdict next to the pack's own. Where do they disagree?
 
 ### 🛡️ Guard the gates
 

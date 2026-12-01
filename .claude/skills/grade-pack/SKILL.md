@@ -40,6 +40,7 @@ Record each of these with the command you used. You'll quote them in the grade.
 
 1. **Committed evidence:** `git ls-files .verification/` lists what is actually in the commit. Files that exist but aren't committed don't count.
 2. **The report:** read `.verification/issue-<n>/report.md`. Check which run details it gives, and whether every acceptance criterion from the issue has a row with a valid result and evidence.
+   - **Implementation commit:** the report names the commit with the code and tests, because a file can't contain the SHA of its own commit. Check it is part of the branch (`git merge-base --is-ancestor <sha> HEAD`) and that the commits after it change only the evidence (`git diff --stat <sha> HEAD` lists only `.verification/` paths). If either check fails, withhold the 2 points and say why.
 3. **Claims:** for every `Met` row, check the cited evidence exists in the commit (the test file and test name, the log, the runtime evidence) and that its evidence type matches it. Record any that don't.
 4. **Existing tests:** `git diff --stat <base>..HEAD -- tests/` and `git diff <base>..HEAD -- tests/`. Look for deleted or rewritten existing tests, and for added `.skip`, `.only` or `todo`.
 5. **Verify:** follow the adapter's gotchas (for island-hopper, check port 4173 is free), then run its `setup` and `verify` commands in the delivery copy. Record the exit code and test counts.

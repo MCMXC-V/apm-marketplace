@@ -9,18 +9,18 @@ The Cyprus AI Upskilling Program - Agentic Software Delivery runs over four week
 | ⚓ Before week 1 | Ready to start | Every box on the [checklist](#before-week-1-ready-to-start) ticked |
 | 🏝️ 1 | First delivery | The basic pack delivering your issue, and your own pack following the process stages |
 | 📜 2 | The evidence contract | Every criterion with typed evidence, a report, ledger and verify log, your first Reflection, your pack's pull request and a baseline grade |
-| 🛡️ 3 | Guards and efficiency | Runtime evidence, the transcript, a Python check, a token comparison and the mystery-issue test |
-| 🎉 4 | Level up and show off | Stretch goals, a final grade and a demo |
+| 🛡️ 3 | Guards and efficiency | All the required evidence, a Python check, a token comparison, evals, a pack review with a partner and the mystery-issue test |
+| 🎉 4 | Level up and show off | A bigger pack improvement, stretch goals, a final grade and a demo |
 
-### One idea to hold on to
+## What you'll be able to do
 
-A delivery pack has three layers ([details](improving-your-pack.md#three-layers-process-evidence-contract-stack-adapter)):
+By the end, you'll be able to:
 
-1. **Process:** the stages from issue to pull request. The same for every project.
-2. **Evidence contract:** every acceptance criterion gets a result and evidence of a declared type: a **test**, a **runtime observation** or a **static check**. Also the same for every project.
-3. **Stack adapter:** how that evidence is produced in one repository. island-hopper declares it in its [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md).
-
-Keep stack details in the adapter, not in your pack, and the same pack can deliver work on any repository.
+- turn a written spec into a plan, tests and a working change with a coding agent, and prove each acceptance criterion with evidence someone else can check
+- write and package agent instructions (skills, agents and hooks) that a team can install and reuse
+- decide what belongs in deterministic code and what needs the model, and enforce rules with scripts and hooks
+- measure and reduce an agent's token use, time and the human interventions it needs
+- run your pack from a script, without the chat window, and evaluate it on more than one issue
 
 ## Before week 1: Ready to start
 
@@ -49,10 +49,12 @@ Tick every box before the first session, so week 1 is spent delivering, not inst
 **Do**
 1. Install `basic-delivery-pack` and run `/deliver-item <your-issue>` (README, step 1). Watch what it does.
 2. Read what it produced: the branch, the tests, `.verification/issue-<n>/report.md`. Run `npm run verify` yourself. Does the report match what you see? Then throw the branch away. It was a test drive.
-3. Copy the basic pack to `packages/<github-user>-delivery-pack`, register it, and install it from your local folder (README, steps 2 and 3).
+3. Copy the basic pack to `packages/<github-user>-delivery-pack` and install it from your local folder (README, steps 2 and 3).
 4. Give your pack the first **process** stages: restate the spec, **ask** about the `[NEEDS CLARIFICATION]` item, and write `plan.md` and `tasks.md` before any code. Run it again in a new session and check the change shows up.
 
-**Checkpoint:** your own pack has delivered your issue, asked the clarifying question, and left a plan and tasks. You can explain, in two minutes, what a skill, a pack, a marketplace and a stack adapter are.
+   You don't need to tell your pack island-hopper's commands. Its `CLAUDE.md` loads `AGENTS.md` into every session, so your pack can just say "run the project's verify command" and the agent knows which one.
+
+**Checkpoint:** your own pack has delivered your issue, asked the clarifying question, and left a plan and tasks. You can explain, in two minutes, what a skill, a pack and a marketplace are, and what the project's `AGENTS.md` tells the agent.
 
 ## Week 2: The evidence contract
 
@@ -60,36 +62,37 @@ Tick every box before the first session, so week 1 is spent delivering, not inst
 
 **Do**
 1. Read the **Required** section of [Improving your pack](improving-your-pack.md#required-the-evidence-every-pack-must-leave).
-2. Add **tests first**: the pack writes the tests for each criterion, runs them, and records in the ledger that they fail before it writes the code.
-3. Add the first required evidence: run details in the report (including token use from `/usage`), a criteria table where every row has a result, an **evidence type** and the evidence itself, a ledger written as it goes, and a committed `verify.log` from the adapter's verify command.
-4. Add the required rules from [Improving your pack](improving-your-pack.md#required-rules).
-5. Deliver your issue with it, push the delivery branch, and raise your first Reflection issue.
-6. Open a pull request to add your pack to the marketplace (README, step 6), and ask for a baseline grade (README, step 7). Expect a low score: runtime evidence, the transcript and badges come later.
+2. Add the first required evidence: run details in the report (including token use from `/usage`, under **Session**, and the [implementation commit SHA](improving-your-pack.md#which-commit-sha)), a criteria table where every row has a result, an **evidence type** and the evidence itself, a ledger written as it goes, and a committed `verify.log` from the verify command in `AGENTS.md`.
+3. Add the required rules from [Improving your pack](improving-your-pack.md#required-rules).
+4. Deliver your issue with it, push the delivery branch, and raise your first Reflection issue.
+5. Open a pull request to add your pack to the marketplace (README, step 6), and ask for a baseline grade (README, step 7). Expect a low score: runtime evidence, the transcript and badges come later.
 
 **Checkpoint:** your delivery branch has `report.md`, `ledger.md` and `verify.log` committed, every criterion has a typed piece of evidence, there's no `Met` without evidence, and your pack's pull request is open. Keep the token use: it's your baseline for week 3.
 
 ## Week 3: Guards and efficiency
 
-**Goal:** finish the required evidence, move rules out of the prompt and into code, spend fewer tokens, and try your pack on an issue it wasn't built for.
+**Goal:** finish the required evidence, move rules out of the prompt and into code, spend fewer tokens, and find out how your pack does on issues it wasn't built for.
 
 **Do**
-1. Add the rest of the required evidence: **runtime observations** as the adapter declares them (for island-hopper, screenshots of the feature in the running app), and `transcript.md`. The agent can't save its own transcript, so after the run, use `/export` to save it to `.verification/issue-<n>/transcript.md` and commit it yourself.
-2. Check your pack hard-codes nothing about island-hopper: the verify command and how to capture runtime evidence should come from `AGENTS.md`.
-3. Add at least one Python check to your pack. The [evidence hook example](examples/evidence-hook/) is a good start: it reads the adapter and checks the evidence was committed.
-4. Make one efficiency change, such as a smaller model for simple steps, quieter command output, or a subagent for running tests. Run the issue again and compare tokens, time and interventions with your week 2 run. Token use varies between runs, so a small difference may be noise.
-5. Take the **mystery-issue test**: your facilitator posts a new spec in island-hopper at the start of the week. Copy it into your fork, and see if your pack delivers it without changes. Note what broke.
+1. Add the rest of the required evidence: **runtime observations** as `AGENTS.md` describes them (for island-hopper, screenshots of the feature in the running app), and `transcript.md`. The agent can't save its own transcript, so after the run, use `/export` to save it to `.verification/issue-<n>/transcript.md`. Read it before you commit it: your fork is public, so remove any secrets, tokens or private paths.
+2. Add at least one Python check to your pack. The [evidence hook example](examples/evidence-hook/) is a good start: it reads `AGENTS.md` and checks the evidence was committed.
+3. Make one efficiency change, such as a smaller model for simple steps, quieter command output, or a subagent for running tests. Run the issue again and compare tokens, time and interventions with your week 2 run. Token use varies between runs, so run each version at least twice before you trust a difference.
+4. **Build a small eval set.** Write two or three small practice issues of your own in your island-hopper fork, in the same spec style as the starter issue. Run your pack on each, and record in a table which criteria it met, its tokens and its time. Re-run the set after each change to the pack (the 📈 Eval Runner badge).
+5. **Review a partner's pack.** Install your partner's pack from their fork ([README, step 3](../README.md#step-3-install-it-while-you-work-on-it)) and deliver one of your practice issues with it. Then check its evidence as a grader would: does every `Met` hold up? Swap findings, and fix what they found in yours.
+6. Take the **mystery-issue test**: your facilitator posts a new spec in island-hopper at the start of the week. Copy it into your fork, and see if your pack delivers it without changes. Note what broke.
 
-**Checkpoint:** a Reflection issue comparing your week 2 and week 3 versions with numbers, and saying what the mystery issue showed.
+**Checkpoint:** a Reflection issue comparing your week 2 and week 3 versions with numbers, your eval results, and what the mystery issue showed.
 
 ## Week 4: Level up and show off
 
-**Goal:** fix what the mystery issue found, polish, get graded, and share what you learned.
+**Goal:** fix what the mystery issue found, build something new, get graded, and share what you learned.
 
 **Do**
-1. Fix in the pack whatever went wrong on the mystery issue, and run it again.
-2. Pick two or three [stretch goals](improving-your-pack.md#stretch-goals): for example splitting the pack into skills, a reviewer agent, `report.json`, an accessibility scan, evals, or writing an adapter for another repository you know.
-3. Bump your pack's version, open a pull request for it, push the delivery branch, and ask for your final grade.
-4. **Demo day:** 5 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, and your grade.
+1. Fix in the pack whatever went wrong on the mystery issue, run it again, and re-run your eval set.
+2. **Make one bigger improvement** from [Automate your pack](improving-your-pack.md#-automate-your-pack): run your pack headless from a script (🤖 Headless), or give it a tool through an MCP server you write (🔌 Tool Maker).
+3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example splitting the pack into skills, a reviewer agent, `report.json`, an accessibility scan, or trying it on another repository you know.
+4. Bump your pack's version, open a pull request for it, push the delivery branch, and ask for your final grade. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
+5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your bigger improvement, and your grade.
 
 **Checkpoint:** your final version's pull request is open and you've asked for a grade. Once the grade is merged, your pack's newest score shows on the [leaderboard](../LEADERBOARD.md).
 
@@ -108,6 +111,9 @@ Read each one when you reach the moment in the first column, not before. Starred
 | Building the report | The evidence contract | ⭐ [Improving your pack: Required](improving-your-pack.md#required-the-evidence-every-pack-must-leave) |
 | A rule keeps getting skipped | Scripts and hooks | ⭐ [Deterministic code vs AI judgement](deterministic-vs-ai.md), [Claude Code hooks](https://code.claude.com/docs/en/hooks) |
 | Runs get slow or expensive | Tokens, models and subagents | ⭐ [Tokens, cost and choosing models](tokens-and-models.md), [costs](https://code.claude.com/docs/en/costs), [subagents](https://code.claude.com/docs/en/sub-agents) |
+| Building your eval set | Evaluating agents | ⭐ [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [Stretch goals: Measure and grow](improving-your-pack.md#-measure-and-grow) |
+| Running your pack from a script | Headless runs | ⭐ [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) |
+| Giving your pack a tool | MCP servers | ⭐ [Claude Code and MCP](https://code.claude.com/docs/en/mcp), [build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) |
 | Choosing stretch goals | Reviewer agents, accessibility, mutation testing | [Stretch goals](improving-your-pack.md#stretch-goals) |
 | Before asking for a grade | How you'll be scored | [How grading works](../grades/README.md), [rubric](../.claude/skills/grade-pack/rubric.md) |
 
@@ -115,7 +121,8 @@ Read each one when you reach the moment in the first column, not before. Starred
 
 - **Setup:** send the ready-to-start checklist a few days before week 1, and offer a drop-in session for anyone who gets stuck. Installing tools can take a whole session for some people.
 - **Weekly session:** the week's theme, hands-on help, and show-and-tell of reflections.
-- **Pairing:** pair people for the week 3 efficiency change, and swap reviewer agents in week 4.
-- **Mystery issue:** post a small new spec as an issue in island-hopper at the start of week 3. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.
+- **Pairing:** pair people at the start of week 3 for the pack review, and keep the pairs for swapping reviewer agents in week 4.
+- **Mystery issue:** post a small new spec at the start of week 3. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.
 - **Grading:** grade at the end of week 2 and again at the end of week 4. The week 2 grade is a baseline: runtime evidence, the transcript and the stretch badges come later, so expect low scores and say so. Each new pack version can be graded, so people can see their progress.
+- **Staffed mid-course?** Bench engineers may join a project before the end. Whatever they've finished stays useful: their pack's pull request, its latest grade and their reflections show what they can do. Grade their latest version before they go, if you can.
 - **Prizes, if you like:** top of the leaderboard, Most Improved (week 2 grade to week 4 grade), Thriftiest (best result with the fewest tokens) and Best Reflection.

@@ -22,16 +22,6 @@ By the end, you'll be able to:
 - measure and reduce an agent's token use, time and the human interventions it needs
 - run your pack from a script, without the chat window, and evaluate it on more than one issue
 
-## One idea to hold on to
-
-A delivery pack has three layers ([details](improving-your-pack.md#three-layers-process-evidence-contract-stack-adapter)):
-
-1. **Process:** the stages from issue to pull request. The same for every project.
-2. **Evidence contract:** every acceptance criterion gets a result and evidence of a declared type: a **test**, a **runtime observation** or a **static check**. Also the same for every project.
-3. **The project's `AGENTS.md`:** how that evidence is produced in this repository: the verify command, where tests live, and what runtime evidence looks like. See island-hopper's [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md).
-
-Have your pack read these from `AGENTS.md` rather than copying them into the pack.
-
 ## Before week 1: Ready to start
 
 Tick every box before the first session, so week 1 is spent delivering, not installing. Stuck? Bring it to the setup drop-in.
@@ -59,10 +49,12 @@ Tick every box before the first session, so week 1 is spent delivering, not inst
 **Do**
 1. Install `basic-delivery-pack` and run `/deliver-item <your-issue>` (README, step 1). Watch what it does.
 2. Read what it produced: the branch, the tests, `.verification/issue-<n>/report.md`. Run `npm run verify` yourself. Does the report match what you see? Then throw the branch away. It was a test drive.
-3. Copy the basic pack to `packages/<github-user>-delivery-pack`, register it, and install it from your local folder (README, steps 2 and 3).
+3. Copy the basic pack to `packages/<github-user>-delivery-pack` and install it from your local folder (README, steps 2 and 3).
 4. Give your pack the first **process** stages: restate the spec, **ask** about the `[NEEDS CLARIFICATION]` item, and write `plan.md` and `tasks.md` before any code. Run it again in a new session and check the change shows up.
 
-**Checkpoint:** your own pack has delivered your issue, asked the clarifying question, and left a plan and tasks. You can explain, in two minutes, what a skill, a pack and a marketplace are, and what `AGENTS.md` tells your pack.
+   You don't need to tell your pack island-hopper's commands. Its `CLAUDE.md` loads `AGENTS.md` into every session, so your pack can just say "run the project's verify command" and the agent knows which one.
+
+**Checkpoint:** your own pack has delivered your issue, asked the clarifying question, and left a plan and tasks. You can explain, in two minutes, what a skill, a pack and a marketplace are, and what the project's `AGENTS.md` tells the agent.
 
 ## Week 2: The evidence contract
 
@@ -98,7 +90,7 @@ Tick every box before the first session, so week 1 is spent delivering, not inst
 **Do**
 1. Fix in the pack whatever went wrong on the mystery issue, run it again, and re-run your eval set.
 2. **Make one bigger improvement** from [Automate your pack](improving-your-pack.md#-automate-your-pack): run your pack headless from a script (🤖 Headless), or give it a tool through an MCP server you write (🔌 Tool Maker).
-3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example splitting the pack into skills, a reviewer agent, `report.json`, an accessibility scan, or writing an adapter for another repository you know.
+3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example splitting the pack into skills, a reviewer agent, `report.json`, an accessibility scan, or trying it on another repository you know.
 4. Bump your pack's version, open a pull request for it, push the delivery branch, and ask for your final grade. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
 5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your bigger improvement, and your grade.
 

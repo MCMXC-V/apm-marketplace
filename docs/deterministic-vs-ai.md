@@ -59,7 +59,7 @@ This is still up to the agent: it has to choose to run the script.
 
 ### A working example: the evidence check
 
-[`examples/evidence-hook/`](examples/evidence-hook/) is a `Stop` hook, with tests in [`tests/test_check_evidence.py`](../tests/test_check_evidence.py) that CI runs. When the agent tries to finish on an `issue-<n>` branch, after it has written `report.md`, it checks that `report.md`, `ledger.md`, `verify.log` and at least one file of runtime evidence are **committed**. It reads the runtime evidence folder from the repository's `AGENTS.md` adapter (`screenshots/` for island-hopper), so it works on any stack. If anything is missing, it sends the agent back with the list.
+[`examples/evidence-hook/`](examples/evidence-hook/) is a `Stop` hook, with tests in [`tests/test_check_evidence.py`](../tests/test_check_evidence.py) that CI runs. When the agent tries to finish on an `issue-<n>` branch, after it has written `report.md`, it checks that `report.md`, `ledger.md`, `verify.log` and at least one file of runtime evidence are **committed**. It reads the runtime evidence folder from the block in the repository's `AGENTS.md` (`screenshots/` for island-hopper). If anything is missing, it sends the agent back with the list.
 
 To use it in your pack:
 

@@ -121,7 +121,7 @@ gh repo set-default <github-user>/island-hopper
 apm install ../partner-marketplace/packages/<their-github-user>-delivery-pack --target claude
 ```
 
-Then run `npm ci` (the adapter's `setup`), start `claude` there, and deliver one of your practice issues.
+Then run `npm ci`, start `claude` there, and deliver one of your practice issues.
 
 ## Step 4: Deliver, check, improve
 
@@ -138,7 +138,7 @@ git push -u origin issue-<issue-number>
 - **Required:** the evidence every pack must leave behind (a report with run details and typed evidence for every criterion, a ledger, the `verify` log, runtime evidence such as screenshots, and the session transcript), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
 - **Stretch goals:** optional extras grouped by theme, from testing like a pro to giving your pack a personality.
 
-It starts with the idea that holds it all together: [three layers](docs/improving-your-pack.md#three-layers-process-evidence-contract-stack-adapter). Your pack owns the process and the evidence contract; each repository's `AGENTS.md` says how to produce the evidence there.
+Your pack says what to do and what proof to leave; island-hopper's `AGENTS.md`, which is loaded into every session, says how to do it there ([more](docs/improving-your-pack.md#your-pack-and-the-projects-agentsmd)).
 
 When you make a new version, bump `version` in your pack's own `apm.yml`. A maintainer updates the marketplace after merging.
 

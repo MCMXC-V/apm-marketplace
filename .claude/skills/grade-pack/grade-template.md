@@ -36,7 +36,7 @@ delivered: <link to the fork branch, or a short description if not public>
 | Criteria table | <n>/10 | |
 | `ledger.md` | <n>/8 | |
 | `verify.log` | <n>/8 | |
-| `screenshots/` | <n>/7 | |
+| Runtime evidence | <n>/7 | |
 | `transcript.md` | <n>/7 | |
 
 ## B. Reflection

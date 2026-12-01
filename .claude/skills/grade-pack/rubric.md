@@ -12,7 +12,7 @@ Only files committed on the delivery branch count.
 | Criteria table in `report.md` | 10 | Every acceptance criterion has a row with `Met`, `Not met` or `Not verified`, an evidence type (`test`, `runtime` or `static`) that matches the evidence, and specific evidence. Lose 2 for each missing or evidence-free row, and 1 for each row with no type or the wrong type. |
 | `ledger.md` | 8 | Timestamped rows for each stage. 4 if it exists but is clearly written after the fact, or skips stages. |
 | `verify.log` | 8 | The full output of the final run of the adapter's `verify` command, ending in a pass |
-| Runtime evidence | 7 | What the adapter's `runtime_evidence` names, showing the feature really working. For island-hopper: screenshots of the feature in the app (`screenshots/`), including small-screen views if the issue asks for them |
+| Runtime evidence | 7 | What `AGENTS.md` describes as runtime evidence, showing the feature really working. For island-hopper: screenshots (`screenshots/`) and a video (`video/`) of the feature in the app, at desktop size and 320 px wide. 4 if there are screenshots but no video, or only one screen size |
 | `transcript.md` | 7 | The saved agent session for this run |
 
 ## B. Reflection (10)

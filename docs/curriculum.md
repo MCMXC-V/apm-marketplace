@@ -1,86 +1,83 @@
 # Four-week curriculum
 
-![The four-week voyage: set sail from Setup Harbour, then hop from Foundations Isle to Proof Point, Guardrail Reef and Demo Day Cove](images/voyage.svg)
+![The four-week voyage: set sail from Setup Harbour, then hop from First Landing to Proof Point, Guardrail Reef and Demo Day Cove](images/voyage.svg)
 
-The Cyprus AI Upskilling Program - Agentic Software Delivery runs over four weeks, with a short setup before it starts. Each week has a goal, something to read, something to build, and a checkpoint. Links are in [Resources](resources.md).
+The Cyprus AI Upskilling Program - Agentic Software Delivery runs over four weeks. There's no separate foundation phase: **you deliver a real issue in week 1**, and learn agents, skills and APM by using them. The [skills list](#skills-to-pick-up-along-the-way) at the end tells you what to read, and when.
 
 | Week | Theme | You finish with |
 | --- | --- | --- |
-| ⚓ Before week 1 | Setup | Your tools installed, both forks, and the app running |
-| 🏝️ 1 | Foundations: agents, skills and APM | The basic pack delivering your issue, and your own pack with one change |
-| 📜 2 | Specs and proof | A plan, tasks, report, ledger and `verify.log`, your first Reflection, your pack's pull request and a baseline grade |
-| 🛡️ 3 | Full evidence, guards and efficiency | Screenshots, transcript, a Python check, a token comparison and the mystery-issue test |
+| ⚓ Before week 1 | Ready to start | Every box on the [checklist](#before-week-1-ready-to-start) ticked |
+| 🏝️ 1 | First delivery | The basic pack delivering your issue, and your own pack following the process stages |
+| 📜 2 | The evidence contract | Every criterion with typed evidence, a report, ledger and verify log, your first Reflection, your pack's pull request and a baseline grade |
+| 🛡️ 3 | Guards and efficiency | Runtime evidence, the transcript, a Python check, a token comparison and the mystery-issue test |
 | 🎉 4 | Level up and show off | Stretch goals, a final grade and a demo |
 
-## Before week 1: Setup
+### One idea to hold on to
 
-**Goal:** everything installed, so week 1 is spent on agents, not installers.
+A delivery pack has three layers ([details](improving-your-pack.md#three-layers-process-evidence-contract-stack-adapter)):
 
-**Do**
-1. Install everything in [What you need](../README.md#what-you-need): APM CLI 0.36.1, Claude Code, the GitHub CLI (signed in with `gh auth login`), Git, Node.js 26.13.1 and Python 3.
-2. Fork [island-hopper](https://github.com/calum-tomeny-epam/island-hopper), turn on Issues, and copy the starter issue (#1) into your fork.
-3. Fork this repository, and clone both forks into the same folder:
+1. **Process:** the stages from issue to pull request. The same for every project.
+2. **Evidence contract:** every acceptance criterion gets a result and evidence of a declared type: a **test**, a **runtime observation** or a **static check**. Also the same for every project.
+3. **Stack adapter:** how that evidence is produced in one repository. island-hopper declares it in its [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md).
 
-   ```text
-   course/
-     apm-marketplace/   your fork of this repository
-     island-hopper/     your fork of island-hopper
-   ```
+Keep stack details in the adapter, not in your pack, and the same pack can deliver work on any repository.
 
-4. In your island-hopper folder, point `gh` at your fork, so your pack reads **your** copy of the issue: `gh repo set-default <github-user>/island-hopper`.
-5. Still in island-hopper, run `npm ci` and `npx playwright install chromium`, then start the app with `npm run dev` and check `npm run verify` passes.
+## Before week 1: Ready to start
 
-**Checkpoint:** `apm --version`, `claude --version` and `gh auth status` all work, `gh issue view 1` shows **your** copy of the starter issue, and the app opens in your browser.
+Tick every box before the first session, so week 1 is spent delivering, not installing. Stuck? Bring it to the setup drop-in.
 
-## Week 1: Foundations
+- [ ] **Claude Code** installed and signed in: `claude --version` works and `claude` opens a session. Ask your facilitator how you get access.
+- [ ] **GitHub CLI** signed in: `gh auth status` says you're logged in.
+- [ ] **APM CLI 0.36.1**: `apm --version`.
+- [ ] **Git** and **Python 3**.
+- [ ] **The stack's toolchain.** For island-hopper that's Node.js 26.13.1, then `npm ci` and `npx playwright install chromium` in your fork (the `setup` line in its `AGENTS.md`).
+- [ ] **Both forks**, cloned side by side:
 
-**Goal:** understand the pieces, see the whole loop work once, and see that changing a skill's text changes what the agent does.
+  ```text
+  course/
+    apm-marketplace/   your fork of this repository
+    island-hopper/     your fork of island-hopper
+  ```
 
-**Learn**
-- Read the [island-hopper README](https://github.com/calum-tomeny-epam/island-hopper#readme) and the [apm-marketplace README](../README.md).
-- Read the Claude Code [overview](https://code.claude.com/docs/en/overview) and [skills](https://code.claude.com/docs/en/skills) pages, and the [APM documentation](https://microsoft.github.io/apm/) home page.
+- [ ] **Your issue:** Issues turned on in your island-hopper fork, the starter issue (#1) copied into it, and `gh repo set-default <github-user>/island-hopper` run in its folder. `gh issue view 1` shows **your** copy.
+- [ ] **The app works:** `npm run verify` passes, and `npm run dev` opens the app in your browser.
 
-**Do**
-1. Install `basic-delivery-pack` and run `/deliver-item <your-issue>` (README, step 1).
-2. Read what it produced: the branch, the tests, `.verification/issue-<n>/report.md`. Run `npm run verify` yourself. Does the report match what you see?
-3. Throw that branch away. It was a test drive.
-4. Copy the basic pack to `packages/<github-user>-delivery-pack` and register it (README, step 2).
-5. Make one small, visible change to its `SKILL.md`, such as adding a line to the report. Install it from your local folder (README, step 3), run it again in a new session, and check the change shows up.
+## Week 1: First delivery
 
-**Checkpoint:** you can explain, in two minutes, what a skill, a pack and a marketplace are, and how `apm install` connects them. Your own pack installs and shows your change.
-
-## Week 2: Specs and proof
-
-**Goal:** make your pack follow spec-driven development and prove its work.
-
-**Learn**
-- [Spec Kit](https://github.com/github/spec-kit): spec, then plan, then tasks, then code. Read it for the idea. You don't need to install it.
-- [Improving your pack](improving-your-pack.md): read the **Required** section closely.
-- [Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview).
+**Goal:** deliver a real issue on day one, then make the pack your own.
 
 **Do**
-1. Make your pack follow the spec: write `plan.md` and `tasks.md` before any code, and **ask** about the `[NEEDS CLARIFICATION]` item.
-2. Add the first required evidence: run details in the report (including token use from `/usage`), a criteria table with evidence for every `Met`, a ledger written as it goes, and a committed `verify.log`.
-3. Add the required rules from [Improving your pack](improving-your-pack.md#required-rules).
-4. Deliver your issue with it, push the delivery branch, and raise your first Reflection issue.
-5. Open a pull request to add your pack to the marketplace (README, step 6), and ask for a baseline grade (README, step 7). Expect a low score: screenshots, the transcript and badges come later.
+1. Install `basic-delivery-pack` and run `/deliver-item <your-issue>` (README, step 1). Watch what it does.
+2. Read what it produced: the branch, the tests, `.verification/issue-<n>/report.md`. Run `npm run verify` yourself. Does the report match what you see? Then throw the branch away. It was a test drive.
+3. Copy the basic pack to `packages/<github-user>-delivery-pack`, register it, and install it from your local folder (README, steps 2 and 3).
+4. Give your pack the first **process** stages: restate the spec, **ask** about the `[NEEDS CLARIFICATION]` item, and write `plan.md` and `tasks.md` before any code. Run it again in a new session and check the change shows up.
 
-**Checkpoint:** your delivery branch has `report.md`, `ledger.md` and `verify.log` committed, the report has no `Met` without evidence, and your pack's pull request is open. Keep the token use: it's your baseline for week 3.
+**Checkpoint:** your own pack has delivered your issue, asked the clarifying question, and left a plan and tasks. You can explain, in two minutes, what a skill, a pack, a marketplace and a stack adapter are.
 
-## Week 3: Full evidence, guards and efficiency
+## Week 2: The evidence contract
+
+**Goal:** make every claim your pack makes provable, in a way that doesn't depend on the stack.
+
+**Do**
+1. Read the **Required** section of [Improving your pack](improving-your-pack.md#required-the-evidence-every-pack-must-leave).
+2. Add **tests first**: the pack writes the tests for each criterion, runs them, and records in the ledger that they fail before it writes the code.
+3. Add the first required evidence: run details in the report (including token use from `/usage`), a criteria table where every row has a result, an **evidence type** and the evidence itself, a ledger written as it goes, and a committed `verify.log` from the adapter's verify command.
+4. Add the required rules from [Improving your pack](improving-your-pack.md#required-rules).
+5. Deliver your issue with it, push the delivery branch, and raise your first Reflection issue.
+6. Open a pull request to add your pack to the marketplace (README, step 6), and ask for a baseline grade (README, step 7). Expect a low score: runtime evidence, the transcript and badges come later.
+
+**Checkpoint:** your delivery branch has `report.md`, `ledger.md` and `verify.log` committed, every criterion has a typed piece of evidence, there's no `Met` without evidence, and your pack's pull request is open. Keep the token use: it's your baseline for week 3.
+
+## Week 3: Guards and efficiency
 
 **Goal:** finish the required evidence, move rules out of the prompt and into code, spend fewer tokens, and try your pack on an issue it wasn't built for.
 
-**Learn**
-- [Deterministic code vs AI judgement](deterministic-vs-ai.md)
-- [Tokens, cost and choosing models](tokens-and-models.md)
-- The Claude Code [hooks](https://code.claude.com/docs/en/hooks) and [costs](https://code.claude.com/docs/en/costs) pages.
-
 **Do**
-1. Add the rest of the required evidence: screenshots of the feature in the running app, and `transcript.md`. The agent can't save its own transcript, so after the run, use `/export` to save it to `.verification/issue-<n>/transcript.md` and commit it yourself.
-2. Add at least one Python check to your pack. The [evidence hook example](examples/evidence-hook/) is a good start: it checks the evidence you've just added was committed.
-3. Make one efficiency change, such as a smaller model for simple steps, quieter command output, or a subagent for running tests. Run the issue again and compare tokens, time and interventions with your week 2 run. Token use varies between runs, so a small difference may be noise.
-4. Try the **mystery-issue test**: write a small new spec of your own, in the same style as the starter issue, and see if your pack delivers it without changes. Note what broke.
+1. Add the rest of the required evidence: **runtime observations** as the adapter declares them (for island-hopper, screenshots of the feature in the running app), and `transcript.md`. The agent can't save its own transcript, so after the run, use `/export` to save it to `.verification/issue-<n>/transcript.md` and commit it yourself.
+2. Check your pack hard-codes nothing about island-hopper: the verify command and how to capture runtime evidence should come from `AGENTS.md`.
+3. Add at least one Python check to your pack. The [evidence hook example](examples/evidence-hook/) is a good start: it reads the adapter and checks the evidence was committed.
+4. Make one efficiency change, such as a smaller model for simple steps, quieter command output, or a subagent for running tests. Run the issue again and compare tokens, time and interventions with your week 2 run. Token use varies between runs, so a small difference may be noise.
+5. Take the **mystery-issue test**: your facilitator posts a new spec in island-hopper at the start of the week. Copy it into your fork, and see if your pack delivers it without changes. Note what broke.
 
 **Checkpoint:** a Reflection issue comparing your week 2 and week 3 versions with numbers, and saying what the mystery issue showed.
 
@@ -88,23 +85,37 @@ The Cyprus AI Upskilling Program - Agentic Software Delivery runs over four week
 
 **Goal:** fix what the mystery issue found, polish, get graded, and share what you learned.
 
-**Learn**
-- The **Stretch goals** in [Improving your pack](improving-your-pack.md).
-- [How grading works](../grades/README.md) and the [rubric](../.claude/skills/grade-pack/rubric.md).
-
 **Do**
 1. Fix in the pack whatever went wrong on the mystery issue, and run it again.
-2. Pick two or three stretch goals: for example splitting the pack into skills, tests first, a reviewer agent, `report.json`, an accessibility scan, or evals.
+2. Pick two or three [stretch goals](improving-your-pack.md#stretch-goals): for example splitting the pack into skills, a reviewer agent, `report.json`, an accessibility scan, evals, or writing an adapter for another repository you know.
 3. Bump your pack's version, open a pull request for it, push the delivery branch, and ask for your final grade.
 4. **Demo day:** 5 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, and your grade.
 
 **Checkpoint:** your final version's pull request is open and you've asked for a grade. Once the grade is merged, your pack's newest score shows on the [leaderboard](../LEADERBOARD.md).
 
+## Skills to pick up along the way
+
+Read each one when you reach the moment in the first column, not before. Starred links are the short ones to start with. More in [Resources](resources.md).
+
+| When | Skill | Read |
+| --- | --- | --- |
+| Before your first run | What a skill is, and how `/deliver-item` runs | ⭐ Claude Code [overview](https://code.claude.com/docs/en/overview) and [skills](https://code.claude.com/docs/en/skills) |
+| Copying the basic pack | Packs, marketplaces and `apm install` | ⭐ [APM documentation](https://microsoft.github.io/apm/), [installing from marketplaces](https://microsoft.github.io/apm/consumer/installing-from-marketplaces/) |
+| Writing `plan.md` and `tasks.md` | Spec-driven development | ⭐ [GitHub Spec Kit](https://github.com/github/spec-kit) |
+| The agent ignores an instruction | Writing instructions agents follow | ⭐ [Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview), [building effective agents](https://www.anthropic.com/engineering/building-effective-agents) |
+| Making your pack read `AGENTS.md` | Project context and memory | [Claude Code memory](https://code.claude.com/docs/en/memory), island-hopper's [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md) |
+| Writing tests first | Testing what users see | ⭐ [Testing Library principles](https://testing-library.com/docs/guiding-principles), [Vitest](https://vitest.dev/guide/), [Playwright](https://playwright.dev/docs/intro) |
+| Building the report | The evidence contract | ⭐ [Improving your pack: Required](improving-your-pack.md#required-the-evidence-every-pack-must-leave) |
+| A rule keeps getting skipped | Scripts and hooks | ⭐ [Deterministic code vs AI judgement](deterministic-vs-ai.md), [Claude Code hooks](https://code.claude.com/docs/en/hooks) |
+| Runs get slow or expensive | Tokens, models and subagents | ⭐ [Tokens, cost and choosing models](tokens-and-models.md), [costs](https://code.claude.com/docs/en/costs), [subagents](https://code.claude.com/docs/en/sub-agents) |
+| Choosing stretch goals | Reviewer agents, accessibility, mutation testing | [Stretch goals](improving-your-pack.md#stretch-goals) |
+| Before asking for a grade | How you'll be scored | [How grading works](../grades/README.md), [rubric](../.claude/skills/grade-pack/rubric.md) |
+
 ## For facilitators
 
-- **Setup:** send out the setup steps a few days before week 1, and offer a drop-in session for anyone who gets stuck. Installing tools can take a whole session for some people.
+- **Setup:** send the ready-to-start checklist a few days before week 1, and offer a drop-in session for anyone who gets stuck. Installing tools can take a whole session for some people.
 - **Weekly session:** the week's theme, hands-on help, and show-and-tell of reflections.
 - **Pairing:** pair people for the week 3 efficiency change, and swap reviewer agents in week 4.
-- **Mystery issue:** for more surprise in week 3, post a small new spec as an issue in island-hopper at the start of the week, instead of people writing their own. Keep it the same size and style as the starter issue.
-- **Grading:** grade at the end of week 2 and again at the end of week 4. The week 2 grade is a baseline: screenshots, the transcript and the stretch badges come later, so expect low scores and say so. Each new pack version can be graded, so people can see their progress.
+- **Mystery issue:** post a small new spec as an issue in island-hopper at the start of week 3. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.
+- **Grading:** grade at the end of week 2 and again at the end of week 4. The week 2 grade is a baseline: runtime evidence, the transcript and the stretch badges come later, so expect low scores and say so. Each new pack version can be graded, so people can see their progress.
 - **Prizes, if you like:** top of the leaderboard, Most Improved (week 2 grade to week 4 grade), Thriftiest (best result with the fewest tokens) and Best Reflection.

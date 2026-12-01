@@ -10,7 +10,7 @@
 ## Tried on
 
 - Issue it delivered (link to your island-hopper fork):
-- Did `npm run verify` pass afterwards?
+- Did the project's verify command (`npm run verify` for island-hopper) pass afterwards?
 - Reflection issue (if you raised one):
 
 ## Checklist

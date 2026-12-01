@@ -56,7 +56,7 @@ packages/<your-pack>/                       the app + your copy of the starter i
 - [Claude Code](https://claude.com/claude-code). Other agents may work, but the instructions here use Claude Code.
 - Python 3, if your pack uses scripts or hooks (see [Deterministic code vs AI judgement](docs/deterministic-vs-ai.md)).
 - The [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`, so packs can read issues.
-- Git and Node.js 26.13.1.
+- Git, and the toolchain for the repository you deliver into. For island-hopper that's Node.js 26.13.1 (see the `setup` line in its [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md)).
 - Your fork of island-hopper, with your copy of the starter issue (see its README). In your fork's folder, run `gh repo set-default <github-user>/island-hopper` once, so `gh` reads issues from **your fork** and not from the original repository.
 
 ## Step 1: Try the basic pack
@@ -127,8 +127,10 @@ git push -u origin issue-<issue-number>
 
 **[Improving your pack](docs/improving-your-pack.md)** has two parts:
 
-- **Required:** the evidence every pack must leave behind (a report with run details, a ledger, the `verify` log, screenshots and the session transcript), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
+- **Required:** the evidence every pack must leave behind (a report with run details and typed evidence for every criterion, a ledger, the `verify` log, runtime evidence such as screenshots, and the session transcript), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
 - **Stretch goals:** optional extras grouped by theme, from testing like a pro to giving your pack a personality.
+
+It starts with the idea that holds it all together: [three layers](docs/improving-your-pack.md#three-layers-process-evidence-contract-stack-adapter). Your pack owns the process and the evidence contract; each repository's `AGENTS.md` says how to produce the evidence there.
 
 When you bump your pack's version in its `apm.yml`, update the marketplace too:
 
@@ -160,7 +162,7 @@ apm install <github-user>-delivery-pack@apm-marketplace --target claude
 
 ## Step 7: Get graded
 
-Ask a maintainer for a grade, giving your pack name, its version, the link to your pull request, and the link to your pushed delivery branch. They run `/grade-pack` in this repository. It checks your evidence, re-runs `npm run verify` on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
+Ask a maintainer for a grade, giving your pack name, its version, the link to your pull request, and the link to your pushed delivery branch. They run `/grade-pack` in this repository. It checks your evidence, re-runs the project's verify command on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
 
 See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/README.md). Each new version of your pack can be graded again.
 

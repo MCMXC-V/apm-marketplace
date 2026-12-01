@@ -7,8 +7,8 @@
   "plugins": [
     {
       "name": "basic-delivery-pack",
-      "description": "A simple /deliver-item skill: reads a GitHub issue, implements it with tests, runs npm run verify and saves evidence.",
-      "version": "0.1.0",
+      "description": "A simple /deliver-item skill: reads a GitHub issue, implements it with tests, runs the project verify command from AGENTS.md and saves evidence.",
+      "version": "0.2.0",
       "source": "./packages/basic-delivery-pack"
     }
   ]

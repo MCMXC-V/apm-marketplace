@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
   <title id="t">Your four-week voyage</title>
-  <desc id="d">A sea chart with a dashed route through five islands: Setup Harbour before week 1, Foundations Isle in week 1, Proof Point in week 2, Guardrail Reef in week 3, and Demo Day Cove in week 4, where a gold star waits.</desc>
+  <desc id="d">A sea chart with a dashed route through five islands: Setup Harbour before week 1, First Landing in week 1, Proof Point in week 2, Guardrail Reef in week 3, and Demo Day Cove in week 4, where a gold star waits.</desc>
   <defs>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#d8ecf6"/>
@@ -92,15 +92,15 @@
     </g>
     <g font-size="20" font-weight="800" fill="#08425f">
       <text x="110" y="380">Setup Harbour</text>
-      <text x="340" y="250">Foundations Isle</text>
+      <text x="340" y="250">First Landing</text>
       <text x="580" y="370">Proof Point</text>
       <text x="820" y="240">Guardrail Reef</text>
       <text x="1060" y="360">Demo Day Cove</text>
     </g>
     <g font-size="15" fill="#1d2a33">
-      <text x="110" y="402">tools, forks, the app</text>
-      <text x="340" y="272">agents, skills, APM</text>
-      <text x="580" y="392">specs and evidence</text>
+      <text x="110" y="402">ready-to-start checklist</text>
+      <text x="340" y="272">first delivery, your pack</text>
+      <text x="580" y="392">the evidence contract</text>
       <text x="820" y="262">hooks, tokens, mystery issue</text>
       <text x="1060" y="382">stretch goals, grade, demo</text>
     </g>

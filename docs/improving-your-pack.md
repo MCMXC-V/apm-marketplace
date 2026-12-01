@@ -1,11 +1,45 @@
 # Improving your pack
 
-`basic-delivery-pack` works, but it's one long set of instructions that trusts itself. This page has two parts:
+`basic-delivery-pack` works, but it's one long set of instructions that trusts itself. This page has three parts:
 
-- **[Required](#required-the-evidence-every-pack-must-leave)**: the evidence every pack must leave behind. This is what reviewers look for.
+- **[Three layers](#three-layers-process-evidence-contract-stack-adapter)**: how to think about a pack so it works on any repository.
+- **[Required](#required-the-evidence-every-pack-must-leave)**: the evidence contract every pack must meet. This is what reviewers look for.
 - **[Stretch goals](#stretch-goals)**: optional extras for when you want to go further. Pick whatever sounds fun.
 
 Two companion guides go deeper: [Deterministic code vs AI judgement](deterministic-vs-ai.md) and [Tokens, cost and choosing models](tokens-and-models.md). New to the topics? See [Resources](resources.md).
+
+## Three layers: process, evidence contract, stack adapter
+
+| Layer | What it is | Same for every project? | Where it lives |
+| --- | --- | --- | --- |
+| 1. **Process** | The stages from issue to pull request: understand → spec → tests first → implement → verify → evidence → pull request | Yes | Your pack |
+| 2. **Evidence contract** | Every acceptance criterion gets a result and evidence of a declared type | Yes | Your pack, checked by the [rubric](../.claude/skills/grade-pack/rubric.md) |
+| 3. **Stack adapter** | How each type of evidence is produced in this repository, and which command verifies it | No | The repository's `AGENTS.md` |
+
+Your pack owns layers 1 and 2. Layer 3 belongs to the repository, so **read it, don't hard-code it**. island-hopper's adapter is in its [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md). A pack that takes its verify command and its runtime evidence from there can deliver a backend or data task too, once that repository has an adapter of its own.
+
+### The three evidence types
+
+| Type | What it proves | island-hopper (frontend) | A backend service, for example | An AI feature, for example |
+| --- | --- | --- | --- | --- |
+| **Test** | Automated, repeatable behaviour | Vitest, React Testing Library, Playwright | Unit and integration tests | Evals with expected outputs |
+| **Runtime observation** | It really works when running | Screenshots of the running app, 320 px wide when asked | A recorded HTTP request and response | Sample outputs from the running system |
+| **Static check** | The code is well formed | Lint and type-check lines in `verify.log` | Lint, type-check, API contract check | Prompt or schema validation |
+
+### The adapter block
+
+An adapter starts with a small block that scripts can read. island-hopper's looks like this:
+
+````markdown
+```yaml evidence-adapter
+stack: frontend
+setup: npm ci && npx playwright install chromium
+verify: npm run verify
+runtime_evidence: screenshots/
+```
+````
+
+Under it, a table says how to produce each evidence type in that repository. Keep the keys the same in every adapter, so packs and scripts (such as the [evidence hook](examples/evidence-hook/)) work everywhere.
 
 ## Required: the evidence every pack must leave
 
@@ -13,22 +47,32 @@ After a run, your fork must contain this folder, committed on the delivery branc
 
 ```text
 .verification/issue-<n>/
-  report.md        Criteria table and run details
-  ledger.md        Timeline of what the agent did
-  verify.log       Raw output of npm run verify
-  screenshots/     At least one picture of the feature working
-  transcript.md    The saved agent session
+  report.md          Criteria table and run details
+  ledger.md          Timeline of what the agent did
+  verify.log         Full output of the adapter's verify command
+  <runtime evidence> As the adapter declares (island-hopper: screenshots/)
+  transcript.md      The saved agent session
 ```
 
 The starter issue also asks for `plan.md` and `tasks.md` in the same folder. They aren't scored as required evidence, but writing them before the code is the heart of spec-driven development, and it earns the 📐 Spec Driven badge.
 
 | File | It must contain |
 | --- | --- |
-| `report.md` | **Run details:** the issue link, branch, commit SHA, pack name and version, agent and model, date, Node and npm versions, and token use if your agent shows it (`/usage` in Claude Code).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`) and **Evidence** (a test name and file, a log line or a screenshot).<br>**Also:** the files changed, and what wasn't verified and why. |
+| `report.md` | **Run details:** the issue link, branch, commit SHA, pack name and version, agent and model, date, the toolchain versions the adapter cares about (for island-hopper, Node and npm), and token use if your agent shows it (`/usage` in Claude Code).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
 | `ledger.md` | One row per step: the time (UTC), the step, what the agent did, and the result. Append as you go, not at the end. |
-| `verify.log` | The full output of the final `npm run verify`, including whether it passed. |
-| `screenshots/` | The feature in the running app, including at 320 px wide when the issue mentions small screens. |
+| `verify.log` | The full output of the final run of the adapter's `verify` command, including whether it passed. |
+| Runtime evidence | What the adapter's `runtime_evidence` names. For island-hopper: screenshots of the feature in the running app, including at 320 px wide when the issue mentions small screens. |
 | `transcript.md` | The conversation that produced the change. In Claude Code, `/export` saves it. |
+
+A criteria table looks like this:
+
+```markdown
+| # | Criterion | Result | Evidence type | Evidence |
+| --- | --- | --- | --- | --- |
+| 2 | Postcard text matches the example | Met | test | tests/component/Postcard.test.tsx › "shows the example postcard line by line" |
+| 6 | Usable at 320 px | Met | runtime | screenshots/postcard-320px.png |
+| 7 | verify passes | Met | static | verify.log: lint, typecheck, 46 tests, build and 5 browser tests passed |
+```
 
 A ledger looks like this:
 
@@ -36,7 +80,7 @@ A ledger looks like this:
 | Time (UTC) | Step | Action | Result |
 | --- | --- | --- | --- |
 | 14:02 | Check the start | npm run verify | Passed, 38 tests |
-| 14:09 | Tests | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
+| 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
 ```
 
 ### Required rules
@@ -53,20 +97,19 @@ Your pack must follow these rules:
 
 ## A sensible workflow
 
-The starter issue is written as a **spec** ([spec-driven development](https://github.com/github/spec-kit)): it says what and why, not how. Most good packs follow roughly these stages. Each one is a natural place for its own skill.
+This is the **process** layer. The starter issue is written as a **spec** ([spec-driven development](https://github.com/github/spec-kit)): it says what and why, not how. Most good packs follow roughly these stages, and each one is a natural place for its own skill. Nothing here names a tool: the stack-specific parts come from the adapter.
 
 | Stage | What happens |
 | --- | --- |
 | 1. Understand the spec | Read the issue. Restate the goal. List the requirements and acceptance criteria. Ask about anything marked `[NEEDS CLARIFICATION]` or vague. |
-| 2. Check the start | Clean working tree, `npm ci`, `npm run verify` passes, new branch. |
-| 3. Plan | Write `plan.md`: how each requirement will be met, which files change, and which test proves each criterion. |
-| 3b. Tasks | Write `tasks.md`: a short ordered checklist, ticked off as you go. |
-| 4. Test | Write the tests for each criterion. |
+| 2. Check the start | Read the adapter. Clean working tree, run its `setup` if needed, its `verify` passes, new branch. |
+| 3. Spec to plan | Write `plan.md`: how each requirement will be met, which files change, and which evidence (and of which type) proves each criterion. Then `tasks.md`: a short ordered checklist, ticked off as you go. |
+| 4. Tests first | Write the tests for each criterion and watch them fail. Record the failures in the ledger. |
 | 5. Implement | Make the smallest change that makes the tests pass. |
-| 6. Verify | Run `npm run verify` and take screenshots. |
+| 6. Verify | Run the adapter's `verify` command and capture the runtime evidence it describes. |
 | 7. Self-review | Read your own diff. Is anything out of scope? Were any tests weakened? |
 | 8. Evidence | Write the report, commit the evidence folder, and check it's all there. |
-| 9. Reflect | Say what went well, what didn't, and what to change. Raise a Reflection issue. |
+| 9. Pull request and reflect | Draft the pull request description (open it only when the person says yes). Say what went well, what didn't, and what to change, and raise a Reflection issue. |
 
 ## Stretch goals
 
@@ -76,13 +119,13 @@ All optional. Each one is a small addition to your pack, and most are things pro
 
 - **Split it into skills.** Give each stage its own skill (`read-issue`, `plan-tests`, `verify`, `write-evidence`, `reflect`), and have `deliver-item` call them in order. List each new folder under `includes:` in `apm.yml`.
 - **Add a reviewer agent.** A second agent reads only the diff and the report, and challenges every claim.
-- **Give the agent project context.** Have the pack read a `CLAUDE.md` or `AGENTS.md`, or ship one, so the agent follows the codebase's style.
+- **Write a second adapter.** Write an `AGENTS.md` adapter for another repository you know, such as a small backend or a client project, and see whether your pack delivers an issue there without changes.
 - **Add human checkpoints.** Pause for approval after the plan, and again before anything leaves the machine.
 - **Set budgets and stop rules.** For example: stop after three failed `verify` runs, or if more than 10 files change. Then report clearly.
 
 ### 🧪 Test like a pro
 
-- **Tests first.** Write the tests and watch them **fail** before writing code, and record the failures in the ledger. A test that has never failed might not test anything.
+- **Tests first, provably.** The process already says tests first. Make it checkable: commit the failing tests before the code, so git history shows them failing (the 🧪 Test First badge). A test that has never failed might not test anything.
 - **Prove the tests bite.** Temporarily remove the feature and show the tests fail. Or go further with mutation testing ([Stryker](https://stryker-mutator.io/) supports Vitest).
 - **Given / When / Then.** Turn each criterion into a behaviour scenario, then into a test.
 - **Changed-line coverage.** Show that the new code is covered, rather than chasing a total percentage.

@@ -28,7 +28,7 @@ Tick every box before the first session, so week 1 is spent delivering, not inst
 
 - [ ] **Claude Code** installed and signed in: `claude --version` works and `claude` opens a session. Ask your facilitator how you get access.
 - [ ] **GitHub CLI** signed in: `gh auth status` says you're logged in.
-- [ ] **APM CLI 0.36.1**: `apm --version`.
+- [ ] **APM CLI 0.39.3**: `apm --version`.
 - [ ] **Git** and **Python 3**.
 - [ ] **The stack's toolchain.** For island-hopper that's Node.js 26.13.1, then `npm ci` and `npx playwright install chromium` in your fork (the `setup` line in its `AGENTS.md`).
 - [ ] **Both forks**, cloned side by side:

@@ -1,3 +1,3 @@
 # Tooling used by CI. Versions are pinned; bump deliberately.
 # APM CLI version recorded in README.md.
-apm-cli==0.36.1
+apm-cli==0.39.3

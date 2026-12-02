@@ -215,7 +215,7 @@ Check the week's checkpoint, and show and tell: what your pack did, and your ref
 
 <div>☐ <strong>Claude Code</strong> installed and signed in<br/><code>claude --version</code></div>
 <div>☐ <strong>GitHub CLI</strong> signed in<br/><code>gh auth status</code></div>
-<div>☐ <strong>APM CLI 0.36.1</strong><br/><code>apm --version</code></div>
+<div>☐ <strong>APM CLI 0.39.3</strong><br/><code>apm --version</code></div>
 <div>☐ <strong>Git</strong> and <strong>Python 3</strong></div>
 <div>☐ <strong>Node.js 26.13.1</strong>, then <code>npm ci</code> and<br/><code>npx playwright install chromium</code></div>
 <div>☐ <strong>Repo access:</strong> your forks of <code>apm-marketplace</code> and <code>island-hopper</code>, cloned side by side</div>

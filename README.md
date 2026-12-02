@@ -52,7 +52,7 @@ packages/<your-pack>/                       the app + your copy of the starter i
 
 ## What you need
 
-- [APM CLI](https://microsoft.github.io/apm/) **0.36.1** (the version this repository is tested with). Check with `apm --version`.
+- [APM CLI](https://microsoft.github.io/apm/) **0.39.3** (the version this repository is tested with). Check with `apm --version`.
 - [Claude Code](https://claude.com/claude-code). Other agents may work, but the instructions here use Claude Code.
 - Python 3, if your pack uses scripts or hooks (see [Deterministic code vs AI judgement](docs/deterministic-vs-ai.md)).
 - The [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`, so packs can read issues.

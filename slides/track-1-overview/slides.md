@@ -211,23 +211,31 @@ Check the week's checkpoint, and show and tell: what your pack did, and your ref
 
 # Your pre-start checklist
 
-<div class="grid grid-cols-2 gap-x-10 gap-y-1 checklist">
+<div class="grid grid-cols-2 gap-x-10 checklist">
 
-<div>☐ <strong>Claude Code</strong> installed and signed in<br/><code>claude --version</code></div>
-<div>☐ <strong>GitHub CLI</strong> signed in<br/><code>gh auth status</code></div>
-<div>☐ <strong>APM CLI 0.39.3</strong><br/><code>apm --version</code></div>
-<div>☐ <strong>Git</strong> and <strong>Python 3</strong></div>
-<div>☐ <strong>Node.js 26.13.1</strong>, then <code>npm ci</code> and<br/><code>npx playwright install chromium</code></div>
-<div>☐ <strong>Repo access:</strong> your forks of <code>apm-marketplace</code> and <code>island-hopper</code>, cloned side by side</div>
-<div>☐ <strong>Your issue:</strong> Issues on in your fork, the starter issue copied in, <code>gh issue view 1</code> shows yours</div>
-<div>☐ <strong>The app works:</strong> <code>npm run verify</code> passes</div>
+<div>
+<div class="where"><span class="where-n">1</span> Install the tools <span class="where-run">check in any terminal</span></div>
+<div class="item">☐ <strong>Claude Code</strong> installed and signed in<br/><code>claude --version</code></div>
+<div class="item">☐ <strong>GitHub CLI</strong> signed in<br/><code>gh auth status</code></div>
+<div class="item">☐ <strong>APM CLI 0.39.3</strong><br/><code>apm --version</code></div>
+<div class="item">☐ <strong>Git</strong>, <strong>Python 3</strong> and <strong>Node.js 26.13.1</strong></div>
+</div>
+
+<div>
+<div class="where"><span class="where-n">2</span> Set up the course <span class="where-run">in your island-hopper folder</span></div>
+<div class="item">☐ <strong>Fork both repos</strong> and clone them side by side
+<div class="tree">course/<br/>├─ apm-marketplace/<br/>└─ island-hopper/ <span class="here-mark">← run these here</span></div></div>
+<div class="item">☐ <code>npm ci</code> then <code>npx playwright install chromium</code></div>
+<div class="item">☐ <strong>Your issue:</strong> Issues on, the starter issue copied in, <code>gh issue view 1</code> shows yours</div>
+<div class="item">☐ <strong>The app works:</strong> <code>npm run verify</code> passes</div>
+</div>
 
 </div>
 
 <div class="note">Tick every box before the first session, so week 1 is spent delivering, not installing. Stuck? Come to the setup drop-in.</div>
 
 <!--
-~1:00. No access to Claude Code yet? Ask the facilitator. The full checklist with links is in the curriculum.
+~1:00. Two halves. Left: install the tools; the check commands work in any terminal. Right: fork and clone both repos into one folder, then open a terminal inside island-hopper for the rest: npm ci installs the app's packages, the Playwright command downloads the browser the tests use, and npm run verify proves it all works. No access to Claude Code yet? Ask the facilitator. The full checklist with links is in the curriculum.
 -->
 
 ---

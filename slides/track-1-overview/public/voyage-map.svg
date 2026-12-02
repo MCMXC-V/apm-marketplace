@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Your four-week voyage</title>
+  <desc id="d">A sea chart with a dashed route through five islands: Setup Harbour before week 1, First Landing in week 1, Proof Point in week 2, Guardrail Reef in week 3, and Demo Day Cove in week 4, where a gold star waits.</desc>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8ecf6"/>
+      <stop offset="1" stop-color="#b5dbef"/>
+    </linearGradient>
+    <pattern id="ripples" width="90" height="46" patternUnits="userSpaceOnUse">
+      <path d="M6 26 q9 -7 18 0 t18 0" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2.2" stroke-linecap="round"/>
+    </pattern>
+    <g id="island">
+      <ellipse cx="0" cy="6" rx="86" ry="28" fill="#e6d4b0"/>
+      <ellipse cx="0" cy="0" rx="74" ry="21" fill="#f7eedc"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="420" rx="24" fill="url(#sea)"/>
+  <rect width="1200" height="420" rx="24" fill="url(#ripples)"/>
+
+  <!-- Route -->
+  <path d="M110 300 C 190 210, 250 160, 340 170 S 480 300, 580 290 S 720 150, 820 160 S 980 290, 1060 280"
+        fill="none" stroke="#a8461f" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round"/>
+
+  <!-- Islands -->
+  <use href="#island" x="110" y="300"/>
+  <use href="#island" x="340" y="170"/>
+  <use href="#island" x="580" y="290"/>
+  <use href="#island" x="820" y="160"/>
+  <use href="#island" x="1060" y="280"/>
+
+  <!-- Setup Harbour: anchor -->
+  <g transform="translate(110 250)" fill="none" stroke="#08425f" stroke-width="6" stroke-linecap="round">
+    <circle cx="0" cy="-30" r="8"/>
+    <path d="M0 -22 V 28"/>
+    <path d="M-16 -8 H 16"/>
+    <path d="M-26 10 C -24 28, -10 32, 0 32 C 10 32, 24 28, 26 10"/>
+  </g>
+
+  <!-- Foundations Isle: palm tree -->
+  <g transform="translate(340 168)">
+    <path d="M0 0 C -4 -30, 4 -52, 18 -72" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#2f8a5b">
+      <path d="M18 -72 q-38 -10 -58 12 q28 -5 58 -12 z"/>
+      <path d="M18 -72 q-24 -30 -54 -24 q28 8 54 24 z"/>
+      <path d="M18 -72 q8 -34 38 -38 q-22 18 -38 38 z"/>
+      <path d="M18 -72 q36 -8 54 14 q-28 -6 -54 -14 z"/>
+    </g>
+  </g>
+
+  <!-- Proof Point: scroll with ticks -->
+  <g transform="translate(580 236)">
+    <rect x="-34" y="-34" width="68" height="62" rx="4" fill="#ffffff" stroke="#c9b48a" stroke-width="2.5"/>
+    <rect x="-40" y="-40" width="80" height="12" rx="6" fill="#e6d4b0" stroke="#c9b48a" stroke-width="2.5"/>
+    <rect x="-40" y="22" width="80" height="12" rx="6" fill="#e6d4b0" stroke="#c9b48a" stroke-width="2.5"/>
+    <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-24 -16 l5 5 l9 -10" stroke="#2f8a5b"/><path d="M-4 -14 h26" stroke="#4a5864"/>
+      <path d="M-24 4 l5 5 l9 -10" stroke="#2f8a5b"/><path d="M-4 6 h20" stroke="#4a5864"/>
+    </g>
+  </g>
+
+  <!-- Guardrail Reef: shield -->
+  <g transform="translate(820 104)">
+    <path d="M0 -34 L 32 -22 V 4 C 32 26, 16 38, 0 46 C -16 38, -32 26, -32 4 V -22 Z" fill="#0b5c8a" stroke="#08425f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-13 6 l9 9 l18 -20" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Demo Day Cove: star and flag -->
+  <g transform="translate(1060 230)">
+    <rect x="30" y="-58" width="4" height="62" fill="#1d2a33"/>
+    <path d="M34 -56 h34 l-9 11 l9 11 h-34 z" fill="#a8461f"/>
+    <path d="M0 -44 L 10 -18 L 38 -17 L 16 0 L 24 27 L 0 11 L -24 27 L -16 0 L -38 -17 L -10 -18 Z" fill="#f6c453" stroke="#d99a1e" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <g font-size="14" font-weight="700" fill="#a8461f" letter-spacing="1.5">
+      <text x="110" y="356">BEFORE WEEK 1</text>
+      <text x="340" y="226">WEEK 1</text>
+      <text x="580" y="346">WEEK 2</text>
+      <text x="820" y="216">WEEK 3</text>
+      <text x="1060" y="336">WEEK 4</text>
+    </g>
+    <g font-size="20" font-weight="800" fill="#08425f">
+      <text x="110" y="380">Setup Harbour</text>
+      <text x="340" y="250">First Landing</text>
+      <text x="580" y="370">Proof Point</text>
+      <text x="820" y="240">Guardrail Reef</text>
+      <text x="1060" y="360">Demo Day Cove</text>
+    </g>
+    <g font-size="15" fill="#1d2a33">
+      <text x="110" y="402">ready-to-start checklist</text>
+      <text x="340" y="272">first delivery, your pack</text>
+      <text x="580" y="392">the evidence contract</text>
+      <text x="820" y="262">hooks, tokens, mystery issue</text>
+      <text x="1060" y="382">stretch goals, grade, demo</text>
+    </g>
+  </g>
+
+  <!-- Compass -->
+  <g transform="translate(1110 70)">
+    <circle r="34" fill="#ffffff" opacity="0.7"/>
+    <path d="M0 -28 L 7 0 L 0 28 L -7 0 Z" fill="#08425f"/>
+    <path d="M0 -28 L 7 0 L -7 0 Z" fill="#a8461f"/>
+    <path d="M-28 0 L 0 -5 L 28 0 L 0 5 Z" fill="#08425f" opacity="0.5"/>
+    <text y="-38" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#08425f" text-anchor="middle">N</text>
+  </g>
+
+  <text x="40" y="58" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#08425f">Your four-week voyage</text>
+</svg>

@@ -19,8 +19,8 @@ const near = wave(196, 14, 120, 1500)
   <svg class="sea-scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <!-- Sun -->
     <g class="sun">
-      <circle cx="1060" cy="60" r="56" fill="#f6c453" opacity="0.25" />
-      <circle cx="1060" cy="60" r="38" fill="#f6c453" />
+      <circle cx="1060" cy="70" r="56" fill="#f6c453" opacity="0.25" />
+      <circle cx="1060" cy="70" r="38" fill="#f6c453" />
     </g>
 
     <!-- Clouds -->

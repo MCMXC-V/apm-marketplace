@@ -1,11 +1,14 @@
 <!--
   The course voyage chart (public/voyage-map.svg, the chart without its boat), with a boat that sails to the next island on each click.
   Pass the slide click count as "step" (0 = Setup Harbour ... 4 = Demo Day Cove).
+  In a PDF export or print, where clicks can't be shown, it lists every week instead.
 -->
 <script setup lang="ts">
 import { computed } from "vue"
+import { useNav } from "@slidev/client"
 
 const props = defineProps<{ step: number }>()
+const { isPrintMode } = useNav()
 
 const islands = [
   { x: 110, y: 300 }, { x: 340, y: 170 }, { x: 580, y: 290 }, { x: 820, y: 160 }, { x: 1060, y: 280 },
@@ -21,19 +24,19 @@ const legs = [
   { icon: "🛡️", when: "Week 3", theme: "Guards and efficiency", line: "Rules into code, fewer tokens, issues it wasn't built for" },
   { icon: "🎉", when: "Week 4", theme: "Level up and show off", line: "A bigger improvement, a final grade and a demo" },
 ]
-const i = computed(() => Math.max(0, Math.min(4, props.step ?? 0)))
+const i = computed(() => (isPrintMode.value ? 0 : Math.max(0, Math.min(4, props.step ?? 0))))
 const boat = computed(() => moorings[i.value])
 const here = computed(() => islands[i.value])
 const leg = computed(() => legs[i.value])
 </script>
 
 <template>
-  <div class="voyage-map">
+  <div class="voyage-map" :class="{ print: isPrintMode }">
     <div class="chart-wrap">
     <img src="/voyage-map.svg" class="chart" alt="A sea chart with a dashed route: Setup Harbour before week 1, First Landing in week 1, Proof Point in week 2, Guardrail Reef in week 3, and Demo Day Cove in week 4" />
     <svg class="overlay" viewBox="0 0 1200 420" aria-hidden="true">
       <!-- Where we are now -->
-      <ellipse class="here" :cx="here.x" :cy="here.y + 4" rx="100" ry="36" fill="none" stroke="#d99a1e" stroke-width="7" stroke-dasharray="14 10" />
+      <ellipse v-if="!isPrintMode" class="here" :cx="here.x" :cy="here.y + 4" rx="100" ry="36" fill="none" stroke="#d99a1e" stroke-width="7" stroke-dasharray="14 10" />
 
       <!-- The boat -->
       <g class="boat-pos" :style="{ transform: `translate(${boat.x}px, ${boat.y}px)` }">
@@ -50,7 +53,16 @@ const leg = computed(() => legs[i.value])
     </svg>
     </div>
 
-    <Transition name="leg" mode="out-in">
+    <div v-if="isPrintMode" class="all-legs">
+      <div v-for="l in legs" :key="l.when" class="leg">
+        <span class="leg-icon">{{ l.icon }}</span>
+        <span class="leg-when">{{ l.when }}</span>
+        <span class="leg-theme">{{ l.theme }}</span>
+        <span class="leg-line">{{ l.line }}</span>
+      </div>
+    </div>
+
+    <Transition v-else name="leg" mode="out-in">
       <div :key="i" class="leg">
         <span class="leg-icon">{{ leg.icon }}</span>
         <span class="leg-when">{{ leg.when }}</span>
@@ -100,6 +112,14 @@ const leg = computed(() => legs[i.value])
 .leg-when { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a8461f; }
 .leg-theme { font-weight: 700; color: #08425f; font-size: 1.05rem; }
 .leg-line { color: #1d2a33; font-size: 0.95rem; }
+
+.print .chart-wrap { max-width: 520px; }
+.all-legs { margin-top: 0.5rem; display: grid; gap: 0.3rem; }
+.all-legs .leg { margin-top: 0; padding: 0.25rem 0.8rem; gap: 0.6rem; }
+.all-legs .leg-icon { font-size: 1rem; width: 1.4rem; }
+.all-legs .leg-when { width: 8rem; flex: none; white-space: nowrap; }
+.all-legs .leg-theme { font-size: 0.9rem; width: 10.5rem; flex: none; }
+.all-legs .leg-line { font-size: 0.82rem; }
 
 .leg-enter-active, .leg-leave-active { transition: opacity 0.35s ease, transform 0.35s ease; }
 .leg-enter-from { opacity: 0; transform: translateY(10px); }

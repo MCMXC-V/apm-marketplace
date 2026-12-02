@@ -48,7 +48,6 @@
 .byline { margin-top: 1rem; color: var(--muted); }
 .sea-band { position: absolute; left: 0; right: 0; bottom: 0; height: 44%; pointer-events: none; }
 .closing { background: linear-gradient(180deg, #ffffff 0%, #d8ecf6 70%) !important; }
-.closing .sea-band { height: 36%; }
 
 /* Click reveals rise into place instead of only fading */
 .slidev-vclick-target {

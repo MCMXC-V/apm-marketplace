@@ -44,7 +44,7 @@ Each badge is worth **4 points**, up to 20 (five badges). All earned badges are 
 | ♿ Accessibility Scout | Automated accessibility scan results are in the evidence |
 | 🚢 Smooth Sailing | Conventional commit messages and a drafted pull request description with `Closes #<n>` |
 | 📊 Data Ready | A `report.json` that matches `report.md` |
-| 📈 Eval Runner | The pack has practice issues or evals, and the results are recorded |
+| 📈 Eval Runner | The participant has two or more practice issues in the starter issue's spec style, and a results table (criteria met, tokens and time for each issue) is in a Reflection issue or the pack's README, from at least two runs of the set, for example before and after a change to the pack |
 | 🧹 Tidy Deckhand | The evidence shows servers stopped and the working tree left clean |
 | 🎭 Personality | The pack has a distinct, fun voice while the evidence stays factual |
 | 📐 Spec Driven | `plan.md` and `tasks.md` were written before the code (ledger or git history shows the order), and the `[NEEDS CLARIFICATION]` item was raised with the person |

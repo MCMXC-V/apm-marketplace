@@ -337,21 +337,20 @@ Teams copy skills, instructions and agent config between repositories by hand. T
 
 Treat agent instructions as **dependencies**, like code libraries:
 
-| npm | APM |
-| --- | --- |
-| `package.json` | `apm.yml` (name, version, what it ships and depends on) |
-| `package-lock.json` | `apm.lock.yaml` (exact versions installed) |
-| `npm install` | `apm install` |
-| the npm registry | none: packages come straight from git |
+<div class="npm-map">
+<div class="nm-head">npm</div><div class="nm-head">APM</div><div class="nm-head">What it is</div>
+<code>package.json</code><code>apm.yml</code><span>name, version, what it ships and needs</span>
+<code>package-lock.json</code><code>apm.lock.yaml</code><span>exact versions installed</span>
+<code>npm install</code><code>apm install</code><span>install everything listed</span>
+<span>npm registry</span><span>git</span><span>no registry: packs come straight from git</span>
+</div>
 
 </div>
 <div class="timeline">
 
 <div class="tl" v-click><div class="tl-when">Sep 2025</div><div><strong>Open-sourced by Microsoft</strong> on GitHub, Apache 2.0 licence, version 0.4</div></div>
 
-<div class="tl" v-click><div class="tl-when">Today</div><div><strong>Nine harnesses</strong> from one manifest: Claude Code, GitHub Copilot, Cursor, Codex, Gemini CLI and more</div></div>
-
-<div class="tl" v-click><div class="tl-when">Today</div><div><strong>More than skills:</strong> plugins, hooks, MCP servers and marketplaces, all pinned in the lockfile</div></div>
+<div class="tl" v-click><div class="tl-when">Today</div><div><strong>Nine harnesses, one manifest</strong> Claude Code, GitHub Copilot, Cursor, Codex, Gemini CLI and more. Skills, plugins, hooks and MCP servers, all pinned in the lockfile.</div></div>
 
 <div class="tl" v-click><div class="tl-when">Dec 2026</div><div><strong>Version 0.39</strong> 90+ releases in 15 months, and about 4,500 GitHub stars</div></div>
 
@@ -381,7 +380,7 @@ It isn't tied to Claude: the same apm.yml installs into GitHub Copilot, Cursor, 
 
 <div class="an-box">
 <div class="an-title">Your island-hopper fork</div>
-<div class="tree">.claude/skills/deliver-item/<br/>&nbsp;&nbsp;&nbsp;└─ <strong>SKILL.md</strong><br/>apm.yml<br/>apm.lock.yaml</div>
+<div class="tree">island-hopper/<br/>├─ .claude/skills/deliver-item/<br/>│&nbsp;&nbsp;└─ <strong>SKILL.md</strong><br/>├─ apm.yml<br/>└─ apm.lock.yaml</div>
 <div class="an-note">Claude Code finds the skill here, so <code>/deliver-item 1</code> works. APM records what it installed in <code>apm.yml</code> and the lockfile. <code>.gitignore</code> keeps all three out of your commits.</div>
 </div>
 
@@ -425,7 +424,6 @@ There's no registry to sign up to: APM fetches packs straight from git, using th
 </div>
 
 <div class="check"><span>Check</span> <code>apm --version</code> → <code>0.39.3</code></div>
-<div class="check"><span>Week 1, you'll run</span> <code>apm marketplace add calum-tomeny-epam/apm-marketplace --name apm-marketplace</code><br/><code>apm install basic-delivery-pack@apm-marketplace --target claude</code></div>
 
 <div class="small">"apm: command not found"? Open a new terminal.</div>
 
@@ -434,7 +432,7 @@ There's no registry to sign up to: APM fetches packs straight from git, using th
 
 <!--
 ~1:30. Now just the install. The installer pins the version; pipx is the fallback if your machine blocks install scripts.
-In week 1 you install the basic pack from the marketplace (the two commands here), watch it work, then copy it and install your own from your local folder.
+In week 1 you install the basic pack from the marketplace, watch it work, then copy it and install your own from your local folder.
 -->
 
 ---

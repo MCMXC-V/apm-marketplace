@@ -1,6 +1,11 @@
-# Track 1 overview deck
+# Track 1 decks
 
-A 10-minute [Slidev](https://sli.dev/) deck that introduces the course: what participants will learn, the four-week voyage, the weekly rhythm, how results are checked, and the pre-start checklist. It's an overview only: the detailed tasks are in the [curriculum](../../docs/curriculum.md).
+Two [Slidev](https://sli.dev/) decks that share these components and styles:
+
+| Deck | What it's for |
+| --- | --- |
+| `slides.md` | A 10-minute overview of the course: what participants will learn, the four-week voyage, the weekly rhythm, how results are checked, and the pre-start checklist. The detailed tasks are in the [curriculum](../../docs/curriculum.md). |
+| `kickoff.md` | The one-hour kick-off before week 1: one slide per prerequisite (what it is, why the course needs it, how to install and check it on each OS), whether you need MCP for GitHub (no), a demo of the [setup prompt](../../docs/setup-prompt.md), and time for questions. |
 
 ## Present it
 
@@ -11,7 +16,7 @@ npm ci
 npm run dev
 ```
 
-The deck opens at <http://localhost:3030>.
+The overview opens at <http://localhost:3030>. For the kick-off, run `npm run dev:kickoff` instead.
 
 | Key | What it does |
 | --- | --- |
@@ -22,12 +27,13 @@ The deck opens at <http://localhost:3030>.
 
 To keep your notes private, open the deck at <http://localhost:3030> on the shared screen (or share only that window in a call) and presenter view at <http://localhost:3030/presenter> on your own screen. The two stay in sync.
 
-`npm run export` saves a PDF (it needs `playwright-chromium`). Animations show as a single frame.
+`npm run export` (or `npm run export:kickoff`) saves a PDF (it needs `playwright-chromium`). Animations show as a single frame.
 
 ## What's where
 
 ```text
-slides.md          the slides and their speaker notes
+slides.md          the overview's slides and speaker notes
+kickoff.md         the kick-off's slides and speaker notes
 global-top.vue     the voyage progress bar along the bottom of each slide
 components/        the animated sea, voyage map and illustrations
 styles/index.css   colours and layout, matching the course art

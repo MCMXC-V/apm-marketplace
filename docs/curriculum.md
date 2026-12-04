@@ -26,6 +26,8 @@ By the end, you'll be able to:
 
 Tick every box before the first session, so week 1 is spent delivering, not installing. Stuck? Bring it to the setup drop-in.
 
+Once Claude Code is installed, the [setup prompt](setup-prompt.md) can tick the rest of these for you: it checks each tool, asks before it installs anything, and ends with a table of what's done.
+
 - [ ] **Claude Code** installed and signed in: `claude --version` works and `claude` opens a session. Ask your facilitator how you get access.
 - [ ] **GitHub CLI** signed in: `gh auth status` says you're logged in.
 - [ ] **APM CLI 0.39.3**: `apm --version`.

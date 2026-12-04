@@ -4,8 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "slidev --open",
+    "dev:kickoff": "slidev kickoff.md --open",
     "build": "slidev build",
-    "export": "slidev export"
+    "export": "slidev export",
+    "export:kickoff": "slidev export kickoff.md --output kickoff-export.pdf"
   },
   "devDependencies": {
     "@slidev/cli": "^53.2.1",

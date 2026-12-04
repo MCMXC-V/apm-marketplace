@@ -31,7 +31,7 @@ mdc: true
 
 <div class="agenda">
 
-<div v-click><span class="t">5 min</span><div><strong>The course in two minutes</strong> What you'll build, and where each tool fits</div></div>
+<div v-click><span class="t">5 min</span><div><strong>The course in one picture</strong> What you'll build, and where each tool fits</div></div>
 
 <div v-click><span class="t">25 min</span><div><strong>The six tools</strong> Claude Code · Git and GitHub · GitHub CLI · Python · Node.js · APM</div></div>
 
@@ -41,7 +41,7 @@ mdc: true
 
 </div>
 
-<div class="note">Ask as we go, too. If something breaks on your machine today, that's useful: better now than on the 7th.</div>
+<div class="note" v-click>Ask as we go, too. If something breaks on your machine today, that's useful: better now than on the 7th.</div>
 
 <!--
 ~1:00. Four parts. The middle is one slide per tool: what it is, why the course needs it, how to install it, how to check it. Then a demo of the setup prompt. Then open questions.
@@ -66,21 +66,21 @@ Every tool today appears somewhere in this picture.
 
 <div class="toolbox">
 
-<div class="tool-card" v-click><div class="tool-ic">🤖</div><strong>Claude Code</strong><span>The agent harness. It runs Claude in a loop with tools to read the issue, write the code and run your pack.</span></div>
+<div class="tool-card"><div class="tool-ic">🤖</div><strong>Claude Code</strong><span>The agent harness. It runs Claude in a loop with tools to read the issue, write the code and run your pack.</span></div>
 
-<div class="tool-card" v-click><div class="tool-ic">🌿</div><strong>Git + a GitHub account</strong><span>Version control, and where your forks, issues and pull requests live.</span></div>
+<div class="tool-card"><div class="tool-ic">🌿</div><strong>Git + a GitHub account</strong><span>Version control, and where your forks, issues and pull requests live.</span></div>
 
-<div class="tool-card" v-click><div class="tool-ic">⌨️</div><strong>GitHub CLI</strong><span>How you, and the agent, read issues and open pull requests from the terminal.</span></div>
+<div class="tool-card"><div class="tool-ic">⌨️</div><strong>GitHub CLI</strong><span>How you, and the agent, read issues and open pull requests from the terminal.</span></div>
 
-<div class="tool-card" v-click><div class="tool-ic">🐍</div><strong>Python 3.15</strong><span>For the checks and hooks you'll add to your pack, from week 3.</span></div>
+<div class="tool-card"><div class="tool-ic">🐍</div><strong>Python 3.15</strong><span>For the checks and hooks you'll add to your pack, from week 3.</span></div>
 
-<div class="tool-card" v-click><div class="tool-ic">🟩</div><strong>Node.js 26.13.1</strong><span>Island Hopper's stack: build, test and run the practice app.</span></div>
+<div class="tool-card"><div class="tool-ic">🟩</div><strong>Node.js 26.13.1</strong><span>Island Hopper's stack: build, test and run the practice app.</span></div>
 
-<div class="tool-card" v-click><div class="tool-ic">📦</div><strong>APM 0.39.3</strong><span>Agent Package Manager: package your pack and install it into the app.</span></div>
+<div class="tool-card"><div class="tool-ic">📦</div><strong>APM 0.39.3</strong><span>Agent Package Manager: package your pack and install it into the app.</span></div>
 
 </div>
 <!--
-~2:00. Six tools, one click each. Say the role, not the details: the slides after this take one each, and APM gets three because it will be new to most of you.
+~2:00. Six tools at a glance. Say the role, not the details: the slides after this take one each, and APM gets three because it will be new to most of you.
 Versions matter for two of them: Node.js because the app pins it, and APM because the marketplace is tested with 0.39.3.
 -->
 
@@ -108,7 +108,7 @@ A **Claude Pro** subscription is plenty for the course. The free plan doesn't in
 
 <div class="os3">
 <div class="os"><div class="os-name">Where you'll work · the desktop app</div><code>claude.com/download</code><div class="os-note">Sign in, open the <strong>Code</strong> tab. Windows, macOS, Linux (beta).</div></div>
-<div class="os"><div class="os-name">Also needed · the terminal version</div><code>irm https://claude.ai/install.ps1 | iex</code><code>curl -fsSL https://claude.ai/install.sh | bash</code><div class="os-note">Windows · macOS and Linux. For <code>claude -p</code> in week 4: the setup prompt installs it for you.</div></div>
+<div class="os"><div class="os-name">Also needed · the terminal version</div><code>irm https://claude.ai/install.ps1 | iex</code><code>curl -fsSL https://claude.ai/install.sh | bash</code><div class="os-note">First on Windows, second on macOS and Linux. For <code>claude -p</code> in week 4: the setup prompt installs it for you.</div></div>
 </div>
 
 <div class="check"><span>Check</span> <code>claude --version</code> · <code>claude doctor</code></div>
@@ -151,8 +151,8 @@ A free **GitHub account**: <code>github.com/signup</code>. Your forks are public
 
 <div class="os3">
 <div class="os"><div class="os-name">Windows</div><code>winget install --id Git.Git -e --source winget</code></div>
-<div class="os"><div class="os-name">macOS</div><code>xcode-select --install</code><code>brew install git</code></div>
-<div class="os"><div class="os-name">Linux</div><code>sudo apt install git</code><code>sudo dnf install git</code></div>
+<div class="os"><div class="os-name">macOS</div><code>xcode-select --install</code><code>brew install git</code><div class="os-note">either one</div></div>
+<div class="os"><div class="os-name">Linux</div><code>sudo apt install git</code><code>sudo dnf install git</code><div class="os-note">apt on Debian and Ubuntu, dnf on Fedora</div></div>
 </div>
 
 <div class="check"><span>Tell Git who you are</span> <code>git config --global user.name "Your Name"</code><br/><code>git config --global user.email "you@example.com"</code></div>
@@ -309,7 +309,7 @@ The app pins **26.13.1** in its <code>.nvmrc</code>. Other versions may work, bu
 
 <div class="os3">
 <div class="os"><div class="os-name">Simplest · any OS</div><code>nodejs.org/en/download</code><div class="os-note">choose v26.13.1</div></div>
-<div class="os"><div class="os-name">Already juggle versions?</div><code>fnm install</code><code>nvm install</code><div class="os-note">in island-hopper: both read .nvmrc</div></div>
+<div class="os"><div class="os-name">Already juggle versions?</div><code>fnm install</code><code>nvm install</code><div class="os-note">either one, in island-hopper: both read .nvmrc</div></div>
 </div>
 
 <div class="check"><span>Then, in your island-hopper fork</span> <code>npm ci</code><br/><code>npx playwright install chromium</code><br/><code>npm run verify</code></div>
@@ -349,9 +349,9 @@ Treat agent instructions as **dependencies**, like code libraries:
 
 <div class="tl" v-click><div class="tl-when">Sep 2025</div><div><strong>Open-sourced by Microsoft</strong> on GitHub, Apache 2.0 licence, version 0.4</div></div>
 
-<div class="tl" v-click><div class="tl-when">Today</div><div><strong>Nine harnesses, one manifest</strong> Claude Code, GitHub Copilot, Cursor, Codex, Gemini CLI and more. Skills, plugins, hooks and MCP servers, all pinned in the lockfile.</div></div>
+<div class="tl" v-click><div class="tl-when">15 months</div><div><strong>90+ releases</strong> Still pre-1.0, moving fast, and about 4,500 GitHub stars</div></div>
 
-<div class="tl" v-click><div class="tl-when">Dec 2026</div><div><strong>Version 0.39</strong> 90+ releases in 15 months, and about 4,500 GitHub stars</div></div>
+<div class="tl" v-click><div class="tl-when">Dec 2026</div><div><strong>Version 0.39: nine harnesses, one manifest</strong> Claude Code, GitHub Copilot, Cursor, Codex, Gemini CLI and more. Skills, plugins, hooks and MCP servers, all pinned in the lockfile.</div></div>
 
 </div>
 </div>
@@ -460,7 +460,7 @@ In week 1 you install the basic pack from the marketplace, watch it work, then c
 <li>Install <strong>Claude Code</strong> in the terminal too</li>
 <li>Check <strong>Git</strong>, set your name and email</li>
 <li>Install and sign in to the <strong>GitHub CLI</strong></li>
-<li>Check <strong>Python 3</strong></li>
+<li>Check <strong>Python 3.15</strong></li>
 <li>Get <strong>Node.js 26.13.1</strong></li>
 <li>Install <strong>APM 0.39.3</strong></li>
 <li><strong>Fork and clone</strong> both repos, side by side</li>
@@ -486,7 +486,7 @@ class: demo
 
 # Demo: the setup prompt
 
-<div class="big-line">Live, on a machine with Claude Code and little else.</div>
+<div class="big-line">Live, on a machine with just the Claude desktop app.</div>
 
 <div class="watch">
 
@@ -494,7 +494,7 @@ class: demo
 
 <div v-click>✋ It <strong>asks before each install</strong>, and says which command it will run</div>
 
-<div v-click>🔑 It hands <strong>sign-in</strong> back to you: <code>! gh auth login</code></div>
+<div v-click>🔑 It hands <strong>sign-in</strong> back to you, in the app's Terminal pane: <code>gh auth login</code></div>
 
 <div v-click>✅ It ends with a <strong>checklist table</strong> you can screenshot if you need help</div>
 
@@ -516,7 +516,7 @@ Point out the permission prompts: approve, and say why you approved.
 <div class="item">☐ <strong>Claude Code</strong> installed and signed in<br/><code>claude --version</code></div>
 <div class="item">☐ <strong>GitHub CLI</strong> signed in<br/><code>gh auth status</code></div>
 <div class="item">☐ <strong>APM CLI 0.39.3</strong><br/><code>apm --version</code></div>
-<div class="item">☐ <strong>Git</strong>, <strong>Python 3</strong> and <strong>Node.js 26.13.1</strong></div>
+<div class="item">☐ <strong>Git</strong>, <strong>Python 3.15</strong> and <strong>Node.js 26.13.1</strong></div>
 </div>
 
 <div>
@@ -568,7 +568,7 @@ Your own pack has delivered your issue: planned it, asked about the unclear bit,
 
 </div>
 
-<div class="note">Starred links in the curriculum's skills list are the short reads. Read each one when you get to it, not all at once.</div>
+<div class="note" v-click>Starred links in the curriculum's skills list are the short reads. Read each one when you get to it, not all at once.</div>
 
 <!--
 ~1:30. What the first week looks like. No theory phase: you run an agent on a real issue on day one.

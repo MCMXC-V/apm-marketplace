@@ -107,12 +107,10 @@ A **Claude Pro** subscription is plenty for the course. The free plan doesn't in
 <div>
 
 <div class="os3">
-<div class="os"><div class="os-name">Windows · PowerShell</div><code>irm https://claude.ai/install.ps1 | iex</code></div>
-<div class="os"><div class="os-name">macOS · Linux · WSL</div><code>curl -fsSL https://claude.ai/install.sh | bash</code></div>
-<div class="os"><div class="os-name">Also: the desktop app</div><code>claude.com/download</code><div class="os-note">Claude Code is its <strong>Code</strong> tab · Windows, macOS, Linux (beta). Install the terminal version too: week 4 runs <code>claude -p</code>.</div></div>
+<div class="os"><div class="os-name">Where you'll work · the desktop app</div><code>claude.com/download</code><div class="os-note">Sign in, open the <strong>Code</strong> tab. Windows, macOS, Linux (beta).</div></div>
+<div class="os"><div class="os-name">Also needed · the terminal version</div><code>irm https://claude.ai/install.ps1 | iex</code><code>curl -fsSL https://claude.ai/install.sh | bash</code><div class="os-note">Windows · macOS and Linux. For <code>claude -p</code> in week 4: the setup prompt installs it for you.</div></div>
 </div>
 
-<div class="check"><span>Sign in</span> run <code>claude</code> and follow the browser prompts</div>
 <div class="check"><span>Check</span> <code>claude --version</code> · <code>claude doctor</code></div>
 <div class="small">On Windows, Git for Windows is recommended: it gives Claude Code a Bash shell. It's in the next slide anyway.</div>
 
@@ -121,7 +119,8 @@ A **Claude Pro** subscription is plenty for the course. The free plan doesn't in
 
 <!--
 ~4:00. Harness vs model: Claude (Opus, Sonnet, Haiku) does the reasoning; Claude Code is the harness around it: the loop, the tools, permissions, context loading (CLAUDE.md, AGENTS.md), and the extension points: skills, subagents, hooks, MCP. Agent = model + harness. Your pack doesn't change the model; it plugs into the harness. Week 3's "code or model?" question is about which work goes into the harness as hooks and scripts, and which is left to the model's judgement.
-Desktop app: same Claude Code, in the app's Code tab, with a diff view, a built-in terminal and a browser preview. Linux is beta, Ubuntu 22.04+ and Debian 12+ only. Use whichever you like day to day, but install the terminal version as well: the checklist checks claude --version, and the week 4 headless goal runs claude -p from a script.
+Where you'll work: the Claude desktop app's Code tab. Same Claude Code, with a diff view, a built-in terminal and a browser preview. Linux is beta, Ubuntu 22.04+ and Debian 12+ only; on Fedora or Arch, use the terminal version instead.
+The terminal version is still needed: the checklist checks claude --version, and the week 4 headless goal runs claude -p from a script. You don't have to install it by hand: the setup prompt does it.
 Package managers work too: winget install Anthropic.ClaudeCode, or brew install --cask claude-code.
 The one paid tool. Pro is plenty for the course. Sign-in is a browser flow, nothing to paste.
 claude doctor prints install and settings diagnostics without starting a session; it's the first thing to run if something's odd.
@@ -443,14 +442,14 @@ In week 1 you install the basic pack from the marketplace, watch it work, then c
 <div>
 
 <div class="where"><span class="where-n">1</span> You: make a GitHub account</div>
-<div class="where"><span class="where-n">2</span> You: install Claude Code and sign in</div>
+<div class="where"><span class="where-n">2</span> You: install the Claude desktop app and sign in</div>
 <div class="where"><span class="where-n">3</span> Claude: everything else</div>
 
-<div class="small mt-4">Make an empty <code>course</code> folder, start Claude Code in it (<code>claude</code> in a terminal, or the desktop app's Code tab with that folder), and paste the prompt from:</div>
+<div class="small mt-4">Make an empty <code>course</code> folder. In the app's <strong>Code</strong> tab, choose it as the project folder (Worktree off), and paste the prompt from:</div>
 
 <div class="prompt-link">docs/setup-prompt.md</div>
 
-<div class="small">It asks before every install. Sign-ins stay with you: you run <code>gh auth login</code> yourself, after a <code>!</code> in the terminal or in the app's Terminal pane.</div>
+<div class="small">It asks before every install. Sign-ins stay with you: you run them yourself in the app's Terminal pane.</div>
 
 </div>
 <div class="prompt-box">
@@ -458,6 +457,7 @@ In week 1 you install the basic pack from the marketplace, watch it work, then c
 <div class="prompt-title">The prompt, in short</div>
 
 <ol>
+<li>Install <strong>Claude Code</strong> in the terminal too</li>
 <li>Check <strong>Git</strong>, set your name and email</li>
 <li>Install and sign in to the <strong>GitHub CLI</strong></li>
 <li>Check <strong>Python 3</strong></li>
@@ -474,8 +474,9 @@ In week 1 you install the basic pack from the marketplace, watch it work, then c
 </div>
 
 <!--
-~3:00. Two things only you can do: the GitHub account, and installing and signing in to Claude Code, because the prompt runs inside it. After that the prompt does the checklist for you. It works the same in the terminal or the desktop app's Code tab; in the app, choose the course folder as the project folder and leave Worktree off.
-It checks before installing, asks before every install, and never asks for a password: for sign-ins it tells you to run the command yourself: after a "!" in the terminal, or in the desktop app's Terminal pane.
+~3:00. Two things only you can do: the GitHub account, and installing and signing in to the Claude desktop app, because the prompt runs inside it. Then paste the prompt into the app where you'll work: Code tab, the course folder as the project folder, Worktree off. It does the rest of the checklist, including installing the terminal version of Claude Code for week 4.
+It checks before installing, asks before every install, and never asks for a password: for sign-ins (gh auth login, and signing in the terminal version of Claude Code) it asks you to run the command yourself in the app's Terminal pane.
+Not on the app (Fedora, Arch, or you prefer a terminal)? Install Claude Code in a terminal, run claude in the course folder and paste the same prompt.
 Read what it wants to run before you approve. That's a habit worth building for the whole course.
 -->
 

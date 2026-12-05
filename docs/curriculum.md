@@ -83,7 +83,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
 4. **Run it.** Note the time, start a **new session**, and run `/deliver-item <n>`. Answer its questions and approve the permission prompts you're happy with. Count each time you **step in**: every message you type, and every prompt you refuse.
 5. **Before you close the session:** note the time, run `/usage` and copy the token count under **Session**. Then ask it: *"List every decision you made that the issue didn't specify, and every assumption."*
 
-**Write in `NOTES.md`:** the baseline numbers, the four run-review questions (the template says where to look for each), and its own account.
+**Write in `NOTES.md`:** section A: the numbers, and a line or two for each question.
 
 **Done when:** the baseline numbers are filled in, and each of the four questions has at least one concrete example from the run.
 
@@ -92,7 +92,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
 1. **See what it did:** `git log --stat main..HEAD`, and read `.verification/issue-<n>/report.md`.
 2. **See for yourself:** run `npm run verify`, then `npm run dev` and try the postcard in the browser.
 3. **Check two claims.** Pick two criteria the report marks `Met`. For each, open the test or log line it cites, and check that it tests what the criterion says, not just something nearby.
-4. **Try to break each one.** Change the app so that criterion is no longer true, but everything still builds. Then run `npm run verify`. If no test fails, that `Met` was never proven. Put it back with `git restore .`.
+4. **Try to break each one.** Change the app so that criterion is no longer true, but everything still builds. Then run `npm run verify`. If no test fails, that `Met` was never proven. If one does, the test can at least tell the difference, but the agent wrote both the test and the code from its own reading of the spec, so step 3 still matters: does the test check what the criterion says? Put the app back with `git restore .`.
 
    Removing the **Write my postcard** button is the obvious break, and it usually fails plenty of tests. Try a subtler one too: a criterion has several parts ("a keyboard only, or a 320 px wide screen"), so break just one of them.
 5. **Keep the run as your baseline:**
@@ -104,7 +104,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
 
    Don't merge it. `main` stays as it is, so every run starts from the same place.
 
-**Write in `NOTES.md`:** the Audit table, one row per claim: the evidence it cited, what you changed, and whether a test failed.
+**Write in `NOTES.md`:** section B: one row per claim.
 
 **Done when:** both rows are filled in, and you've said whether each `Met` holds up.
 
@@ -116,7 +116,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
 4. **Keep what it left:** `git add -A`, then `git commit -m "Plain prompt run"`, then `git switch main`.
 5. **Compare** with `baseline-basic` (`git diff baseline-basic plain-prompt --stat` shows what differs). Did it check that `verify` passed before it started? Did it write tests for every criterion? Did it leave any proof you could check? Which run was cheaper, in tokens and time?
 
-**Write in `NOTES.md`:** the control run's numbers, and your answers to the four questions.
+**Write in `NOTES.md`:** section C: the numbers, and what the basic pack added.
 
 **Done when:** you can say, in a sentence or two, what the basic pack added over a plain prompt, and what it cost.
 
@@ -133,6 +133,8 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
 2. **Make these changes, one per run, in this order:**
    1. Restate the goal of the issue in one sentence, then list the requirements and the acceptance criteria.
    2. Ask about the `[NEEDS CLARIFICATION]` item, and **end the turn** until you answer.
+
+      The basic pack may already have asked: the starter issue says "A good pack spots this and asks before deciding", and the agent reads that. To test your pack, not the issue, delete that sentence from your copy of the issue on GitHub before this run. Your pack should still ask, and wait.
    3. Write `plan.md` in `.verification/issue-<n>/` before any code: for each criterion, how it's met and the test that will prove it.
    4. Write `tasks.md` next to it, as a short checklist, and tick tasks off while working.
 3. **For each change,** run the loop:
@@ -142,12 +144,19 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
    4. Start a **new session**. Claude Code loads skills when a session starts, so an old session runs the old pack.
    5. Run `/deliver-item <n>`, and check in the session itself whether the change did what you expected. The agent's closing summary is a claim, not proof.
 4. **When a change doesn't work,** reword it and run again: that's a new row and a new version, not a failure.
+5. **Push your pack by Friday,** so your facilitator can see it. In your apm-marketplace fork:
+
+   ```sh
+   git add packages/<github-user>-delivery-pack
+   git commit -m "<github-user>-delivery-pack <version>"
+   git push
+   ```
 
 You don't need to tell your pack island-hopper's commands. Its `CLAUDE.md` loads `AGENTS.md` into every session, so your pack can just say "run the project's verify command" and the agent knows which one.
 
-**Write in `NOTES.md`:** one change-log row per run: the version, what you changed, what you expected, and what happened.
+**Write in `NOTES.md`:** section D: one change-log row per run.
 
-**Done when:** one run of your pack asks the clarifying question and waits for your answer, writes `plan.md` and `tasks.md` before it changes any code, and delivers the issue.
+**Done when:** one run of your pack asks the clarifying question and waits for your answer, even with the hint removed from the issue, writes `plan.md` and `tasks.md` before it changes any code, and delivers the issue. Your pack, with `NOTES.md`, is pushed to your fork's `main`.
 
 ### E. Run it twice (45 minutes)
 
@@ -158,7 +167,7 @@ You don't need to tell your pack island-hopper's commands. Its `CLAUDE.md` loads
 
 Token use and time vary between runs too: note both runs' numbers, so you know how much a difference has to be before it means anything.
 
-**Write in `NOTES.md`:** the Run it twice section: what differed, and the rule you'll add.
+**Write in `NOTES.md`:** section E: what differed, and the rule you'll add.
 
 **Done when:** you've named one difference that matters, and turned it into a change-log row.
 
@@ -171,6 +180,7 @@ Token use and time vary between runs too: note both runs' numbers, so you know h
 ### Checkpoint
 
 - Your own pack has delivered your issue, asked the clarifying question and waited for the answer, and left a plan and tasks written before the code.
+- Your pack, with `NOTES.md`, is pushed to your apm-marketplace fork's `main`.
 - `NOTES.md` has a run review and baseline numbers for the basic pack's run, and a change log with at least three changes and what each one did.
 - You can say what a pack adds over a plain prompt, with your control run as the evidence.
 - You can explain, in two minutes, what a skill, a pack and a marketplace are, and what the project's `AGENTS.md` tells the agent.

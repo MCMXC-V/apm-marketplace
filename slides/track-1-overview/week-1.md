@@ -297,10 +297,10 @@ Record the baseline numbers too: tokens from /usage under Session, time, and how
 
 </div>
 
-<div class="note" v-click>The report is a claim, like anything else the agent says. Green tests aren't proof until you've seen one fail.</div>
+<div class="note" v-click>The report is a claim, like anything else the agent says. A failing test shows the test works. Only the spec shows it tests the right thing.</div>
 
 <!--
-~1:00. Just the idea here: the next slides do it live on the demo run. Most people take a green report at its word. This week they learn to check it, and weeks 2 and 3 build on the habit.
+~1:00. Just the idea here: the next slides do it live on the demo run. The last line matters: the agent wrote the tests and the code from the same reading of the spec, so a test that fails when you break the code can still test the wrong thing. That's why step 1 is reading the test against the criterion. Most people take a green report at its word. This week they learn to check it, and weeks 2 and 3 build on the habit.
 -->
 
 ---
@@ -476,7 +476,7 @@ Step 5 is what makes this an experiment rather than tinkering. Fill in the first
 </div>
 <div>
 
-<div class="sc"><span class="sc-n">6</span><div><span class="sc-where">Editor · NOTES.md, change log</span><code>| 1 | 0.1.0 | Restate the goal after reading the issue | One line, before any planning | It did |</code></div></div>
+<div class="sc"><span class="sc-n">6</span><div><span class="sc-where">Editor · NOTES.md, change log</span><code>| 0.1.0 | Restate the goal after reading the issue | One line, before any planning | It did |</code></div></div>
 
 <div class="sc"><span class="sc-n">7</span><div><span class="sc-where">Terminal · island-hopper, clear the run</span><code>git restore .</code><code>git clean -fd</code><code>git switch main</code><code>git branch -D issue-1</code></div></div>
 
@@ -509,6 +509,7 @@ Step 5: you only need the run to reach the restated goal, so stop it as soon as 
 <!--
 ~4:00. The stages come from docs/improving-your-pack.md, "A sensible workflow". This week is stages 1 and 3.
 Asking is the interesting one. Agents tend to ask and carry on in the same turn, answering themselves. The instruction has to say: ask, then end your turn. Test it: does your pack ask about the emoji line, and wait?
+The basic pack may already ask, because the starter issue says "A good pack spots this and asks before deciding". So the curriculum has people delete that sentence from their copy of the issue before testing this change: the pack should still ask, and wait.
 Plan before code: the plan maps each acceptance criterion to the test that will prove it. That mapping becomes your evidence in week 2.
 Say the two-layer split out loud as you write these: the pack says "run the project's verify command", never npm run verify. island-hopper's AGENTS.md (loaded by its CLAUDE.md into every session) says how. People explain this at Friday's checkpoint, and the curriculum and Writing your pack both cover it.
 -->
@@ -563,6 +564,7 @@ Show <strong>one change</strong> from your change log, and what it did. Then the
 <div class="item">☐ Delivered your issue, in a new session</div>
 <div class="item">☐ <strong>Asked</strong> the clarifying question, and waited for you</div>
 <div class="item">☐ Left <code>plan.md</code> and <code>tasks.md</code>, written before the code</div>
+<div class="item">☐ Pushed, with <code>NOTES.md</code>, to your fork's <code>main</code></div>
 <div class="item">☐ <code>NOTES.md</code>: a run review and baseline numbers for the basic pack, and a change log of 3+ changes</div>
 </div>
 

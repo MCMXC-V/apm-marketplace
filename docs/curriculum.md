@@ -48,7 +48,7 @@ Once Claude Code is installed, the [setup prompt](setup-prompt.md) can tick the 
 
 **Goal:** deliver a real issue on day one, learn to see what an agent actually does, and make the pack your own, one change at a time.
 
-The week is about eight hours, including the three sessions. If setup costs you time, skip blocks C and E: the checkpoint doesn't need them.
+The week is about eight hours, including the three sessions.
 
 | Block | Time | What you do |
 | --- | --- | --- |

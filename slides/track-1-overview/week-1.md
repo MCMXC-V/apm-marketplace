@@ -113,8 +113,6 @@ The usual misses: gh issue view 1 shows the original repository's issue (fix: gh
 
 </div>
 
-<div class="note" v-click>Setup ate your time? Skip C and E: the checkpoint doesn't need them.</div>
-
 <!--
 ~1:30. The week in blocks, one click each. It's the curriculum's week 1, in order. The point of A to C is to learn to see what an agent does before you try to change it. D is the main work. E shows that one run proves little.
 -->

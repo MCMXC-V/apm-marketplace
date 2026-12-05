@@ -67,7 +67,7 @@ Once Claude Code is installed, the [setup prompt](setup-prompt.md) can tick the 
 2. Add the first required evidence: run details in the report (including token use from `/usage`, under **Session**, and the [implementation commit SHA](improving-your-pack.md#which-commit-sha)), a criteria table where every row has a result, an **evidence type** and the evidence itself, a ledger written as it goes, and a committed `verify.log` from the verify command in `AGENTS.md`.
 3. Add the required rules from [Improving your pack](improving-your-pack.md#required-rules).
 4. Deliver your issue with it, push the delivery branch, and raise your first Reflection issue.
-5. Open a pull request to add your pack to the marketplace (README, step 6), and ask for a baseline grade (README, step 7). Expect a low score: runtime evidence, the transcript and badges come later.
+5. Open your pack's pull request (README, step 6). It's the only one you open: it stays open for the rest of the course, and each new version you push updates it. Then ask for a baseline grade (README, step 7). Expect a low score: runtime evidence, the transcript and badges come later.
 
 **Checkpoint:** your delivery branch has `report.md`, `ledger.md` and `verify.log` committed, every criterion has a typed piece of evidence, there's no `Met` without evidence, and your pack's pull request is open. Keep the token use: it's your baseline for week 3.
 
@@ -93,10 +93,10 @@ Once Claude Code is installed, the [setup prompt](setup-prompt.md) can tick the 
 1. Fix in the pack whatever went wrong on the mystery issue, run it again, and re-run your eval set.
 2. **Make one bigger improvement** from [Automate your pack](improving-your-pack.md#-automate-your-pack): run your pack headless from a script (🤖 Headless), or give it a tool through an MCP server you write (🔌 Tool Maker).
 3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example splitting the pack into skills, a reviewer agent, labelled screenshots and video, an evidence gallery, `report.json`, an accessibility scan, or trying it on another repository you know.
-4. Bump your pack's version, open a pull request for it, push the delivery branch, and ask for your final grade. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
+4. Bump your pack's version, push it to your pull request, push the delivery branch, and ask for your final grade. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
 5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your bigger improvement, and your grade.
 
-**Checkpoint:** your final version's pull request is open and you've asked for a grade. Once the grade is merged, your pack's newest score shows on the [leaderboard](../LEADERBOARD.md).
+**Checkpoint:** your final version is pushed to your pull request and you've asked for a grade. Once the grade is merged, your pack's newest score shows on the [leaderboard](../LEADERBOARD.md).
 
 ## Skills to pick up along the way
 
@@ -127,5 +127,5 @@ Read each one when you reach the moment in the first column, not before. Starred
 - **Mystery issue:** post a small new spec at the start of week 3. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.
 - **Grading:** grade at the end of week 2 and again at the end of week 4. The week 2 grade is a baseline: runtime evidence, the transcript and the stretch badges come later, so expect low scores and say so. Each new pack version can be graded, so people can see their progress.
 - **Staffed mid-course?** Bench engineers may join a project before the end. Whatever they've finished stays useful: their pack's pull request, its latest grade and their reflections show what they can do. Grade their latest version before they go, if you can.
-- **End of the course:** list the finished packs in the marketplace in one commit ([README, step 6](../README.md#step-6-share-your-pack)), so they can be installed by name afterwards.
+- **End of the course:** merge each participant's pull request, then list the finished packs in the marketplace in one commit ([README, step 6](../README.md#step-6-share-your-pack)), so they can be installed by name afterwards.
 - **Prizes, if you like:** top of the leaderboard, Most Improved (week 2 grade to week 4 grade), Thriftiest (best result with the fewest tokens) and Best Reflection.

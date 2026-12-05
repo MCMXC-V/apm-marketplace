@@ -1,6 +1,8 @@
 ## Pack
 
-- Name and version:
+<!-- Open one pull request for your pack, from your fork's main, and keep it open. When you push a new version, update the version here. -->
+
+- Name and current version:
 - GitHub user:
 
 ## How it works

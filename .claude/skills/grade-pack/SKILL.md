@@ -19,7 +19,7 @@ You are grading one version of one pack, fairly and reproducibly, from evidence.
 
 ## 1. Parse the arguments
 
-- The first argument is the pack name. It must be a folder in `packages/`. If it isn't, the pack is probably still in an open pull request: find it with `gh pr list --search "<pack> in:title,body"`, ask the maintainer to confirm, then check it out with `gh pr checkout <number>` and switch back to `main` before writing the grade (step 5). Read `packages/<pack>/apm.yml` and note the `version`.
+- The first argument is the pack name. During the course the pack is usually not on `main` yet: each participant's pack stays in one open pull request until maintainers merge them all at the end. If `packages/<pack>/` doesn't exist, find the pull request with `gh pr list --search "<pack> in:title,body"`, ask the maintainer to confirm, then check it out with `gh pr checkout <number>` and switch back to `main` before writing the grade (step 5). Read `packages/<pack>/apm.yml` and note the `version`.
 - The second argument says where the evidence is. It is either:
   - a branch URL in a fork, such as `https://github.com/alice/island-hopper/tree/issue-3`, or
   - a local path and branch, such as `../island-hopper@issue-1`.

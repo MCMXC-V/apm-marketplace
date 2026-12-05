@@ -90,7 +90,7 @@ apm uninstall basic-delivery-pack@apm-marketplace
 
 ## Step 2: Make your own pack
 
-1. **Fork this repository** and clone your fork next to your island-hopper fork.
+1. **Fork this repository** and clone your fork next to your island-hopper fork. Work on your fork's `main`: it's the branch your pull request comes from (step 6).
 2. **Copy the basic pack** as your starting point, using your GitHub username:
 
    ```sh
@@ -154,11 +154,11 @@ Use the [Reflection form](https://github.com/calum-tomeny-epam/apm-marketplace/i
 
 ## Step 6: Share your pack
 
-Open a pull request from your fork that changes **only your pack folder**. CI checks that every pack installs and provides `/deliver-item`.
+Open **one** pull request from your fork's `main` into this repository's `main`. It changes **only your pack folder**. CI checks that every pack installs and provides `/deliver-item`.
 
-Share early: open the pull request as soon as your pack has had one real run (week 2 in the [curriculum](docs/curriculum.md)), then open a new one for each new version. During the course, others install it from your fork (step 3).
+Open it as soon as your pack has had one real run (week 2 in the [curriculum](docs/curriculum.md)), and keep it open for the rest of the course. Each new version you push to your fork's `main` updates the same pull request, and CI runs again. When you push a new version, update the version in the pull request description too. During the course, others install your pack from your fork (step 3).
 
-At the end of the course, maintainers add every finished pack to the marketplace in one go. After that, anyone can install it by name:
+At the end of the course, maintainers merge the pull requests and add every finished pack to the marketplace in one go. After that, anyone can install it by name:
 
 ```sh
 apm marketplace update apm-marketplace
@@ -168,7 +168,7 @@ apm install <github-user>-delivery-pack@apm-marketplace --target claude
 <details>
 <summary>For maintainers: listing the packs at the end of the course</summary>
 
-On an up-to-date `main`, register each new pack, or update an existing pack's version, then regenerate the catalogue and commit both files in one commit:
+Merge the pack pull requests. Then, on an up-to-date `main`, register each new pack, or update an existing pack's version, then regenerate the catalogue and commit both files in one commit:
 
 ```sh
 apm marketplace package add ./packages/<pack> --name <pack> --version <version> --no-verify   # new pack
@@ -178,7 +178,7 @@ git add apm.yml .claude-plugin/marketplace.json
 git commit -m "List the course's packs in the marketplace"
 ```
 
-Run the `add` or `set` line once per pack before `apm pack`. Packs that aren't listed still work in the course: CI installs them from their folders, and the grader reads them from `packages/`.
+Run the `add` or `set` line once per pack before `apm pack`. Packs that aren't listed or merged yet still work in the course: CI installs them from their folders in the pull request, and the grader checks the pull request out.
 
 </details>
 
@@ -186,7 +186,7 @@ Run the `add` or `set` line once per pack before `apm pack`. Packs that aren't l
 
 Ask a maintainer for a grade, giving your pack name, its version, the link to your pull request, and the link to your pushed delivery branch. They run `/grade-pack` in this repository. It checks your evidence, re-runs the project's verify command on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
 
-See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/README.md). Each new version of your pack can be graded again.
+See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/README.md). Each new version of your pack can be graded again: push it to your pull request first.
 
 ## Repository layout
 

@@ -13,6 +13,7 @@ New here? Start with the [four-week curriculum](docs/curriculum.md). It takes yo
 | Guide | What's in it |
 | --- | --- |
 | 📅 [Four-week curriculum](docs/curriculum.md) | What to learn, build and check each week |
+| ✍️ [Writing your pack](docs/writing-your-pack.md) | Writing instructions an agent follows: one change at a time, asking that waits, and what a good plan contains |
 | 🚀 [Improving your pack](docs/improving-your-pack.md) | Required evidence, and stretch goals |
 | ⚙️ [Deterministic code vs AI judgement](docs/deterministic-vs-ai.md) | What belongs in Python scripts and hooks, and what needs the model |
 | 🪙 [Tokens, cost and choosing models](docs/tokens-and-models.md) | Measuring and reducing token use, and picking the right model |
@@ -78,15 +79,17 @@ claude
 > /deliver-item 1
 ```
 
-Replace `1` with your issue number. Watch what it does, then look at the branch it created, the tests, and `.verification/issue-1/report.md`. Run `npm run verify` yourself. Does the evidence match reality?
+Replace `1` with your issue number. Watch what it does, and write a [run review](docs/templates/run-review.md) of it. Then look at the branch it created, the tests, and `.verification/issue-1/report.md`. Run `npm run verify` yourself. Does the evidence match reality? Try to break one claim: remove part of the feature and see whether a test fails ([curriculum, week 1](docs/curriculum.md#week-1-first-delivery)).
 
-To start again, discard the branch and remove the pack:
+Keep this run as a baseline to compare your own pack against, and remove the basic pack:
 
 ```sh
 git switch main
-git branch -D issue-1
+git branch -m issue-1 baseline-basic
 apm uninstall basic-delivery-pack@apm-marketplace
 ```
+
+Never merge a delivery branch into `main`. Every run starts from the same `main`, so you can compare one version of your pack with the next.
 
 ## Step 2: Make your own pack
 
@@ -125,7 +128,9 @@ Then run `npm ci`, start `claude` there, and deliver one of your practice issues
 
 ## Step 4: Deliver, check, improve
 
-Run `/deliver-item <issue-number>`, check the result, and improve the pack. Repeat.
+Run `/deliver-item <issue-number>`, check the result, and improve the pack. Repeat. Change one thing at a time, and write down what each change did: [Writing your pack](docs/writing-your-pack.md) shows how.
+
+Before each run, delete or rename the last run's branch (`git branch -D issue-<issue-number>`, or `git branch -m issue-<issue-number> issue-<issue-number>-v0.1.0` to keep it). Your pack can't create the branch while it exists.
 
 When you're happy with a run, push the delivery branch to your fork, so others (and the grader) can see it:
 
@@ -198,6 +203,7 @@ packages/
   <github-user>-delivery-pack/     Yours
 docs/                              Curriculum, guides and resources
 docs/examples/evidence-hook/       A Python Stop hook to copy into your pack
+docs/templates/run-review.md       The notes template (run review, change log) to copy into your pack as NOTES.md
 tests/                             Tests for the evidence hook, run by CI
 grades/                            One grade file per graded pack version
 LEADERBOARD.md                     Generated from grades/

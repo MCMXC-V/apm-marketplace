@@ -9,6 +9,7 @@ class: cover
 colorSchema: light
 transition: slide-left
 mdc: true
+selectable: true
 ---
 
 <div class="eyebrow">Cyprus AI Upskilling Program</div>

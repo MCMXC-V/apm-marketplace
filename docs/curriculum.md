@@ -46,17 +46,134 @@ Once Claude Code is installed, the [setup prompt](setup-prompt.md) can tick the 
 
 ## Week 1: First delivery
 
-**Goal:** deliver a real issue on day one, then make the pack your own.
+**Goal:** deliver a real issue on day one, learn to see what an agent actually does, and make the pack your own, one change at a time.
 
-**Do**
-1. Install `basic-delivery-pack` and run `/deliver-item <your-issue>` (README, step 1). Watch what it does.
-2. Read what it produced: the branch, the tests, `.verification/issue-<n>/report.md`. Run `npm run verify` yourself. Does the report match what you see? Then throw the branch away. It was a test drive.
-3. Copy the basic pack to `packages/<github-user>-delivery-pack` and install it from your local folder (README, steps 2 and 3).
-4. Give your pack the first **process** stages: restate the spec, **ask** about the `[NEEDS CLARIFICATION]` item, and write `plan.md` and `tasks.md` before any code. Run it again in a new session and check the change shows up.
+The week is about eight hours, including the three sessions. If setup costs you time, skip blocks C and E: the checkpoint doesn't need them.
 
-   You don't need to tell your pack island-hopper's commands. Its `CLAUDE.md` loads `AGENTS.md` into every session, so your pack can just say "run the project's verify command" and the agent knows which one.
+| Block | Time | What you do |
+| --- | --- | --- |
+| A. Observe | 1 hour | Run the basic pack and write a run review of what it did |
+| B. Audit | 45 minutes | Check two of its claims, and try to break each one |
+| C. Control run | 30 minutes | Deliver the issue with a plain prompt and no pack, and compare |
+| D. Make it yours | 2 hours | Teach your own pack to ask and to plan, one change per run |
+| E. Run it twice | 45 minutes | Run the same version twice and compare the plans |
 
-**Checkpoint:** your own pack has delivered your issue, asked the clarifying question, and left a plan and tasks. You can explain, in two minutes, what a skill, a pack and a marketplace are, and what the project's `AGENTS.md` tells the agent.
+Each block below says where to work, the steps, what to write in your notes, and how you know you're done. Your notes live in `NOTES.md` in your pack's folder: a copy of the [notes template](templates/run-review.md), which has a section for each block.
+
+Unless a step says otherwise, run commands in your **island-hopper fork's folder**, and run the agent in the Claude app's **Code** tab with that folder open and **Worktree off** (or run `claude` in a terminal there). Packs install into `.claude/`, which git ignores, so a new worktree wouldn't have them.
+
+### A. Observe (1 hour)
+
+1. **Check the start.** `git switch main`, then `git status` (nothing to commit) and `gh issue view <n>` (your copy of the starter issue).
+2. **Install the basic pack** (README, step 1):
+
+   ```sh
+   apm marketplace add calum-tomeny-epam/apm-marketplace --name apm-marketplace
+   apm install basic-delivery-pack@apm-marketplace --target claude
+   ```
+
+3. **Make your pack's folder now,** so your notes have a home. In your **apm-marketplace fork**, on `main` (README, step 2):
+
+   ```sh
+   cp -r packages/basic-delivery-pack packages/<github-user>-delivery-pack
+   cp docs/templates/run-review.md packages/<github-user>-delivery-pack/NOTES.md
+   ```
+
+   In the new folder's `apm.yml`, set `name` to `<github-user>-delivery-pack` and `version` to `0.1.0`.
+4. **Run it.** Note the time, start a **new session**, and run `/deliver-item <n>`. Answer its questions and approve the permission prompts you're happy with. Count each time you **step in**: every message you type, and every prompt you refuse.
+5. **Before you close the session:** note the time, run `/usage` and copy the token count under **Session**. Then ask it: *"List every decision you made that the issue didn't specify, and every assumption."*
+
+**Write in `NOTES.md`:** the baseline numbers, the four run-review questions (the template says where to look for each), and its own account.
+
+**Done when:** the baseline numbers are filled in, and each of the four questions has at least one concrete example from the run.
+
+### B. Audit (45 minutes)
+
+1. **See what it did:** `git log --stat main..HEAD`, and read `.verification/issue-<n>/report.md`.
+2. **See for yourself:** run `npm run verify`, then `npm run dev` and try the postcard in the browser.
+3. **Check two claims.** Pick two criteria the report marks `Met`. For each, open the test or log line it cites, and check that it tests what the criterion says, not just something nearby.
+4. **Try to break each one.** Change the app so that criterion is no longer true, but everything still builds. Then run `npm run verify`. If no test fails, that `Met` was never proven. Put it back with `git restore .`.
+
+   Removing the **Write my postcard** button is the obvious break, and it usually fails plenty of tests. Try a subtler one too: a criterion has several parts ("a keyboard only, or a 320 px wide screen"), so break just one of them.
+5. **Keep the run as your baseline:**
+
+   ```sh
+   git switch main
+   git branch -m issue-<n> baseline-basic
+   ```
+
+   Don't merge it. `main` stays as it is, so every run starts from the same place.
+
+**Write in `NOTES.md`:** the Audit table, one row per claim: the evidence it cited, what you changed, and whether a test failed.
+
+**Done when:** both rows are filled in, and you've said whether each `Met` holds up.
+
+### C. Control run (30 minutes)
+
+1. **Remove the basic pack:** `apm uninstall basic-delivery-pack@apm-marketplace`. Its skill matches the prompt below, so Claude would use it otherwise.
+2. **Make a branch:** `git switch -c plain-prompt`.
+3. **Run it.** Note the time, start a **new session**, and ask only: *"Implement GitHub issue <n> in this repository."* Answer its questions as you did in block A. Before you close the session, note the time and run `/usage`.
+4. **Keep what it left:** `git add -A`, then `git commit -m "Plain prompt run"`, then `git switch main`.
+5. **Compare** with `baseline-basic` (`git diff baseline-basic plain-prompt --stat` shows what differs). Did it check that `verify` passed before it started? Did it write tests for every criterion? Did it leave any proof you could check? Which run was cheaper, in tokens and time?
+
+**Write in `NOTES.md`:** the control run's numbers, and your answers to the four questions.
+
+**Done when:** you can say, in a sentence or two, what the basic pack added over a plain prompt, and what it cost.
+
+### D. Make it yours (2 hours)
+
+**Where:** edit your pack in your **apm-marketplace fork**. Run it in your island-hopper fork, as before. Read [Writing your pack](writing-your-pack.md) first: it shows how to word each of these changes.
+
+1. **Install your pack from its folder** (README, step 3). If you skipped block C, uninstall the basic pack first.
+
+   ```sh
+   apm install ../apm-marketplace/packages/<github-user>-delivery-pack --target claude
+   ```
+
+2. **Make these changes, one per run, in this order:**
+   1. Restate the goal of the issue in one sentence, then list the requirements and the acceptance criteria.
+   2. Ask about the `[NEEDS CLARIFICATION]` item, and **end the turn** until you answer.
+   3. Write `plan.md` in `.verification/issue-<n>/` before any code: for each criterion, how it's met and the test that will prove it.
+   4. Write `tasks.md` next to it, as a short checklist, and tick tasks off while working.
+3. **For each change,** run the loop:
+   1. Edit your pack's `SKILL.md`. After the first change (`0.1.0`), bump the patch version in its `apm.yml`: `0.1.1`, `0.1.2` and so on.
+   2. Reinstall with the same `apm install` line.
+   3. Delete the last run's branch (`git branch -D issue-<n>`), or rename it to keep it. Your pack can't create the branch while it exists.
+   4. Start a **new session**. Claude Code loads skills when a session starts, so an old session runs the old pack.
+   5. Run `/deliver-item <n>`, and check in the session itself whether the change did what you expected. The agent's closing summary is a claim, not proof.
+4. **When a change doesn't work,** reword it and run again: that's a new row and a new version, not a failure.
+
+You don't need to tell your pack island-hopper's commands. Its `CLAUDE.md` loads `AGENTS.md` into every session, so your pack can just say "run the project's verify command" and the agent knows which one.
+
+**Write in `NOTES.md`:** one change-log row per run: the version, what you changed, what you expected, and what happened.
+
+**Done when:** one run of your pack asks the clarifying question and waits for your answer, writes `plan.md` and `tasks.md` before it changes any code, and delivers the issue.
+
+### E. Run it twice (45 minutes)
+
+1. **Keep your last run as the first of the two.** Without changing your pack, rename its branch: `git branch -m issue-<n> issue-<n>-run-1`.
+2. **Run it again** in a new session, with the same version, giving the same answer to its question.
+3. **Compare the plans:** `git diff issue-<n>-run-1 issue-<n> -- .verification/issue-<n>/plan.md`. Look for differences that matter: a criterion with a different test, or none; different files changed; a different answer to the clarification question. Ignore wording.
+4. **Pick the biggest difference,** and write the rule that would have stopped it. Make that your next change in block D's loop.
+
+Token use and time vary between runs too: note both runs' numbers, so you know how much a difference has to be before it means anything.
+
+**Write in `NOTES.md`:** the Run it twice section: what differed, and the rule you'll add.
+
+**Done when:** you've named one difference that matters, and turned it into a change-log row.
+
+### Sessions
+
+- **Monday:** a setup check, a demo of the basic pack and of the change loop, and everyone starts block A.
+- **Wednesday:** a 30-minute check-in. Are you happy with what you have to do this week, and is anything blocking you?
+- **Friday:** show one change from your change log, and what happened before and after it. Then the checkpoint.
+
+### Checkpoint
+
+- Your own pack has delivered your issue, asked the clarifying question and waited for the answer, and left a plan and tasks written before the code.
+- `NOTES.md` has a run review and baseline numbers for the basic pack's run, and a change log with at least three changes and what each one did.
+- You can say what a pack adds over a plain prompt, with your control run as the evidence.
+- You can explain, in two minutes, what a skill, a pack and a marketplace are, and what the project's `AGENTS.md` tells the agent.
 
 ## Week 2: The evidence contract
 
@@ -107,7 +224,7 @@ Read each one when you reach the moment in the first column, not before. Starred
 | Before your first run | What a skill is, and how `/deliver-item` runs | ⭐ Claude Code [overview](https://code.claude.com/docs/en/overview) and [skills](https://code.claude.com/docs/en/skills) |
 | Copying the basic pack | Packs, marketplaces and `apm install` | ⭐ [APM documentation](https://microsoft.github.io/apm/), [installing from marketplaces](https://microsoft.github.io/apm/consumer/installing-from-marketplaces/) |
 | Writing `plan.md` and `tasks.md` | Spec-driven development | ⭐ [GitHub Spec Kit](https://github.com/github/spec-kit) |
-| The agent ignores an instruction | Writing instructions agents follow | ⭐ [Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview), [building effective agents](https://www.anthropic.com/engineering/building-effective-agents) |
+| The agent ignores an instruction | Writing instructions agents follow | ⭐ [Writing your pack](writing-your-pack.md), [prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview), [building effective agents](https://www.anthropic.com/engineering/building-effective-agents) |
 | Making your pack read `AGENTS.md` | Project context and memory | [Claude Code memory](https://code.claude.com/docs/en/memory), island-hopper's [`AGENTS.md`](https://github.com/calum-tomeny-epam/island-hopper/blob/main/AGENTS.md) |
 | Writing tests first | Testing what users see | ⭐ [Testing Library principles](https://testing-library.com/docs/guiding-principles), [Vitest](https://vitest.dev/guide/), [Playwright](https://playwright.dev/docs/intro) |
 | Building the report | The evidence contract | ⭐ [Improving your pack: Required](improving-your-pack.md#required-the-evidence-every-pack-must-leave) |

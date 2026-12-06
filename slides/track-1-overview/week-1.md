@@ -335,7 +335,7 @@ On a fresh branch, with the basic pack **uninstalled**, in a new session:
 
 <!--
 ~1:00. Nobody sees what a pack is for until they've seen the same issue without one. A plain prompt often gets the feature working, and sometimes it's cheaper. What it rarely does is check the starting point, cover every criterion, or leave proof. That difference is the course.
-Commit what the plain run left on its branch, then git switch main.
+Commit what the plain run left on its branch, push it (git push -u origin plain-prompt), then git switch main.
 -->
 
 ---
@@ -352,7 +352,7 @@ Commit what the plain run left on its branch, then git switch main.
 </div>
 <div>
 
-<div class="sc"><span class="sc-n">7</span><div><span class="sc-where">Keep it as the baseline</span><code>git switch main</code><code>git branch -m issue-1 baseline-basic</code><code>apm uninstall basic-delivery-pack@apm-marketplace</code></div></div>
+<div class="sc"><span class="sc-n">7</span><div><span class="sc-where">Keep it as the baseline</span><code>git switch main</code><code>git branch -m issue-1 baseline-basic</code><code>git push -u origin baseline-basic</code><code>apm uninstall basic-delivery-pack@apm-marketplace</code></div></div>
 
 <div class="sc"><span class="sc-n">8</span><div><span class="sc-where">Control run · done before the session</span><code>git diff main plain-prompt --stat</code><span class="sc-say">Prompt used: "Implement GitHub issue 1 in this repository."</span></div></div>
 
@@ -364,8 +364,8 @@ Commit what the plain run left on its branch, then git switch main.
 Step 5: open the report and check two criteria together. Usually at least one Met rests on something thin: a test that doesn't really check the criterion, or a claim with no evidence. Try the postcard with npm run dev, so people see the feature, not just the report.
 Step 6: break it twice. First the obvious break: delete the button, and plenty of tests fail. That Met holds. Then the subtle one: put the button back and add tabIndex={-1} to it, so a keyboard user can't Tab to it. Criterion 6 says "a keyboard only", but in the rehearsal run every test still passed, because the keyboard tests reach the button with .focus() instead of Tab. That's the gap the course is about: green tests, and a Met that was never proven.
 Check this on your own rehearsal run before Monday: the agent writes different tests each time. If its keyboard test does press Tab to reach the button, the break fails a test. Then say so: that Met holds, and the point is to try.
-Step 7: keep the run as baseline-basic. Don't merge it: main stays the original app, so every run starts from the same place.
-Prepare before the session: the plain-prompt branch for step 8 (new session, basic pack uninstalled, "Implement GitHub issue 1 in this repository.", then commit what it left on that branch). Running it live would collide with demo 2 in the same folder.
+Step 7: keep the run as baseline-basic, and push it, so it's in the fork for the facilitator to see. Don't merge it: main stays the original app, so every run starts from the same place.
+Prepare before the session: the plain-prompt branch for step 8 (new session, basic pack uninstalled, "Implement GitHub issue 1 in this repository.", then commit what it left on that branch and push it). Running it live would collide with demo 2 in the same folder.
 PowerShell 5.1 has no &&, so the commands are one per line.
 -->
 

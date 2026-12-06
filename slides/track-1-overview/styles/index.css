@@ -645,3 +645,57 @@
 .sc .sc-where { font-size: 0.7rem; margin-bottom: 0.25rem; }
 .slidev-layout .sc code { font-size: 0.8rem; margin-top: 0.2rem; }
 .sc .sc-say { font-size: 0.76rem; margin-top: 0.3rem; }
+
+/* How the basic pack works */
+.pf { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.1rem; }
+.pf-steps { display: flex; flex-direction: column; gap: 0.35rem; }
+.pf-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #ffffff;
+  border: 1px solid #cfdde6;
+  border-radius: 10px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.pf-step > div { flex: 1; }
+.pf-step strong { color: var(--navy); margin-right: 0.25rem; }
+.slidev-layout .pf-step code { font-size: 0.76rem; }
+.pf-n {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pf-step.uses { border-right: 4px solid var(--rust); }
+.pf-tag {
+  flex: none;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--rust);
+  white-space: nowrap;
+}
+.pf-tag::after { content: " →"; }
+.pf-side { display: flex; flex-direction: column; gap: 0.7rem; }
+.pf-card {
+  background: var(--sand);
+  border-top: 5px solid var(--rust);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+}
+.pf-card.out { background: var(--foam); border-top-color: var(--sea); }
+.pf-title { font-weight: 700; color: var(--navy); font-size: 1rem; margin-bottom: 0.35rem; }
+.pf-row { font-size: 0.8rem; color: var(--muted); line-height: 1.35; margin-bottom: 0.3rem; }
+.pf-row strong { color: var(--navy); margin-right: 0.25rem; }
+.slidev-layout .pf-card code { font-size: 0.78rem; }
+.pf-load { font-size: 0.8rem; color: var(--rust); font-weight: 600; margin-top: 0.4rem; }

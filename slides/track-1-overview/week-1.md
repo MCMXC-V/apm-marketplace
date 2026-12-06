@@ -259,6 +259,48 @@ If the run is slow, keep talking through the left column and come back for the r
 
 ---
 
+# How the basic pack works
+
+<div class="pf">
+<div class="pf-steps">
+
+<div class="pf-step"><span class="pf-n">1</span><div><strong>Read the issue</strong> <code>gh issue view</code>, then list the acceptance criteria</div></div>
+<div class="pf-step uses"><span class="pf-n">2</span><div><strong>Check the start</strong> Clean <code>git status</code>, <code>setup</code> and <code>verify</code> pass, then <code>git switch -c issue-&lt;n&gt;</code></div><span class="pf-tag">setup · verify</span></div>
+<div class="pf-step uses"><span class="pf-n">3</span><div><strong>Implement</strong> The smallest change, with a test for every criterion</div><span class="pf-tag">where tests live</span></div>
+<div class="pf-step uses"><span class="pf-n">4</span><div><strong>Verify</strong> Run <code>verify</code> into <code>verify.log</code>, and fix up to three times</div><span class="pf-tag">verify</span></div>
+<div class="pf-step uses"><span class="pf-n">5</span><div><strong>Write the evidence</strong> <code>report.md</code>: each criterion <code>Met</code>, <code>Not met</code> or <code>Not verified</code></div><span class="pf-tag">evidence types</span></div>
+<div class="pf-step"><span class="pf-n">6</span><div><strong>Commit</strong> Everything on <code>issue-&lt;n&gt;</code>: <code>Deliver #&lt;n&gt;: &lt;title&gt;</code>. <strong>It doesn't push.</strong></div></div>
+
+</div>
+<div class="pf-side">
+
+<div class="pf-card">
+<div class="pf-title">📄 <code>AGENTS.md</code> · the project</div>
+<div class="pf-row"><strong>Evidence adapter</strong> <code>setup</code>, <code>verify</code> and where runtime evidence goes</div>
+<div class="pf-row"><strong>Evidence types</strong> How to make test, runtime and static evidence here</div>
+<div class="pf-row"><strong>The project</strong> Where code and tests live, commands, gotchas</div>
+<div class="pf-load"><code>CLAUDE.md</code> holds <code>@AGENTS.md</code>, so every session loads it</div>
+</div>
+
+<div class="pf-card out">
+<div class="pf-title">🌿 What it leaves</div>
+<div class="pf-row">Branch <code>issue-&lt;n&gt;</code>, one commit</div>
+<div class="pf-row"><code>.verification/issue-&lt;n&gt;/</code>: <code>report.md</code>, <code>verify.log</code>, screenshots</div>
+</div>
+
+</div>
+</div>
+
+<div class="note">The pack says <strong>what</strong> to do. <code>AGENTS.md</code> says <strong>how</strong>, in this project. Your pack works the same way.</div>
+
+<!--
+~2:00. The run you just watched, as one picture. Left: the skill's six steps, in order. Each rust tag is something the step takes from AGENTS.md, never from the skill: the skill says "run the project's verify command", and AGENTS.md says that's npm run verify here. Point at CLAUDE.md: it's one line, @AGENTS.md, so the agent has the project's rules before it reads the skill.
+Step 6 matters this week: the pack commits its own run, so in block B there's nothing to commit. You rename the branch and push it yourself, because the pack never pushes. In the control run there's no pack, so you commit by hand.
+Your own pack starts as a copy of this one. This week you add steps (restate, ask and wait, plan.md, tasks.md); you don't need to teach it island-hopper's commands.
+-->
+
+---
+
 # How to review an agent run
 
 <div class="runreview">

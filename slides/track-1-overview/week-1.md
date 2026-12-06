@@ -273,7 +273,7 @@ If the run is slow, keep talking through the left column and come back for the r
 
 </div>
 
-<div class="note" v-click>Then ask it: <em>"List every decision you made that the issue didn't specify."</em> Its answer is a claim too: what did it leave out? Template: <code>docs/templates/run-review.md</code></div>
+<div class="note" v-click>Then ask it: <em>"List every decision you made that the issue didn't specify."</em> Its answer is a claim too: what did it leave out? Notes: <code>NOTES.md</code> in your pack's folder</div>
 
 <!--
 ~3:00. "Watch what it does" teaches nothing unless you know where to look. Four questions, each with where to find the answer. Fill them in from the demo run together, one click each: point at a tool call in the session, then at the diff.
@@ -395,7 +395,7 @@ PowerShell 5.1 has no &&, so the commands are one per line.
 <div class="vocab">
 <div v-click><strong>&lt;you&gt;</strong> Your GitHub username, so every pack has its own name.</div>
 <div v-click><strong>Your fork's <code>main</code></strong> Work there. In week 2 you open one pull request from it.</div>
-<div v-click><strong><code>NOTES.md</code></strong> Copy the notes template into your pack's folder. It holds your run review and change log.</div>
+<div v-click><strong><code>NOTES.md</code></strong> Comes with the basic pack, so your copy has it. It holds your run review and change log.</div>
 <div v-click><strong>Not published</strong> Only the folders under <code>includes:</code> in <code>apm.yml</code> ship with your pack.</div>
 </div>
 
@@ -411,7 +411,7 @@ Work on your fork's main. You'll open one pull request from it in week 2, and ev
 <div class="script">
 <div>
 
-<div class="sc"><span class="sc-n">1</span><div><span class="sc-where">Terminal · apm-marketplace fork</span><code>git switch main</code><code>cp -r packages/basic-delivery-pack packages/&lt;you&gt;-delivery-pack</code><code>cp docs/templates/run-review.md packages/&lt;you&gt;-delivery-pack/NOTES.md</code></div></div>
+<div class="sc"><span class="sc-n">1</span><div><span class="sc-where">Terminal · apm-marketplace fork</span><code>git switch main</code><code>cp -r packages/basic-delivery-pack packages/&lt;you&gt;-delivery-pack</code></div></div>
 
 <div class="sc"><span class="sc-n">2</span><div><span class="sc-where">Editor · your pack's apm.yml</span><code>name: &lt;you&gt;-delivery-pack</code><code>version: 0.1.0</code></div></div>
 

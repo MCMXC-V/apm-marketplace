@@ -58,7 +58,7 @@ The week is about eight hours, including the three sessions.
 | D. Make it yours | 2 hours | Teach your own pack to ask and to plan, one change per run |
 | E. Run it twice | 45 minutes | Run the same version twice and compare the plans |
 
-Each block below says where to work, the steps, what to write in your notes, and how you know you're done. Your notes live in `NOTES.md` in your pack's folder: a copy of the [notes template](templates/run-review.md), which has a section for each block.
+Each block below says where to work, the steps, what to write in your notes, and how you know you're done. Your notes live in `NOTES.md` in your pack's folder. The basic pack comes with a [blank one](../packages/basic-delivery-pack/NOTES.md), with a section for each block, so your copy has it too.
 
 📤 marks a step where you keep work as evidence: a branch or commit you push to your fork. Don't skip it: it's what your facilitator checks.
 
@@ -74,11 +74,10 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
    apm install basic-delivery-pack@apm-marketplace --target claude
    ```
 
-3. **Make your pack's folder now,** so your notes have a home. In your **apm-marketplace fork**, on `main` (README, step 2):
+3. **Make your pack's folder now:** it comes with a blank `NOTES.md` for your notes. In your **apm-marketplace fork**, on `main` (README, step 2):
 
    ```sh
    cp -r packages/basic-delivery-pack packages/<github-user>-delivery-pack
-   cp docs/templates/run-review.md packages/<github-user>-delivery-pack/NOTES.md
    ```
 
    In the new folder's `apm.yml`, set `name` to `<github-user>-delivery-pack` and `version` to `0.1.0`.

@@ -1,6 +1,6 @@
 # Notes: `<github-user>-delivery-pack`
 
-<!-- Copy into your pack's folder as NOTES.md. One section per week 1 block. It isn't published with your pack. -->
+<!-- Your notes: one section per week 1 block. It comes with the basic pack, so your copy has it too. It isn't published with your pack. -->
 
 ## A. The basic pack's run
 

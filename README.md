@@ -86,6 +86,7 @@ Keep this run as a baseline to compare your own pack against, and remove the bas
 ```sh
 git switch main
 git branch -m issue-1 baseline-basic
+git push -u origin baseline-basic
 apm uninstall basic-delivery-pack@apm-marketplace
 ```
 

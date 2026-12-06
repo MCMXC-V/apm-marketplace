@@ -60,7 +60,7 @@ The week is about eight hours, including the three sessions.
 
 Each block below says where to work, the steps, what to write in your notes, and how you know you're done. Your notes live in `NOTES.md` in your pack's folder: a copy of the [notes template](templates/run-review.md), which has a section for each block.
 
-📤 marks a step where you keep work as evidence: a branch you keep, or a commit you push. Don't skip it: it's what your facilitator checks.
+📤 marks a step where you keep work as evidence: a branch or commit you push to your fork. Don't skip it: it's what your facilitator checks.
 
 Unless a step says otherwise, run commands in your **island-hopper fork's folder**, and run the agent in the Claude app's **Code** tab with that folder open and **Worktree off** (or run `claude` in a terminal there). Packs install into `.claude/`, which git ignores, so a new worktree wouldn't have them.
 
@@ -102,6 +102,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
    ```sh
    git switch main
    git branch -m issue-<n> baseline-basic
+   git push -u origin baseline-basic
    ```
 
    Don't merge it. `main` stays as it is, so every run starts from the same place.
@@ -115,7 +116,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
 1. **Remove the basic pack:** `apm uninstall basic-delivery-pack@apm-marketplace`. Its skill matches the prompt below, so Claude would use it otherwise.
 2. **Make a branch:** `git switch -c plain-prompt`.
 3. **Run it.** Note the time, start a **new session**, and ask only: *"Implement GitHub issue <n> in this repository."* Answer its questions as you did in block A. Before you close the session, note the time and run `/usage`.
-4. 📤 **Keep what it left:** `git add -A`, then `git commit -m "Plain prompt run"`, then `git switch main`.
+4. 📤 **Keep what it left:** `git add -A`, then `git commit -m "Plain prompt run"`, then `git push -u origin plain-prompt` and `git switch main`.
 5. **Compare** with `baseline-basic` (`git diff baseline-basic plain-prompt --stat` shows what differs). Did it check that `verify` passed before it started? Did it write tests for every criterion? Did it leave any proof you could check? Which run was cheaper, in tokens and time?
 
 **Write in `NOTES.md`:** section C: the numbers, and what the basic pack added.

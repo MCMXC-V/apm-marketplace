@@ -60,6 +60,8 @@ The week is about eight hours, including the three sessions.
 
 Each block below says where to work, the steps, what to write in your notes, and how you know you're done. Your notes live in `NOTES.md` in your pack's folder: a copy of the [notes template](templates/run-review.md), which has a section for each block.
 
+📤 marks a step where you keep work as evidence: a branch you keep, or a commit you push. Don't skip it: it's what your facilitator checks.
+
 Unless a step says otherwise, run commands in your **island-hopper fork's folder**, and run the agent in the Claude app's **Code** tab with that folder open and **Worktree off** (or run `claude` in a terminal there). Packs install into `.claude/`, which git ignores, so a new worktree wouldn't have them.
 
 ### A. Observe (1 hour)
@@ -95,7 +97,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
 4. **Try to break each one.** Change the app so that criterion is no longer true, but everything still builds. Then run `npm run verify`. If no test fails, that `Met` was never proven. If one does, the test can at least tell the difference, but the agent wrote both the test and the code from its own reading of the spec, so step 3 still matters: does the test check what the criterion says? Put the app back with `git restore .`.
 
    Removing the **Write my postcard** button is the obvious break, and it usually fails plenty of tests. Try a subtler one too: a criterion has several parts ("a keyboard only, or a 320 px wide screen"), so break just one of them.
-5. **Keep the run as your baseline:**
+5. 📤 **Keep the run as your baseline:**
 
    ```sh
    git switch main
@@ -113,7 +115,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
 1. **Remove the basic pack:** `apm uninstall basic-delivery-pack@apm-marketplace`. Its skill matches the prompt below, so Claude would use it otherwise.
 2. **Make a branch:** `git switch -c plain-prompt`.
 3. **Run it.** Note the time, start a **new session**, and ask only: *"Implement GitHub issue <n> in this repository."* Answer its questions as you did in block A. Before you close the session, note the time and run `/usage`.
-4. **Keep what it left:** `git add -A`, then `git commit -m "Plain prompt run"`, then `git switch main`.
+4. 📤 **Keep what it left:** `git add -A`, then `git commit -m "Plain prompt run"`, then `git switch main`.
 5. **Compare** with `baseline-basic` (`git diff baseline-basic plain-prompt --stat` shows what differs). Did it check that `verify` passed before it started? Did it write tests for every criterion? Did it leave any proof you could check? Which run was cheaper, in tokens and time?
 
 **Write in `NOTES.md`:** section C: the numbers, and what the basic pack added.
@@ -144,7 +146,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
    4. Start a **new session**. Claude Code loads skills when a session starts, so an old session runs the old pack.
    5. Run `/deliver-item <n>`, and check in the session itself whether the change did what you expected. The agent's closing summary is a claim, not proof.
 4. **When a change doesn't work,** reword it and run again: that's a new row and a new version, not a failure.
-5. **Push your pack by Friday,** so your facilitator can see it. In your apm-marketplace fork:
+5. 📤 **Push your pack by Friday,** so your facilitator can see it. In your apm-marketplace fork:
 
    ```sh
    git add packages/<github-user>-delivery-pack
@@ -180,7 +182,7 @@ Token use and time vary between runs too: note both runs' numbers, so you know h
 ### Checkpoint
 
 - Your own pack has delivered your issue, asked the clarifying question and waited for the answer, and left a plan and tasks written before the code.
-- Your pack, with `NOTES.md`, is pushed to your apm-marketplace fork's `main`.
+- 📤 Your pack, with `NOTES.md`, is pushed to your apm-marketplace fork's `main`.
 - `NOTES.md` has a run review and baseline numbers for the basic pack's run, and a change log with at least three changes and what each one did.
 - You can say what a pack adds over a plain prompt, with your control run as the evidence.
 - You can explain, in two minutes, what a skill, a pack and a marketplace are, and what the project's `AGENTS.md` tells the agent.

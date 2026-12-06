@@ -6,7 +6,7 @@ Three [Slidev](https://sli.dev/) decks that share these components and styles:
 | --- | --- |
 | `slides.md` | A 10-minute overview of the course: what participants will learn, the four-week voyage, the weekly rhythm, how results are checked, and the pre-start checklist. The detailed tasks are in the [curriculum](../../docs/curriculum.md). |
 | `kickoff.md` | The one-hour kick-off before week 1: one slide per prerequisite (what it is, why the course needs it, how to install and check it on each OS), whether you need MCP for GitHub (no), a demo of the [setup prompt](../../docs/setup-prompt.md), and time for questions. |
-| `week-1.md` | The one-hour set-sail session that opens week 1 (Monday 7 December): the week's blocks, a setup check, the starter issue, a demo of the basic pack with a run review, the audit and the control run, a demo of the change loop for your own pack, the stages to add this week, Wednesday's check-in and Friday's checkpoint, then time to start. |
+| `week-1.md` | The one-hour set-sail session that opens week 1 (Monday 7 December): the week's blocks, a setup check, the starter issue, a demo of the basic pack with a run review, how to check its claims, the control run, a demo of the change loop for your own pack, the stages to add this week, Wednesday's check-in and Friday's checkpoint, then time to start. |
 
 ## Present it
 

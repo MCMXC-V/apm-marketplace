@@ -528,8 +528,10 @@
   border-radius: 10px;
   font-size: 0.86rem;
   line-height: 1.4;
+  border-left: 5px solid transparent;
 }
 .stages strong:first-of-type { margin-right: 0.35rem; }
+.slidev-layout .stages code { font-variant-ligatures: none; }
 .stages .sn {
   flex: none;
   min-width: 2.2rem;
@@ -574,6 +576,12 @@
 /* Your week */
 .week-blocks > div { padding: 0.45rem 0; font-size: 0.98rem; }
 .week-blocks .t { width: 4rem; }
+.week-blocks .push-tag {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
 
 /* Run review */
 .runreview { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1rem; }

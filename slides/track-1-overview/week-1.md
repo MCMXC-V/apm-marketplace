@@ -34,7 +34,7 @@ selectable: true
 
 <div v-click><span class="t">5 min</span><div><strong>Where we are</strong> The week's goal, and a quick setup check</div></div>
 
-<div v-click><span class="t">20 min</span><div><strong>Demo 1: the basic pack</strong> Deliver the starter issue live, review the run, then check what it claims</div></div>
+<div v-click><span class="t">20 min</span><div><strong>Demo 1: the basic pack</strong> Deliver the starter issue live, then review the run</div></div>
 
 <div v-click><span class="t">15 min</span><div><strong>Demo 2: make it yours</strong> Copy the pack, install it from your folder, change it, run it again</div></div>
 
@@ -101,11 +101,11 @@ The usual misses: gh issue view 1 shows the original repository's issue (fix: gh
 
 <div v-click><span class="t">1 h</span><div><strong>A · Observe</strong> Run the basic pack and write a run review of what it did</div></div>
 
-<div v-click><span class="t">45 min</span><div><strong>B · Audit</strong> Check two of its claims, and try to break each one</div></div>
+<div v-click><span class="t">45 min</span><div><strong>B · Audit</strong> Check two of its claims, and try to break each one</div><span class="push-tag">📤 <code>baseline-basic</code></span></div>
 
-<div v-click><span class="t">30 min</span><div><strong>C · Control run</strong> The same issue with a plain prompt and no pack. What did the pack add?</div></div>
+<div v-click><span class="t">30 min</span><div><strong>C · Control run</strong> The same issue with a plain prompt and no pack. What did the pack add?</div><span class="push-tag">📤 <code>plain-prompt</code></span></div>
 
-<div v-click><span class="t">2 h</span><div><strong>D · Make it yours</strong> Teach your pack to <strong>ask</strong> and to <strong>plan</strong>, one change per run</div></div>
+<div v-click><span class="t">2 h</span><div><strong>D · Make it yours</strong> Teach your pack to <strong>ask</strong> and to <strong>plan</strong>, one change per run</div><span class="push-tag">📤 <code>main</code></span></div>
 
 <div v-click><span class="t">45 min</span><div><strong>E · Run it twice</strong> Same version, same issue. What differs needs a firmer rule</div></div>
 
@@ -114,7 +114,7 @@ The usual misses: gh issue view 1 shows the original repository's issue (fix: gh
 </div>
 
 <!--
-~1:30. The week in blocks, one click each. It's the curriculum's week 1, in order. The point of A to C is to learn to see what an agent does before you try to change it. D is the main work. E shows that one run proves little.
+~1:30. The week in blocks, one click each. It's the curriculum's week 1, in order. 📤 marks the branch each block pushes to the fork as evidence: baseline-basic and plain-prompt in island-hopper, main in apm-marketplace. That's what the facilitator checks. The point of A to C is to learn to see what an agent does before you try to change it. D is the main work. E shows that one run proves little.
 -->
 
 ---
@@ -167,6 +167,8 @@ Terminal people: run claude in the fork's folder instead, same command.
 
 <div class="sc"><span class="sc-n">2</span><div><span class="sc-where">Terminal · island-hopper</span><code>apm marketplace add calum-tomeny-epam/apm-marketplace --name apm-marketplace</code><code>apm install basic-delivery-pack@apm-marketplace --target claude</code></div></div>
 
+<div class="sc"><span class="sc-n">5</span><div><span class="sc-where">Terminal · after the review, keep it as the baseline</span><code>git switch main</code><code>git branch -m issue-1 baseline-basic</code><code>git push -u origin baseline-basic</code><code>apm uninstall basic-delivery-pack@apm-marketplace</code></div></div>
+
 </div>
 <div>
 
@@ -178,7 +180,8 @@ Terminal people: run claude in the fork's folder instead, same command.
 </div>
 
 <!--
-Switch to the terminal and the Claude app now. Once /deliver-item is running (step 3), come back to the slides and present the spec while it works. Step 4 is for when it finishes, after "Demo 1 · 2: watch it work".
+Switch to the terminal and the Claude app now. Once /deliver-item is running (step 3), come back to the slides and present the spec while it works. Step 4 is for when it finishes, after "Demo 1 · 2: watch it work". Step 5 comes after the run review: keep the run as baseline-basic and push it, so it's in the fork for the facilitator to see. Don't merge it: main stays the original app, so every run starts from the same place. Uninstalling the basic pack clears the way for your own pack in demo 2.
+PowerShell 5.1 has no &&, so the commands are one per line.
 Prepare before the session: a finished basic-pack run on a spare branch, in case the live one is slow.
 -->
 
@@ -340,7 +343,7 @@ Record the baseline numbers too: tokens from /usage under Session, time, and how
 <div class="note" v-click>The report is a claim, like anything else the agent says. A failing test shows the test works. Only the spec shows it tests the right thing.</div>
 
 <!--
-~1:00. Just the idea here: the next slides do it live on the demo run. The last line matters: the agent wrote the tests and the code from the same reading of the spec, so a test that fails when you break the code can still test the wrong thing. That's why step 1 is reading the test against the criterion. Most people take a green report at its word. This week they learn to check it, and weeks 2 and 3 build on the habit.
+~1:00. Just the idea here: there's no demo of it, people do it on their own run this week. The last line matters: the agent wrote the tests and the code from the same reading of the spec, so a test that fails when you break the code can still test the wrong thing. That's why step 1 is reading the test against the criterion. Most people take a green report at its word. This week they learn to check it, and weeks 2 and 3 build on the habit.
 -->
 
 ---
@@ -377,38 +380,7 @@ On a fresh branch, with the basic pack **uninstalled**, in a new session:
 
 <!--
 ~1:00. Nobody sees what a pack is for until they've seen the same issue without one. A plain prompt often gets the feature working, and sometimes it's cheaper. What it rarely does is check the starting point, cover every criterion, or leave proof. That difference is the course.
-Commit what the plain run left on its branch, push it (git push -u origin plain-prompt), then git switch main.
--->
-
----
-
-# Demo 1 · 3: check it
-
-<div class="script">
-<div>
-
-<div class="sc"><span class="sc-n">5</span><div><span class="sc-where">Terminal · island-hopper</span><code>git log --stat main..HEAD</code><code>cat .verification/issue-1/report.md</code><code>npm run dev</code><span class="sc-say">Read two Met rows, then try the postcard</span></div></div>
-
-<div class="sc"><span class="sc-n">6</span><div><span class="sc-where">Break it twice</span><code>git diff main --stat</code>Delete the <strong>Write my postcard</strong> button in the component it lists<code>npm run test</code><code>git restore .</code>Then give that button <code>tabIndex={-1}</code><code>npm run verify</code><code>git restore .</code></div></div>
-
-</div>
-<div>
-
-<div class="sc"><span class="sc-n">7</span><div><span class="sc-where">Keep it as the baseline</span><code>git switch main</code><code>git branch -m issue-1 baseline-basic</code><code>git push -u origin baseline-basic</code><code>apm uninstall basic-delivery-pack@apm-marketplace</code></div></div>
-
-<div class="sc"><span class="sc-n">8</span><div><span class="sc-where">Control run · done before the session</span><code>git diff main plain-prompt --stat</code><span class="sc-say">Prompt used: "Implement GitHub issue 1 in this repository."</span></div></div>
-
-</div>
-</div>
-
-<!--
-~3:00. Do the review, the audit and the control-run comparison you just explained, on the live run.
-Step 5: open the report and check two criteria together. Usually at least one Met rests on something thin: a test that doesn't really check the criterion, or a claim with no evidence. Try the postcard with npm run dev, so people see the feature, not just the report.
-Step 6: break it twice. First the obvious break: delete the button, and plenty of tests fail. That Met holds. Then the subtle one: put the button back and add tabIndex={-1} to it, so a keyboard user can't Tab to it. Criterion 6 says "a keyboard only", but in the rehearsal run every test still passed, because the keyboard tests reach the button with .focus() instead of Tab. That's the gap the course is about: green tests, and a Met that was never proven.
-Check this on your own rehearsal run before Monday: the agent writes different tests each time. If its keyboard test does press Tab to reach the button, the break fails a test. Then say so: that Met holds, and the point is to try.
-Step 7: keep the run as baseline-basic, and push it, so it's in the fork for the facilitator to see. Don't merge it: main stays the original app, so every run starts from the same place.
-Prepare before the session: the plain-prompt branch for step 8 (new session, basic pack uninstalled, "Implement GitHub issue 1 in this repository.", then commit what it left on that branch and push it). Running it live would collide with demo 2 in the same folder.
-PowerShell 5.1 has no &&, so the commands are one per line.
+Prepare before the session: the plain-prompt branch (new session, basic pack uninstalled, "Implement GitHub issue 1 in this repository."). Commit what the plain run left on its branch, push it (git push -u origin plain-prompt), then git switch main. Running it live would collide with demo 2 in the same folder. Show it with git diff main plain-prompt --stat.
 -->
 
 ---
@@ -536,7 +508,7 @@ Step 5: you only need the run to reach the restated goal, so stop it as soon as 
 
 <div class="stage now" v-click><span class="sn">1</span><div><strong>Understand the spec</strong> Restate the goal. List the requirements and criteria. <strong>Ask</strong> about anything marked <code>[NEEDS CLARIFICATION]</code>, then <strong>end the turn</strong> until you answer.</div></div>
 
-<div class="stage done"><span class="sn">2</span><div><strong>Check the start</strong> Clean tree, <code>verify</code> passes, new branch. <em>The basic pack does this already.</em></div></div>
+<div class="stage done" v-click><span class="sn">2</span><div><strong>Check the start</strong> Clean tree, <code>verify</code> passes, new branch. <em>The basic pack does this already.</em></div></div>
 
 <div class="stage now" v-click><span class="sn">3</span><div><strong>Spec to plan</strong> Write <code>plan.md</code> in <code>.verification/issue-&lt;n&gt;/</code>: how each requirement is met, which files change, which test proves each criterion. Then <code>tasks.md</code>: a short checklist, ticked off as it goes. <strong>Before any code.</strong></div></div>
 
@@ -544,7 +516,7 @@ Step 5: you only need the run to reach the restated goal, so stop it as soon as 
 
 </div>
 
-<div class="note">How to write these so the agent follows them, and what a good plan contains: <code>docs/writing-your-pack.md</code></div>
+<div class="note" v-click>How to write these so the agent follows them, and what a good plan contains: <code>docs/writing-your-pack.md</code></div>
 
 <!--
 ~4:00. The stages come from docs/improving-your-pack.md, "A sensible workflow". This week is stages 1 and 3.

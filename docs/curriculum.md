@@ -62,6 +62,20 @@ Each block below says where to work, the steps, what to write in your notes, and
 
 📤 marks a step where you keep work as evidence: a branch or commit you push to your fork. The branch it goes to is named next to it. Don't skip it: it's what your facilitator checks.
 
+#### What you push this week
+
+By 4pm Friday, your forks should have these five branches. The automated check reads them, and nothing else.
+
+| Branch | Fork | Block | What's on it | What the check looks for |
+| --- | --- | --- | --- | --- |
+| `baseline-basic` | island-hopper | B | The basic pack's run of your issue, as the pack committed it | The code, the tests and `.verification/issue-<n>/report.md` |
+| `plain-prompt` | island-hopper | C | The same issue, from a plain prompt with no pack | What the plain run changed, committed by you |
+| `main` | apm-marketplace | D | Your pack, `packages/<github-user>-delivery-pack`, with its `NOTES.md` | Your pack's name and version in `apm.yml`, the ask and plan stages in `SKILL.md`, and every section of `NOTES.md` filled in, with at least three change-log rows |
+| `own-pack-run-1` | island-hopper | E | Your pack's last block D run, delivering your issue | The code, the tests, and `plan.md` and `tasks.md` in `.verification/issue-<n>/` |
+| `own-pack-run-2` | island-hopper | E | The same version of your pack, run again on the same issue | A second `plan.md`, to compare with run 1's |
+
+Your island-hopper `main` stays as it is: never merge a run into it, so every run starts from the same place.
+
 Unless a step says otherwise, run commands in your **island-hopper fork's folder**, and run the agent in the Claude app's **Code** tab with that folder open and **Worktree off** (or run `claude` in a terminal there). Packs install into `.claude/`, which git ignores, so a new worktree wouldn't have them.
 
 ### A. Observe (1 hour)
@@ -162,16 +176,23 @@ You don't need to tell your pack island-hopper's commands. Its `CLAUDE.md` loads
 
 ### E. Run it twice (45 minutes)
 
-1. **Keep your last run as the first of the two.** Without changing your pack, rename its branch: `git branch -m issue-<n> issue-<n>-run-1`.
+1. **Keep your last run as the first of the two.** Pick a block D run that meets block D's **Done when**. Without changing your pack, rename its branch: `git branch -m issue-<n> own-pack-run-1`.
 2. **Run it again** in a new session, with the same version, giving the same answer to its question.
-3. **Compare the plans:** `git diff issue-<n>-run-1 issue-<n> -- .verification/issue-<n>/plan.md`. Look for differences that matter: a criterion with a different test, or none; different files changed; a different answer to the clarification question. Ignore wording.
+3. **Compare the plans:** `git diff own-pack-run-1 issue-<n> -- .verification/issue-<n>/plan.md`. Look for differences that matter: a criterion with a different test, or none; different files changed; a different answer to the clarification question. Ignore wording.
 4. **Pick the biggest difference,** and write the rule that would have stopped it. Make that your next change in block D's loop.
+5. 📤 **Keep both runs** (branches `own-pack-run-1` and `own-pack-run-2`):
+
+   ```sh
+   git switch main
+   git branch -m issue-<n> own-pack-run-2
+   git push -u origin own-pack-run-1 own-pack-run-2
+   ```
 
 Token use and time vary between runs too: note both runs' numbers, so you know how much a difference has to be before it means anything.
 
 **Write in `NOTES.md`:** section E: what differed, and the rule you'll add.
 
-**Done when:** you've named one difference that matters, and turned it into a change-log row.
+**Done when:** you've named one difference that matters, turned it into a change-log row, and pushed both runs.
 
 ### Sessions
 
@@ -182,7 +203,7 @@ Token use and time vary between runs too: note both runs' numbers, so you know h
 ### Checkpoint
 
 - Your own pack has delivered your issue, asked the clarifying question and waited for the answer, and left a plan and tasks written before the code.
-- 📤 Your pack, with `NOTES.md`, is pushed to your apm-marketplace fork's `main`.
+- 📤 All five branches in [What you push this week](#what-you-push-this-week) are pushed: `baseline-basic`, `plain-prompt`, `own-pack-run-1` and `own-pack-run-2` in island-hopper, and your pack, with `NOTES.md`, on apm-marketplace's `main`.
 - `NOTES.md` has a run review and baseline numbers for the basic pack's run, and a change log with at least three changes and what each one did.
 - `NOTES.md` says what a pack adds over a plain prompt, with your control run as the evidence.
 - You can explain, in two minutes, what a skill, a pack and a marketplace are, and what the project's `AGENTS.md` tells the agent. The automated check can't see this one, so check it yourself, and bring it to Wednesday's drop-in if you're unsure.

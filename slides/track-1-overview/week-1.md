@@ -107,14 +107,14 @@ The usual misses: gh issue view 1 shows the original repository's issue (fix: gh
 
 <div v-click><span class="t">2 h</span><div><strong>D · Make it yours</strong> Teach your pack to <strong>ask</strong> and to <strong>plan</strong>, one change per run</div><span class="push-tag">📤 <code>main</code></span></div>
 
-<div v-click><span class="t">45 min</span><div><strong>E · Run it twice</strong> Same version, same issue. What differs needs a firmer rule</div></div>
+<div v-click><span class="t">45 min</span><div><strong>E · Run it twice</strong> Same version, same issue. What differs needs a firmer rule</div><span class="push-tag">📤 <code>own-pack-run-1</code> <code>-2</code></span></div>
 
 <div v-click><span class="t">1 h</span><div><strong>Today's session</strong> Plus Wednesday's drop-in, if you need it</div></div>
 
 </div>
 
 <!--
-~1:30. The week in blocks, one click each. It's the curriculum's week 1, in order. 📤 marks the branch each block pushes to the fork as evidence: baseline-basic and plain-prompt in island-hopper, main in apm-marketplace. That's what the facilitator checks. The point of A to C is to learn to see what an agent does before you try to change it. D is the main work. E shows that one run proves little.
+~1:30. The week in blocks, one click each. It's the curriculum's week 1, in order. 📤 marks the branch each block pushes to the fork as evidence: baseline-basic, plain-prompt, own-pack-run-1 and own-pack-run-2 in island-hopper, main in apm-marketplace. That's what Friday's 4pm check reads; the full list is on the slide before Friday's checkpoint. The point of A to C is to learn to see what an agent does before you try to change it. D is the main work. E shows that one run proves little.
 -->
 
 ---
@@ -566,6 +566,24 @@ An automated check of your forks, then <strong>feedback</strong> on anything to 
 
 ---
 
+# What you push this week
+
+| Branch | Fork | Block | What's on it |
+| --- | --- | --- | --- |
+| `baseline-basic` | island-hopper | B | The basic pack's run of your issue, as the pack committed it |
+| `plain-prompt` | island-hopper | C | The same issue from a plain prompt, no pack, committed by you |
+| `main` | apm-marketplace | D | Your pack, with `NOTES.md` filled in and 3+ change-log rows |
+| `own-pack-run-1` | island-hopper | E | Your pack delivering your issue, with `plan.md` and `tasks.md` |
+| `own-pack-run-2` | island-hopper | E | The same version, run again, for a second plan to compare |
+
+<div class="note">All five by <strong>4pm Friday</strong>: the check reads only what's pushed. Never merge a run into island-hopper's <code>main</code>.</div>
+
+<!--
+~1:30. This is the whole of what the automated check reads on Friday. Four branches in island-hopper, one in apm-marketplace. own-pack-run-1 is your last block D run, renamed in block E; own-pack-run-2 is the rerun. Week 2's delivery branch will be issue-<n>, which is why these runs get their own names. The curriculum has the same table with what the check looks for on each.
+-->
+
+---
+
 # Friday's checkpoint
 
 <div class="grid grid-cols-2 gap-x-10 checklist">
@@ -576,6 +594,7 @@ An automated check of your forks, then <strong>feedback</strong> on anything to 
 <div class="item">☐ Delivered your issue, in a new session</div>
 <div class="item">☐ <strong>Asked</strong> the clarifying question, and waited for you</div>
 <div class="item">☐ Left <code>plan.md</code> and <code>tasks.md</code>, written before the code</div>
+<div class="item">☐ That run and a rerun pushed as <code>own-pack-run-1</code> and <code>-2</code></div>
 <div class="item">☐ Pushed, with <code>NOTES.md</code>, to your fork's <code>main</code></div>
 <div class="item">☐ <code>NOTES.md</code>: a run review and baseline numbers for the basic pack, and a change log of 3+ changes</div>
 </div>

@@ -154,17 +154,17 @@ The week's theme and goal, and the checkpoint you're aiming for by Friday.
 
 <div class="day" v-click>
 <div class="dname">Wed</div>
-<div class="dtitle">Hands-on</div>
+<div class="dtitle">Drop-in</div>
 
-Working session: bring what's blocking you, get help, compare notes with others.
+An open meeting: bring anything you're stuck on or don't understand, or just come to talk it over.
 
 </div>
 
 <div class="day" v-click>
 <div class="dname">Fri</div>
-<div class="dtitle">Checkpoint</div>
+<div class="dtitle">Checkpoint · 4pm</div>
 
-Check the week's checkpoint, and show and tell: what your pack did, and your reflections.
+An automated check of your forks against the week's checkpoint, then feedback on anything to align before next week.
 
 </div>
 
@@ -173,7 +173,7 @@ Check the week's checkpoint, and show and tell: what your pack did, and your ref
 <div class="note">Between sessions you work in your own forks. Your branches, reflections and pull requests are how we see progress.</div>
 
 <!--
-~1:30. Monday sets direction, Wednesday unblocks, Friday checks. Between sessions people work on their own forks at their own pace within the week.
+~1:30. Monday sets direction, Wednesday unblocks, Friday checks. Wednesday is optional: join if you're stuck, confused or want to talk. Friday's check runs at 4pm on whatever is pushed, so push before then. Between sessions people work on their own forks at their own pace within the week.
 -->
 
 ---
@@ -205,7 +205,7 @@ Check the week's checkpoint, and show and tell: what your pack did, and your ref
 </div>
 
 <!--
-~1:30. Each Friday we look at the week's checkpoint. Grades come twice: a baseline at the end of week 2 and a final grade at the end of week 4. Being honest about a gap is fine; claiming something without proof is not.
+~1:30. Each Friday at 4pm the week's checkpoint is checked automatically on your forks, and you get feedback. Grades come twice: a baseline at the end of week 2 and a final grade at the end of week 4. Being honest about a gap is fine; claiming something without proof is not.
 -->
 
 ---

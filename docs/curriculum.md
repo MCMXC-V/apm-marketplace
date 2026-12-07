@@ -48,7 +48,7 @@ Once Claude Code is installed, the [setup prompt](setup-prompt.md) can tick the 
 
 **Goal:** deliver a real issue on day one, learn to see what an agent actually does, and make the pack your own, one change at a time.
 
-The week is about eight hours, including the three sessions.
+The week is about eight hours, including Monday's session.
 
 | Block | Time | What you do |
 | --- | --- | --- |
@@ -146,7 +146,7 @@ Unless a step says otherwise, run commands in your **island-hopper fork's folder
    4. Start a **new session**. Claude Code loads skills when a session starts, so an old session runs the old pack.
    5. Run `/deliver-item <n>`, and check in the session itself whether the change did what you expected. The agent's closing summary is a claim, not proof.
 4. **When a change doesn't work,** reword it and run again: that's a new row and a new version, not a failure.
-5. 📤 **Push your pack by Friday** (branch `main`), so your facilitator can see it. In your apm-marketplace fork:
+5. 📤 **Push your pack by 4pm Friday** (branch `main`), so the facilitator's check can see it. In your apm-marketplace fork:
 
    ```sh
    git add packages/<github-user>-delivery-pack
@@ -176,16 +176,16 @@ Token use and time vary between runs too: note both runs' numbers, so you know h
 ### Sessions
 
 - **Monday:** a setup check, a demo of the basic pack and of the change loop, and everyone starts block A.
-- **Wednesday:** a 30-minute check-in. Are you happy with what you have to do this week, and is anything blocking you?
-- **Friday:** show one change from your change log, and what happened before and after it. Then the checkpoint.
+- **Wednesday:** an open drop-in meeting with your facilitator. Join to go through anything you're stuck on or don't understand, or just to talk it over. It's optional: come with whatever you have.
+- **Friday, 4pm:** your facilitator runs an automated check on your forks against the checkpoint below, and sends you feedback on anything that doesn't look quite right, so you can put it right before next week. The check sees only what's pushed, so push by then.
 
 ### Checkpoint
 
 - Your own pack has delivered your issue, asked the clarifying question and waited for the answer, and left a plan and tasks written before the code.
 - 📤 Your pack, with `NOTES.md`, is pushed to your apm-marketplace fork's `main`.
 - `NOTES.md` has a run review and baseline numbers for the basic pack's run, and a change log with at least three changes and what each one did.
-- You can say what a pack adds over a plain prompt, with your control run as the evidence.
-- You can explain, in two minutes, what a skill, a pack and a marketplace are, and what the project's `AGENTS.md` tells the agent.
+- `NOTES.md` says what a pack adds over a plain prompt, with your control run as the evidence.
+- You can explain, in two minutes, what a skill, a pack and a marketplace are, and what the project's `AGENTS.md` tells the agent. The automated check can't see this one, so check it yourself, and bring it to Wednesday's drop-in if you're unsure.
 
 ## Week 2: The evidence contract
 
@@ -251,7 +251,7 @@ Read each one when you reach the moment in the first column, not before. Starred
 ## For facilitators
 
 - **Setup:** send the ready-to-start checklist a few days before week 1, and offer a drop-in session for anyone who gets stuck. Installing tools can take a whole session for some people.
-- **Weekly session:** the week's theme, hands-on help, and show-and-tell of reflections.
+- **Weekly rhythm:** Monday's session sets the week's theme and goal. Wednesday is an open drop-in for anyone stuck or with questions. At 4pm on Friday, run the automated check on everyone's forks against the week's checkpoint, and send each person feedback on anything that doesn't look right, so they can align before the next week.
 - **Pairing:** pair people at the start of week 3 for the pack review, and keep the pairs for swapping reviewer agents in week 4.
 - **Mystery issue:** post a small new spec at the start of week 3. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.
 - **Grading:** grade at the end of week 2 and again at the end of week 4. The week 2 grade is a baseline: runtime evidence, the transcript and the stretch badges come later, so expect low scores and say so. Each new pack version can be graded, so people can see their progress.

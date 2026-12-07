@@ -38,7 +38,7 @@ selectable: true
 
 <div v-click><span class="t">15 min</span><div><strong>Demo 2: make it yours</strong> Copy the pack, install it from your folder, change it, run it again</div></div>
 
-<div v-click><span class="t">5 min</span><div><strong>The week ahead</strong> Wednesday's check-in and Friday's checkpoint</div></div>
+<div v-click><span class="t">5 min</span><div><strong>The week ahead</strong> Wednesday's drop-in and Friday's 4pm check</div></div>
 
 <div v-click><span class="t">15 min</span><div><strong>Start, and questions</strong> Begin block A while we're all here: install, run, start your run review</div></div>
 
@@ -109,7 +109,7 @@ The usual misses: gh issue view 1 shows the original repository's issue (fix: gh
 
 <div v-click><span class="t">45 min</span><div><strong>E · Run it twice</strong> Same version, same issue. What differs needs a firmer rule</div></div>
 
-<div v-click><span class="t">2.5 h</span><div><strong>Three sessions</strong> Today, Wednesday's 30-minute check-in, and Friday's checkpoint</div></div>
+<div v-click><span class="t">1 h</span><div><strong>Today's session</strong> Plus Wednesday's drop-in, if you need it</div></div>
 
 </div>
 
@@ -523,7 +523,7 @@ Step 5: you only need the run to reach the restated goal, so stop it as soon as 
 Asking is the interesting one. Agents tend to ask and carry on in the same turn, answering themselves. The instruction has to say: ask, then end your turn. Test it: does your pack ask about the emoji line, and wait?
 The basic pack may already ask, because the starter issue says "A good pack spots this and asks before deciding". So the curriculum has people delete that sentence from their copy of the issue before testing this change: the pack should still ask, and wait.
 Plan before code: the plan maps each acceptance criterion to the test that will prove it. That mapping becomes your evidence in week 2.
-Say the two-layer split out loud as you write these: the pack says "run the project's verify command", never npm run verify. island-hopper's AGENTS.md (loaded by its CLAUDE.md into every session) says how. People explain this at Friday's checkpoint, and the curriculum and Writing your pack both cover it.
+Say the two-layer split out loud as you write these: the pack says "run the project's verify command", never npm run verify. island-hopper's AGENTS.md (loaded by its CLAUDE.md into every session) says how. People should be able to explain this by Friday, and the curriculum and Writing your pack both cover it.
 -->
 
 ---
@@ -542,17 +542,17 @@ The basic pack running on your issue, and your run review started.
 
 <div class="day" v-click>
 <div class="dname">Wed 9</div>
-<div class="dtitle">Check-in · 30 min</div>
+<div class="dtitle">Drop-in</div>
 
-Are you happy with what you have to do? Bring questions, and anything that's blocking you.
+An open meeting: bring anything you're stuck on or don't understand, or just come to talk.
 
 </div>
 
 <div class="day" v-click>
 <div class="dname">Fri 11</div>
-<div class="dtitle">Checkpoint</div>
+<div class="dtitle">Checkpoint · 4pm</div>
 
-Show <strong>one change</strong> from your change log, and what it did. Then the checkpoint.
+An automated check of your forks, then <strong>feedback</strong> on anything to align for next week. Push before 4pm.
 
 </div>
 
@@ -561,7 +561,7 @@ Show <strong>one change</strong> from your change log, and what it did. Then the
 <div class="note" v-click>In between, you work in your own forks at your own pace. Stuck for more than half an hour? Ask, don't wait for Wednesday.</div>
 
 <!--
-~2:00. Wednesday is a check-in, not a deadline: come with whatever you have, including problems. Friday is the week's checkpoint, on the next slide.
+~2:00. Wednesday is optional and open: come with whatever you have, including problems, or just to talk. Friday at 4pm I run an automated check on your forks and send feedback; it only sees what's pushed. What it checks is on the next slide.
 -->
 
 ---
@@ -581,7 +581,7 @@ Show <strong>one change</strong> from your change log, and what it did. Then the
 </div>
 
 <div>
-<div class="where"><span class="where-n">2</span> You <span class="where-run">two minutes, out loud</span></div>
+<div class="where"><span class="where-n">2</span> You <span class="where-run">check yourself</span></div>
 <div class="item">☐ What a <strong>skill</strong>, a <strong>pack</strong> and a <strong>marketplace</strong> are</div>
 <div class="item">☐ What the project's <code>AGENTS.md</code> tells the agent</div>
 <div class="item">☐ What a pack adds over a plain prompt, with your control run as evidence</div>
@@ -592,7 +592,7 @@ Show <strong>one change</strong> from your change log, and what it did. Then the
 </div>
 
 <!--
-~2:00. This is what Friday checks. The left column is your pack; the right is you. Nobody is graded this week: the first grade is a baseline at the end of week 2.
+~2:00. This is what Friday's 4pm check looks for. The left column is your pack, and the automated check reads it from your forks. The right is you: it can't see that, so check yourself, and bring anything shaky to Wednesday. Nobody is graded this week: the first grade is a baseline at the end of week 2.
 -->
 
 ---

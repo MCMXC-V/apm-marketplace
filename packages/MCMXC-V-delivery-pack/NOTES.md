@@ -31,9 +31,10 @@ Guesses about what the requirements mean (It read "the postcard closes" as "it s
 
 ## C. Plain prompt
 
-Tokens: · Time: · Times I stepped in:
+Tokens:Input 32; Output 18.9K; Cache read 1.4M; Cache write 81K  · Time: API 2m 4s Active 3m 16s· Times I stepped in: 1
 
 - What did the basic pack add, and what did it cost?
+The basic pack mainly added process discipline: it ran verify on a clean start before changing anything and left a more detailed report (commands run, verify.log line references). It added little to the result itself: the plain prompt also asked about the emoji line, covered all 7 criteria with tests, and left a plan, screenshots, video and verify.log, probably because AGENTS.md already describes the evidence. The plain prompt was cheaper: the basic pack used about 1.6× the output tokens (31.1K vs 18.9K), 2.5× the cache reads (3.5M vs 1.4M) and 1.8× the API time, and needed one more intervention; only its cache writes were slightly lower (75.4K vs 81K). This is one run each, so the difference may partly be chance.
 
 ## D. Change log
 

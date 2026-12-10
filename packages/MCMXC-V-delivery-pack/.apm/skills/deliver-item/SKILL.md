@@ -16,6 +16,12 @@ You are delivering one GitHub issue in the current repository. Work through the 
 - Read it with `gh issue view <number> --json number,title,body,url`. If `gh` is missing or not signed in, ask the user to paste the issue text.
 - List the acceptance criteria, numbered as in the issue.
 - If there are no acceptance criteria, or some can't be checked, say so and ask the user how to proceed before changing anything.
+- Before changing anything, send the user a visible message with the three items below. Thinking about them or putting them in a question dialog doesn't count. Don't wait for an answer: continue with step 2. Repeat the same three items at the top of the final reply.
+  - **Goal:** the issue's goal, restated in one sentence in your own words.
+  - **Requirements:** what the change must do, from the whole issue text, as a numbered list.
+  - **Acceptance criteria:** numbered as in the issue.  
+- Mark every requirement or criterion that is ambiguous, contradictory or missing a decision as `[NEEDS CLARIFICATION]`.
+- If there is at least one such item, ask about it and end your turn. Don't create a branch or change any file until the user answers.
 
 ## 2. Check the starting point
 
@@ -24,19 +30,29 @@ You are delivering one GitHub issue in the current repository. Work through the 
 - Run `setup` if the project isn't set up yet (for example, `node_modules` is missing), then `verify`. If it fails before you have changed anything, stop and report it. Don't fix unrelated problems.
 - Create a branch: `git switch -c issue-<number>`.
 
-## 3. Implement
+## 3. Plan
+
+- Create `.verification/issue-<number>/`.
+- Before writing any code or tests, write `.verification/issue-<number>/plan.md`.
+- Add a table with one row per acceptance criterion and the columns **Criterion**, **How it's met** (files and approach) and **Proof** (test file, test name and evidence type).
+- If a criterion can't be proved by a test, say how else it will be checked.
+- Don't rewrite the plan to match the result. If the approach changes, add a **Changes to the plan** section and say what changed and why.
+- Next to it, also before any code or tests, write `.verification/issue-<number>/tasks.md`: a short checklist (`- [ ] task`) of the steps that carry out the plan, tests included.
+- While working, tick a task (`- [x]`) as soon as it's done, before starting the next one. Don't tick them all at the end. Leave an unfinished task unticked and say why next to it.
+
+## 4. Implement
 
 - Make the smallest change that meets the acceptance criteria. Follow the existing code style.
 - Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
 - Don't delete, skip or weaken existing tests.
 
-## 4. Verify
+## 5. Verify
 
-- Create `.verification/issue-<number>/`.
 - Run the adapter's `verify` command with its output saved: `<verify> > .verification/issue-<number>/verify.log 2>&1`. Read the result.
 - If it fails, fix the problem and run it again. If it still fails after three attempts, stop and report what is failing.
+- Print how many token were spend during verification step
 
-## 5. Write the evidence
+## 6. Write the evidence
 
 Write `.verification/issue-<number>/report.md` with:
 
@@ -46,10 +62,11 @@ Write `.verification/issue-<number>/report.md` with:
   - **Evidence type** is `test`, `runtime` or `static`, as described in `AGENTS.md`
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
 - the files you changed
+- how the result differs from `plan.md`, or that it doesn't
 - the commands you ran
 - anything you couldn't verify, and why
 
-## 6. Commit and report
+## 7. Commit and report
 
 - Commit the change, the tests and the evidence on the branch with the message `Deliver #<number>: <issue title>`.
 - Don't push or open a pull request unless the user asks you to.

@@ -40,7 +40,11 @@ The basic pack mainly added process discipline: it ran verify on a clean start b
 
 | Version | What I changed | What I expected | What happened |
 | --- | --- | --- | --- |
-| 0.1.0 |  |  |  |
+| 0.1.0 | Copied the basic pack under my name and added one line to Verify: print how many tokens the verification step spent | The run reports the token cost of verification | Issue #1 delivered and pushed on request (48 unit/component and 8 browser tests). It asked about the emoji line before writing code and counted the verification tokens |
+| 0.1.1–0.1.3 | Restate the goal, list requirements and acceptance criteria, in a visible message before any change | The three items appear before the agent touches anything | Did not work: in the runs on issue #1 it went to the question dialog or to the code without that message, and the three items showed up only in the final reply |
+| 0.1.4 | Mark ambiguous, contradictory or missing decisions as `[NEEDS CLARIFICATION]`, ask, and end the turn | It asks and waits, even without the hint sentence in the issue | On issue #2 while it had no open item, it delivered without asking. After the item about screen readers was added to the issue, it asked and waited, with no branch or file changed |
+| 0.1.5 | New Plan step: `plan.md` with criterion, approach and proof before any code | The plan exists before the first source file | Worked: it asked, waited, wrote `plan.md` before the code, and recorded the differences under "Changes to the plan" |
+| 0.1.6 | `tasks.md` next to the plan, also before code, ticked one task at a time | Both files exist before code, and ticks follow the work | It asked and waited, wrote both files before the code and delivered issue #2 (51 unit/component and 7 browser tests). Ticking only partly worked: tasks were ticked in batches, and the report says so |
 
 ## E. Run it twice
 

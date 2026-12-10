@@ -21,6 +21,7 @@ You are delivering one GitHub issue in the current repository. Work through the 
   - **Requirements:** what the change must do, from the whole issue text, as a numbered list.
   - **Acceptance criteria:** numbered as in the issue.  
 - Mark every requirement or criterion that is ambiguous, contradictory or missing a decision as `[NEEDS CLARIFICATION]`.
+- A behaviour the issue says nothing about is a missing decision too. For each new UI element, check: how it opens, how it closes, what pressing its button again does, and what survives a reload. Every one the issue doesn't answer goes into the question, numbered, with your recommended answer.
 - If there is at least one such item, ask about it and end your turn. Don't create a branch or change any file until the user answers.
 
 ## 2. Check the starting point
@@ -34,6 +35,7 @@ You are delivering one GitHub issue in the current repository. Work through the 
 
 - Create `.verification/issue-<number>/`.
 - Before writing any code or tests, write `.verification/issue-<number>/plan.md`.
+- Start with a **Decisions** section: each of those questions, the answer, and who decided it. Never record a choice as the user's if you didn't ask.
 - Add a table with one row per acceptance criterion and the columns **Criterion**, **How it's met** (files and approach) and **Proof** (test file, test name and evidence type).
 - If a criterion can't be proved by a test, say how else it will be checked.
 - Don't rewrite the plan to match the result. If the approach changes, add a **Changes to the plan** section and say what changed and why.

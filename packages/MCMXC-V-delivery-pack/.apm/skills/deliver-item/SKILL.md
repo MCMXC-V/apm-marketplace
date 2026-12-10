@@ -28,8 +28,8 @@ You are delivering one GitHub issue in the current repository. Work through the 
 
 - Run `git status`. If there are uncommitted changes, stop and ask the user what to do with them.
 - Read the project's stack adapter: the `evidence-adapter` block in `AGENTS.md`. Note its `setup` and `verify` commands. If there's no adapter, ask the user which command verifies the project.
+- Always start from `main`, whatever branch is checked out: `git switch main` before running `setup` and `verify`, then create the branch with `git switch -c issue-<number> main`. If `issue-<number>` already exists, stop and ask the user.
 - Run `setup` if the project isn't set up yet (for example, `node_modules` is missing), then `verify`. If it fails before you have changed anything, stop and report it. Don't fix unrelated problems.
-- Create a branch: `git switch -c issue-<number>`.
 
 ## 3. Plan
 

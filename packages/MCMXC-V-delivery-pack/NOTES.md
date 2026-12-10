@@ -50,4 +50,27 @@ The basic pack mainly added process discipline: it ran verify on a clean start b
 
 - What differed between the two plans, and what rule would stop it?
 
+Both runs: pack 0.1.6, issue #2, branches `own-pack-run-1` and `own-pack-run-2`.
+
+**What differed**
+
+- **Close button (biggest).** Run 1 asked about it and recorded the answer in `plan.md`. Run 2 never asked and chose "no close button" without recording it.
+- **Browser tests.** Only run 2 had e2e tests for the example postcard and for a failed copy.
+- **No network requests.** Run 1's plan named the test that checks it; run 2's did not.
+- **Screen reader limit.** Only run 2's plan said it can't be proved by a test.
+- **Repeated copy message.** Implemented differently, same behaviour.
+
+Same in both: every criterion had a test, the same `src` files changed, the emoji line answer.
+
+**Rule I'll add** (in 0.1.7): a behaviour the issue says nothing about is a missing decision. For each new UI element, check how it opens, how it closes, what pressing its button again does, and what survives a reload; ask about every one the issue doesn't answer. `plan.md` starts with a **Decisions** section saying what was decided and by whom.
+
+Also added in 0.1.9, for the smaller differences: an e2e test for everything the user sees or does (success and failure), a plan row for each non-functional requirement, and a **Not provable by tests** section. 0.1.8 (always start from `main`) is not from this comparison.
+
+| Run | Input | Output | Cache read | Cache write | Wall clock |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 28 | 19.4K | 1.03M | 74.8K | 7m 44s |
+| 2 | 28 | 20.4K | 1.07M | 69.8K | 3m 24s |
+
+Tokens are summed from the session logs up to delivery, not read from `/usage`. Wall clock includes waiting for my answers, so the two times don't compare.
+
 

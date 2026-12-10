@@ -37,7 +37,9 @@ You are delivering one GitHub issue in the current repository. Work through the 
 - Before writing any code or tests, write `.verification/issue-<number>/plan.md`.
 - Start with a **Decisions** section: each of those questions, the answer, and who decided it. Never record a choice as the user's if you didn't ask.
 - Add a table with one row per acceptance criterion and the columns **Criterion**, **How it's met** (files and approach) and **Proof** (test file, test name and evidence type).
-- If a criterion can't be proved by a test, say how else it will be checked.
+- Every criterion about something the user sees or does gets a browser (e2e) test, besides any unit or component tests. If it has a success and a failure outcome, test both.
+- Give each non-functional requirement (for example, no network requests, no new dependencies) its own row in the table, with its proof.
+- Add a **Not provable by tests** section after the table: what can't be proved by a test and how else it will be checked, or "nothing".
 - Don't rewrite the plan to match the result. If the approach changes, add a **Changes to the plan** section and say what changed and why.
 - Next to it, also before any code or tests, write `.verification/issue-<number>/tasks.md`: a short checklist (`- [ ] task`) of the steps that carry out the plan, tests included.
 - While working, tick a task (`- [x]`) as soon as it's done, before starting the next one. Don't tick them all at the end. Leave an unfinished task unticked and say why next to it.

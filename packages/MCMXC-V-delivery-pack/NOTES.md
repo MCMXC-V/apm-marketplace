@@ -45,6 +45,7 @@ The basic pack mainly added process discipline: it ran verify on a clean start b
 | 0.1.4 | Mark ambiguous, contradictory or missing decisions as `[NEEDS CLARIFICATION]`, ask, and end the turn | It asks and waits, even without the hint sentence in the issue | On issue #2 while it had no open item, it delivered without asking. After the item about screen readers was added to the issue, it asked and waited, with no branch or file changed |
 | 0.1.5 | New Plan step: `plan.md` with criterion, approach and proof before any code | The plan exists before the first source file | Worked: it asked, waited, wrote `plan.md` before the code, and recorded the differences under "Changes to the plan" |
 | 0.1.6 | `tasks.md` next to the plan, also before code, ticked one task at a time | Both files exist before code, and ticks follow the work | It asked and waited, wrote both files before the code and delivered issue #2 (51 unit/component and 7 browser tests). Ticking only partly worked: tasks were ticked in batches, and the report says so |
+| 0.1.7 | A behaviour the issue says nothing about counts as a missing decision; `plan.md` starts with **Decisions** (from section E) | Every run asks about the close button and records the answer | Run once, with 0.1.8, on issue #2: it asked about the close button and recorded who decided. 0.1.8 also added "start from `main`" |
 
 ## E. Run it twice
 

@@ -34,10 +34,9 @@ delivered: <link to the fork branch, or a short description if not public>
 | --- | --- | --- |
 | Run details | <n>/10 | |
 | Criteria table | <n>/10 | |
-| `ledger.md` | <n>/8 | |
-| `verify.log` | <n>/8 | |
-| Runtime evidence | <n>/7 | |
-| `transcript.md` | <n>/7 | |
+| `ledger.md` | <n>/10 | |
+| `verify.log` | <n>/10 | |
+| Runtime evidence | <n>/10 | |
 
 ## B. Reflection
 

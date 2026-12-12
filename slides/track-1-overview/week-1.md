@@ -247,7 +247,7 @@ class: demo
 
 <div v-click>❓ Asks about <code>[NEEDS CLARIFICATION]</code> only because the issue says to. Its skill never says <strong>ask and wait</strong></div>
 
-<div v-click>📜 No ledger or transcript: you can't replay what it did</div>
+<div v-click>📜 No ledger: you can't see what it did, or when</div>
 
 </div>
 </div>
@@ -256,7 +256,7 @@ class: demo
 ~8:00. Switch to the Claude app and narrate the run. Point at each step as it happens, one click each on the left.
 Point out the permission prompts: read what it wants to run, approve, and say why.
 Point at the screenshots and videos in .verification/issue-1/: the skill never says "take screenshots". It says to use the evidence types AGENTS.md describes, and AGENTS.md says how to record them here. That's the two-layer split working: the pack says what, the project says how.
-Then the right column. A rehearsal run of the basic pack left no plan.md or tasks.md. It did ask about the emoji line, but only because the issue text says a good pack asks, and whether it waited depends on the run. Making the asking reliable and planning before code is this week's job. The ledger is week 2, the transcript week 3.
+Then the right column. A rehearsal run of the basic pack left no plan.md or tasks.md. It did ask about the emoji line, but only because the issue text says a good pack asks, and whether it waited depends on the run. Making the asking reliable and planning before code is this week's job. The ledger is week 2.
 If the run is slow, keep talking through the left column and come back for the result.
 -->
 

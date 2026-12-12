@@ -14,7 +14,7 @@ Every graded pack version gets a file here: `grades/<pack>-v<version>.md`. The [
 
 | Section | Points |
 | --- | --- |
-| A. Required evidence (report, ledger, verify log, runtime evidence, transcript) | 50 |
+| A. Required evidence (report, ledger, verify log, runtime evidence) | 50 |
 | B. Reflection issue | 10 |
 | C. Pack quality | 20 |
 | D. Stretch badges (15 to collect, 4 points each, up to five count) | 20 |

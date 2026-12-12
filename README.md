@@ -115,7 +115,7 @@ apm install ../apm-marketplace/packages/<github-user>-delivery-pack --target cla
 
 After you edit the pack, run the same command again to pick up the changes. Then start a new Claude Code session, so it loads the new version.
 
-**Trying a partner's pack** (week 3): their pack isn't in the marketplace yet, so install it from their fork. Both packs provide `/deliver-item`, so use a second clone of your island-hopper fork and keep your own setup untouched. From the folder that holds both your forks:
+**Trying someone else's pack** (optional): their pack isn't in the marketplace yet, so install it from their fork. Both packs provide `/deliver-item`, so use a second clone of your island-hopper fork and keep your own setup untouched. From the folder that holds both your forks:
 
 ```sh
 git clone https://github.com/<their-github-user>/apm-marketplace partner-marketplace
@@ -141,7 +141,7 @@ git push -u origin issue-<issue-number>
 
 **[Improving your pack](docs/improving-your-pack.md)** has two parts:
 
-- **Required:** the evidence every pack must leave behind (a report with run details and typed evidence for every criterion, a ledger, the `verify` log, runtime evidence such as screenshots and a video, and the session transcript), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
+- **Required:** the evidence every pack must leave behind (a report with run details and typed evidence for every criterion, a ledger, the `verify` log, and runtime evidence such as screenshots and a video), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
 - **Stretch goals:** optional extras grouped by theme, from testing like a pro to giving your pack a personality.
 
 Your pack says what to do and what proof to leave; island-hopper's `AGENTS.md`, which is loaded into every session, says how to do it there ([more](docs/improving-your-pack.md#your-pack-and-the-projects-agentsmd)).

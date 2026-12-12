@@ -398,7 +398,7 @@ Next week, someone else's pack asks you its question, and your pack asks someone
 ### F. Ship (45 minutes)
 
 1. **Fix your spec.** Look back at what your pack asked, guessed and got wrong this week. Did `/grill-spec` ask about it? If not, add the question to the skill. Which of those were your spec's fault: a criterion two readers could take two ways, a missing state, a question that wasn't the real one? 📤 Edit the issue, and add a comment saying what you changed and why. This is the version someone else gets next week.
-2. **Check your first Reflection issue is raised,** on the `issue-<s>` run. Your pack raises it at the end of the run when you say yes. If it didn't, use the [Reflection issue form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), in the [title format](improving-your-pack.md#reflection-issues).
+2. **Check your first Reflection issue is raised,** on the `issue-<s>` run. Your pack raises it at the end of the run when you say yes. If it didn't, don't raise it by hand: fix that step in your pack, and have it raise the Reflection for that run, in the [title format](improving-your-pack.md#reflection-issues).
 3. **Open your pack's pull request** ([README, step 6](../README.md#step-6-share-your-pack)). It's the only one you open: it stays open for the rest of the course, and each new version you push updates it.
 4. **Ask for a baseline grade** ([README, step 7](../README.md#step-7-get-graded)), on the `issue-<s>` run. Expect a modest score: the stretch badges come later.
 

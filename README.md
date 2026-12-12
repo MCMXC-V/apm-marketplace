@@ -150,13 +150,13 @@ When you make a new version, bump `version` in your pack's own `apm.yml`.
 
 ## Step 5: Reflect
 
-After each real run, raise a **Reflection** issue in this repository. Use this title format so reflections are easy to find and compare:
+After each real run, your pack raises a **Reflection** issue in this repository. It uses this title format so reflections are easy to find and compare:
 
 ```text
 Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>
 ```
 
-Use the [Reflection form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), or teach your pack to draft and create it for you (see [Improving your pack](docs/improving-your-pack.md#reflection-issues)).
+Your pack drafts it, shows you the text, and creates it with `gh issue create` when you say yes. Don't raise it by hand: teaching your pack to do it is part of the job (see [Improving your pack](docs/improving-your-pack.md#reflection-issues)).
 
 ## Step 6: Share your pack
 

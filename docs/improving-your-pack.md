@@ -206,7 +206,7 @@ Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>
 
 For example: `Reflection: alice-delivery-pack v0.2.0 on alice/island-hopper#3`.
 
-Use the [Reflection issue form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), or have your pack create it, after showing you the text and asking first. There's no file to keep: the text goes straight into the issue.
+Your pack creates it, after showing you the text and asking first. Don't raise it by hand. There's no file to keep: the text goes straight into the issue.
 
 ```sh
 gh issue create --repo calum-tomeny-epam/apm-marketplace \

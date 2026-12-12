@@ -283,21 +283,22 @@ Next week another participant delivers it, and can only ask you on the issue.
 
 ### B. Close the gap (2 hours 15 minutes)
 
-**Where:** edit your pack in your **apm-marketplace fork**, and run it on your spec in island-hopper, with week 1's change loop.
+Edit your pack in your **apm-marketplace fork**, and run it on your spec in island-hopper, with week 1's change loop.
 
-1. **Find the gap.** Check `.verification/issue-<n>/` on `own-pack-run-1` against the [Required section](improving-your-pack.md#required-the-evidence-every-pack-must-leave) and section A of the [rubric](../.claude/skills/grade-pack/rubric.md).
-2. **Run your pack on your spec once, as it is.** Note what it asks and guesses: gaps in your spec go on your list for block F.
-3. **Make the changes in two runs.** Changes can share a run when each leaves its own trace. Each still gets its own change-log row.
-   1. **First run: a ledger, written as it goes.** A row as each stage ends: the time (UTC), the step, what the agent did, and the result. Never delete a row: a run that didn't count stays, marked with why. A ledger written at the end scores half. If your pack writes the tests first (optional, for 🧪 Test First), that row says why they fail: the feature is missing, not a typo.
-   2. **Second run: the end of the run.** Four changes, all after `verify` passes, each with its own trace:
-      - **Run details** at the top of `report.md`: the issue link, the branch, the [implementation commit SHA](improving-your-pack.md#which-commit-sha), the pack's name and version, the agent and model, the date, the Node and npm versions, and the token use. Before the evidence commit, the pack asks you for the **Session** figure from `/usage`, and how many times you stepped in (every message you typed, every prompt you refused). *Trace:* the details in `report.md`.
-      - **The commit order.** The code and tests first: that's the implementation commit. Then the report, naming its SHA, and `.verification/` committed on its own. *Trace:* `git diff --stat <sha>..HEAD` lists only `.verification/`.
-      - **The Reflection issue,** after the evidence commit: from the ledger and report, where the pack guessed, where you stepped in, what failed, and one or two changes to make. It shows you the text and, when you say yes, creates it with `gh issue create` in the [title format](improving-your-pack.md#reflection-issues). Say no on practice runs. *Trace:* the issue.
-      - **The evidence check.** The pack compares what git has (`git ls-tree -r --name-only HEAD .verification/issue-<s>/`, since `.gitignore` can drop a file) with the list in [What's new](#whats-new-in-verification-this-week). Until block C, `screenshots/` and `video/` will be missing; anything else missing fails the run. *Trace:* the list of what's missing.
-4. **Check your edits kept the [Required rules](improving-your-pack.md#required-rules):** no unseen passes, no weakened tests, stop after three failed `verify` runs, never push.
-5. **Tidy the skill.** Move the report and ledger formats into `report-template.md` and `ledger-template.md` in the skill's folder, and run once more: a tidy that loses a rule is a regression. Don't split `/deliver-item` yet.
+1. **Find the gap.** Open `.verification/issue-1/` on your week 1 `own-pack-run-1` branch. List what's missing or wrong, compared with the [Required section](improving-your-pack.md#required-the-evidence-every-pack-must-leave) and section A of the [rubric](../.claude/skills/grade-pack/rubric.md).
+2. **Run your pack on your spec, as it is.** Note what it asks and what it guesses. Gaps in your spec go on your list for block F.
+3. **Run 1: a live ledger.** The pack adds a row to `ledger.md` as each stage ends: the time (UTC), the step, what it did, and the result. It never deletes a row. A ledger written at the end scores half.
+4. **Run 2: the end of the run.** After `verify` passes, the pack:
+   - puts the [run details](improving-your-pack.md#required-the-evidence-every-pack-must-leave) at the top of `report.md`, asking you for the token use from `/usage` and how many times you stepped in
+   - commits the code and tests first, then the evidence on its own ([which commit SHA?](improving-your-pack.md#which-commit-sha))
+   - checks with `git ls-tree` that every required file is committed, and says what's missing (until block C, the screenshots and video)
+   - drafts the [Reflection issue](improving-your-pack.md#reflection-issues), and creates it when you say yes. Say no on practice runs.
 
-**Write in `NOTES.md`:** section 2B: what was missing, and what your pack's first run on your spec asked and guessed. And a change-log row for each change.
+   These four can share a run because each leaves its own trace. Give each its own change-log row.
+5. **Check the rules.** Make sure your edits kept the [Required rules](improving-your-pack.md#required-rules).
+6. **Tidy the skill.** Move the report and ledger formats into `report-template.md` and `ledger-template.md` in the skill's folder, then run once more to check nothing broke.
+
+**Write in `NOTES.md`:** section 2B: what was missing, and what your pack asked and guessed on your spec. And a change-log row for each change.
 
 **Done when:** one run of your tidied pack leaves run details, a typed criteria table, a ledger with times from during the run, and `verify.log`, with only `.verification/` changed after the implementation commit.
 
@@ -336,7 +337,7 @@ Next week someone else answers your pack's question, maybe a day later. Practise
 
 1. **Freeze a version** that meets blocks B, C and D's **Done when**, and don't change it this block.
 2. **Run it on your spec** in a new session, and answer its question on the issue. Note the time. The run takes two sessions, so when the pack asks for tokens, give it both sessions' **Session** figures from `/usage`, added together.
-3. **Check the folder is complete:** `git ls-tree -r --name-only HEAD .verification/issue-<s>/` lists everything in block B's list, with screenshots and a video at both sizes.
+3. **Check the folder is complete:** `git ls-tree -r --name-only HEAD .verification/issue-<s>/` lists everything in [What's new](#whats-new-in-verification-this-week), with screenshots and a video at both sizes.
 4. 📤 **Push it:** `git push -u origin issue-<s>`. Then move it out of the second run's way: `git switch main`, then `git branch -m issue-<s> issue-<s>-run-1`.
 5. **Run it again** with the same version. It stops at the same question; in a new session, it reads the answer already on the issue and carries on. Note its tokens, time and interventions. Don't push it: `git switch main`, then `git branch -D issue-<s>`.
 6. **Compare.** The gap between the runs is how big a week 3 change must be to mean anything. And what did the proof cost, compared with `own-pack-run-1`?

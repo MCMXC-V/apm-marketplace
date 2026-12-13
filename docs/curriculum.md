@@ -321,6 +321,8 @@ Week 1's videos run too fast to follow, and a video nobody can follow proves not
 
 ### D. Baseline and ship (1 hour 15 minutes)
 
+This block sets up week 3. Week 3 measures every change to your pack against this run, so it's one run of a version you don't touch. And on Monday your spec goes to someone who can only ask you on the issue, so fix it now, from what your own pack tripped over.
+
 1. **Freeze and run.** Freeze a version that meets blocks B and C's **Done when**, and run it on your spec in a new session. When it stops at its question, answer on the issue, and carry on in a new session. Note the time, the times you stepped in, and the tokens from `/usage` (**Session**) for both sessions, added together: the Reflection asks for them.
 2. **Say yes to its Reflection**, and check its `git ls-tree` check reports nothing missing. If it offers no Reflection or something is missing, the version doesn't meet block B yet: fix it, freeze again and rerun. Don't raise the Reflection by hand.
 3. 📤 **Push it:** `git push -u origin issue-<s>`, then `git switch main`.

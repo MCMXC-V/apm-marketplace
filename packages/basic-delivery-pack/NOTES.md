@@ -46,6 +46,7 @@ Tokens: · Time: · Times I stepped in:
 
 - What my week 1 run was missing, or had wrong, against the Required table:
 - What my pack asked and guessed on its first run of my spec:
+- What happened when it resumed in a new session, and anything it redid or lost:
 
 *(Add a change-log row in section D for each change.)*
 
@@ -55,25 +56,16 @@ Tokens: · Time: · Times I stepped in:
 - What I changed in the recorder:
 - One thing my feature's video showed that the tests didn't, or the other way round:
 
-## 2D. Waiting for an answer
-
-- What happened when it resumed in a new session, and anything it redid or lost:
-
-## 2E. Baseline runs
+## 2D. Baseline and ship
 
 Version:
 
-| Run | Tokens (`/usage`) | Time | Times I stepped in |
-| --- | --- | --- | --- |
-| 1 (pushed as `issue-<s>`) |  |  |  |
-| 2 |  |  |  |
+| Tokens (`/usage`, both sessions) | Time | Times I stepped in |
+| --- | --- | --- |
+|  |  |  |
 
-- How far apart were the two runs?
 - What did the proof cost, compared with `own-pack-run-1`?
-
-## 2F. My spec, fixed
-
-- What I changed in my spec after the runs, and why:
+- What I changed in my spec after the run, and why:
 
 ## 3. The bottle
 

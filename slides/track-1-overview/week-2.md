@@ -62,7 +62,7 @@ clicks: 2
 
 <!--
 ~2:00. Click twice: First Landing, then on to Proof Point. Week 1 got everyone ashore: your own pack asks, plans and delivers.
-What Friday's check found most often, without names: not everyone has pushed a NOTES.md yet, so push yours to your pack's folder on main if you haven't. And the numbers were missing or in different units: tokens, time and times you stepped in belong in every section that asks, because block E's runs are the baseline for week 3. The next slide asks what each block taught you; the one after says what the notes found.
+What Friday's check found most often, without names: not everyone has pushed a NOTES.md yet, so push yours to your pack's folder on main if you haven't. And the numbers were missing or in different units: tokens, time and times you stepped in belong in every section that asks, because block D's run is the baseline for week 3. The next slide asks what each block taught you; the one after says what the notes found.
 -->
 
 ---
@@ -90,7 +90,7 @@ What Friday's check found most often, without names: not everyone has pushed a N
 <!--
 ~3:00. One click per block. Read the left line, ask the question, and let it hang a few seconds. Take one or two answers, not all.
 On the closing line: week 1 had both halves, but weak. The criteria were written for you, and the agent wrote the code, the tests and the report, then marked its own work. This week you write the criteria, and every Met points to evidence a reader can open.
-If asked where each answer goes: A, decisions in a spec first (block A). B, every Met points to evidence (B and C). C, proof costs tokens too, so block E measures it. D, the same change loop, one change per run (B). E, block E runs the spec twice before trusting the numbers.
+If asked where each answer goes: A, decisions in a spec first (block A). B, every Met points to evidence (B and C). C, proof costs tokens too, so block D measures it. D, the same change loop, one change per run (B). E, the gap between your two week 1 runs is how big a week 3 change must be to mean anything (block D).
 On A, make it concrete: the decisions runs listed fall into where it goes, what it says, and what it tests. Use real answers from NOTES.md section A, without names, if you can.
 -->
 
@@ -118,8 +118,8 @@ On A, make it concrete: the decisions runs listed fall into where it goes, what 
 ~2:00. Patterns from the NOTES.md files pushed by Friday. No names, no one's numbers. One click per row.
 Unasked: runs chose how the postcard closes: no way, a Close button, or a toggle. Rule from the notes: for each new piece of UI, ask how it opens, how it closes, what pressing its button again does, and what survives a reload.
 Weak Met: a keyboard test can call .focus() and never press Tab; a "reload" test can re-render in jsdom and never reload a page.
-Unseen: the agent restated the goal in its thinking, which you can't see. It writes visible text when it ends its turn; block D's "waiting" row is the same idea.
-Noise: nothing changed between those runs, so a small difference between two versions may be chance. Tokens were counted as dollars, totals or output only, so record them the same way every time: block E is the week 3 baseline.
+Unseen: the agent restated the goal in its thinking, which you can't see. It writes visible text when it ends its turn; block B's "waiting" row is the same idea.
+Noise: nothing changed between those runs, so a small difference between two versions may be chance. Tokens were counted as dollars, totals or output only, so record them the same way every time: block D's run is the week 3 baseline.
 -->
 
 ---
@@ -379,7 +379,7 @@ A filter for destinations by type. A confirmation before **Reset trip**. Anythin
 
 <!--
 ~1:00. These come from real misses in real delivery work: each one is something a spec left out, and an agent then guessed. The starter issue answers each one for the postcard: criteria 1 and 2 cover the edges (an empty trip, one stop), criterion 5 the reload, criterion 4 what you see when copying fails. Ask the room which one their idea would miss.
-Once it's posted, the issue is the spec: the grill's changes and block F's fixes are all edits to the issue.
+Once it's posted, the issue is the spec: the grill's changes and block D's fixes are all edits to the issue.
 Write it in GitHub's New issue form (--web opens it), not in a file: an untracked file in the island-hopper folder would stop the pack's clean-tree check.
 -->
 
@@ -424,7 +424,7 @@ Your answers only, on your yes. Then it labels it <code>grilled</code> and comme
 <!--
 ~2:00. A second skill in the same pack: a different job, for the author, before anyone builds.
 It writes only what you said: read the updated spec before you say yes, and fix the skill if it put words in your mouth. The grilled label and comment let a reviewer check its changes against the edit history.
-It leaves the one [NEEDS CLARIFICATION] open on purpose: that's the question your pack stops at in block D, and next week's participant asks.
+It leaves the one [NEEDS CLARIFICATION] open on purpose: that's the question your pack stops at from block B on, and next week's participant asks.
 Likeliest snag: "unknown command". Reinstall the pack after adding the skill. If it suggests how to build the feature, it's doing the pack's job: fix the skill.
 -->
 
@@ -587,7 +587,7 @@ The issue it raises:
 <div class="note" v-click>The agent's closing summary is a claim. Build the Reflection from what the run left on the branch.</div>
 
 <!--
-~2:00. Left: what the Reflection says. Block B teaches the pack to draft it, block F checks it's raised. The pack drafts, you approve, it posts; say no on practice runs.
+~2:00. Left: what the Reflection says. Block B teaches the pack to draft it; you say yes on your baseline run in block D. The pack drafts, you approve, it posts; say no on practice runs.
 Right: this week the facts come from the run's files, mainly the live ledger, so it reads what happened, not what the agent remembers. Tokens and interventions come from you.
 Don't explain hooks yet. If asked: commands Claude Code runs at fixed moments; week 3 starts with them.
 Ask: why not let the agent write it from memory? Its closing summary is a claim.
@@ -655,26 +655,22 @@ Rubric changes this week: the rules are graded on the delivery skill and the ski
 
 ---
 
-# Your week: about eight hours of work
+# Your week: about seven and a half hours of work
 
 <div class="agenda week-blocks">
 
 <div v-click><span class="t">1½ h</span><div><strong>A · Write your spec</strong> Post it, then grill it with your own <code>/grill-spec</code> skill</div><span class="push-tag">📤 spec issue</span></div>
 
-<div v-click><span class="t">2¼ h</span><div><strong>B · Close the gap</strong> A live ledger, then the end of the run in one go, then tidy</div><span class="push-tag">📤 apm-marketplace <code>main</code></span></div>
+<div v-click><span class="t">3 h</span><div><strong>B · Close the gap</strong> A live ledger, the end of the run, waiting for an answer, then tidy</div><span class="push-tag">📤 apm-marketplace <code>main</code></span></div>
 
 <div v-click><span class="t">1¾ h</span><div><strong>C · Show it working</strong> Fix the evidence videos, then record your feature</div><span class="push-tag">📤 island-hopper <code>main</code></span></div>
 
-<div v-click><span class="t">45 min</span><div><strong>D · Wait for an answer</strong> Stop at a question, carry on in a new session</div></div>
-
-<div v-click><span class="t">1 h</span><div><strong>E · Baseline runs</strong> Your spec twice, for your week 3 numbers</div><span class="push-tag">📤 <code>issue-&lt;s&gt;</code></span></div>
-
-<div v-click><span class="t">45 min</span><div><strong>F · Ship</strong> Fix your spec, then Reflection, pull request, baseline grade</div><span class="push-tag">📤 PR · issues</span></div>
+<div v-click><span class="t">1¼ h</span><div><strong>D · Baseline and ship</strong> One frozen run for your week 3 numbers, then fix your spec, Reflection, pull request, baseline grade</div><span class="push-tag">📤 <code>issue-&lt;s&gt;</code> · PR · issues</span></div>
 
 </div>
 
 <!--
-~1:30. The curriculum's week 2, in order: about eight hours of work, plus today. Copy the week 2 sections of the basic pack's NOTES.md into yours first: your copy only has week 1's.
+~1:30. The curriculum's week 2, in order: about seven and a half hours of work, plus today. Copy the week 2 sections of the basic pack's NOTES.md into yours first: your copy only has week 1's.
 -->
 
 ---
@@ -721,13 +717,13 @@ Your spec fixed and ready to swap. The check, then your baseline grade.
 
 | What | Where | Block |
 | --- | --- | --- |
-| Your spec, `Spec: <feature>`, grilled (its label and comment) and fixed from what your runs showed | An issue in your own fork | A, F |
+| Your spec, `Spec: <feature>`, grilled (its label and comment) and fixed from what your runs showed | An issue in your own fork | A, D |
 | Your fix to the evidence recorder | island-hopper `main` | C |
-| `issue-<s>`: your first baseline run of your spec, with every item in `.verification/issue-<s>/` | island-hopper | E |
-| Your pack at `0.2.x`, with `/grill-spec` and `NOTES.md`, and its pull request open | apm-marketplace `main` | A–F |
-| Your Reflection issue | apm-marketplace | F |
+| `issue-<s>`: your baseline run of your spec, with every item in `.verification/issue-<s>/` | island-hopper | D |
+| Your pack at `0.2.x`, with `/grill-spec` and `NOTES.md`, and its pull request open | apm-marketplace `main` | A–D |
+| Your Reflection issue | apm-marketplace | D |
 
-<div class="note">By <strong>4pm Friday</strong>: the check reads only what's pushed or posted. Push only the first baseline run as <code>issue-&lt;s&gt;</code>: the second stays local.</div>
+<div class="note">By <strong>4pm Friday</strong>: the check reads only what's pushed or posted.</div>
 
 <!--
 ~1:00. The curriculum has the same table with what the check looks for on each.
@@ -754,7 +750,7 @@ Your spec fixed and ready to swap. The check, then your baseline grade.
 <div class="item">☐ <code>/grill-spec</code> in your pack, listed in <code>includes:</code></div>
 <div class="item">☐ Your pack stops for an answer and carries on in a new session</div>
 <div class="item">☐ Reflection raised, pull request open, grade asked for</div>
-<div class="item">☐ <code>NOTES.md</code> has two runs' tokens, time and interventions: your week 3 baseline</div>
+<div class="item">☐ <code>NOTES.md</code> has your baseline run's tokens, time and interventions: your week 3 baseline</div>
 <div class="where mt-4"><span class="where-n">⏳</span> Next week</div>
 <div class="item">The bottle swap, Python checks, efficiency and evals</div>
 </div>

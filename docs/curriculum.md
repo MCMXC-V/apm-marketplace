@@ -231,7 +231,7 @@ About eight hours of work, plus Monday's session:
 
 #### What's new in `.verification/` this week
 
-Week 1 asked for `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week the whole folder is checked on Friday and graded:
+Week 1 checked `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week the whole folder is checked on Friday and graded, including the runtime evidence `AGENTS.md` describes, which your pack now asks for:
 
 ```text
 .verification/issue-<s>/
@@ -239,8 +239,8 @@ Week 1 asked for `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week 
   report.md           As in week 1, now with run details at the top
   ledger.md           Now written as it goes: a row as each stage ends, with the time (block B)
   verify.log          As in week 1
-  screenshots/        Now required: one per visible criterion, at desktop size and 320 px wide (block C)
-  video/              Now required: a walkthrough a person can follow, at both sizes (block C)
+  screenshots/        As AGENTS.md describes, now checked: one per visible criterion, at desktop size and 320 px wide (block C)
+  video/              As AGENTS.md describes, now checked, and paced so a person can follow it (block C)
 ```
 
 Every pack leaves this, on any project; only how to make runtime evidence comes from the project's `AGENTS.md`. Don't commit the agent session (`/export`): your fork is public, and it can hold secrets. A factual voiceover, criterion by criterion, earns 🎙️ Narrated.
@@ -309,7 +309,7 @@ Week 1's videos run too fast to follow, and a video nobody can follow proves not
 2. **Record the example and watch it:** on `main`, `npm run evidence -- tests/evidence/example.spec.ts`, then open `test-results/evidence-example/video/`. Can you see the captions and highlights the screenshots show?
 3. **Fix the recorder** in `playwright.evidence.config.ts` and `tests/evidence/fixtures.ts`, not the walkthroughs: pace each click and key press, hold each caption long enough to read, hold each screenshot moment, and raise the timeout. Record the example again and watch it, then check `npm run verify` still passes.
 4. 📤 **Commit the fix to your fork's `main`** (`git commit -m "Pace the evidence videos"`, then `git push`), so every run starts from it.
-5. **Teach your pack to record runtime evidence.** After `verify` passes, it writes a walkthrough, `tests/evidence/issue-<s>.spec.ts`, with one moment for each criterion a person can see: `caption()` names the criterion, `highlight()` outlines what proves it, and `shot()` saves a screenshot. It runs `npm run evidence -- tests/evidence/issue-<s>.spec.ts`, and cites the screenshots and video as `runtime` evidence. The walkthrough is code, so it goes in the implementation commit. island-hopper's `AGENTS.md` says "with the evidence", so tell your pack, or it will break the commit order.
+5. **Teach your pack to record runtime evidence.** After `verify` passes, it writes a walkthrough, `tests/evidence/issue-<s>.spec.ts`, with one moment for each criterion a person can see: `caption()` names the criterion, `highlight()` outlines what proves it, and `shot()` saves a screenshot. It runs `npm run evidence -- tests/evidence/issue-<s>.spec.ts`, and cites the screenshots and video as `runtime` evidence. Write it in your skill without island-hopper's commands: "for each criterion a person can see, record runtime evidence the way `AGENTS.md` describes, and cite it as `runtime`." The agent reads the commands from `AGENTS.md`. The walkthrough is code, so it goes in the implementation commit. island-hopper's `AGENTS.md` says "with the evidence", so tell your pack, or it will break the commit order.
 6. **Watch your own video.** Does each frame show what its caption claims?
 7. **Keep the tests.** A video shows it worked once; a test shows it keeps working. A row with only runtime evidence says why no test can do the job.
 

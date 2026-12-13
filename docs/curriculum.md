@@ -210,7 +210,7 @@ Token use and time vary between runs too: note both runs' numbers, so you know h
 
 ## Week 2: Spec to proof
 
-**Goal:** say exactly what done means, then prove you got there. Week 1 showed that an agent decides things nobody asked for, and that a `Met` is a claim, not proof. So you write your own spec, your pack delivers it all week, and every `Met` points to evidence on the branch. Next week, your spec goes to someone else. Before block A, reread your week 1 `NOTES.md` and pick the one change you'd keep if you could keep only one.
+**Goal:** say exactly what done means, then prove you got there. Week 1 showed that an agent decides things nobody asked for, and that a `Met` is a claim, not proof. So you write your own spec, your pack delivers it all week, and every `Met` points to evidence on the branch. Next week, your spec goes to someone else.
 
 About seven and a half hours of work, plus Monday's session:
 
@@ -220,6 +220,8 @@ About seven and a half hours of work, plus Monday's session:
 | B. Close the gap | 3 hours | Add the evidence your pack doesn't leave yet, teach it to wait for an answer, then tidy the skill |
 | C. Show it working | 1 hour 45 minutes | Make island-hopper's evidence videos followable, then record your feature |
 | D. Baseline and ship | 1 hour 15 minutes | Deliver your spec with a frozen version, fix the spec, then your first Reflection, your pack's pull request and a baseline grade |
+
+**Your pack:** carry on from week 1, on your apm-marketplace fork's `main`.
 
 **Notes:** copy the week 2 sections from the [basic pack's `NOTES.md`](../packages/basic-delivery-pack/NOTES.md) into yours. Keep adding change-log rows in week 1's section D: one per change, and a new patch version for each run, from `0.2.0`.
 

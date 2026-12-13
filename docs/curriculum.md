@@ -241,7 +241,7 @@ Week 1 checked `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week Fr
   video/              As AGENTS.md describes, now checked, and paced so a person can follow it (block C)
 ```
 
-Every pack leaves this, on any project; only how to make runtime evidence comes from `AGENTS.md`. Don't commit the agent session (`/export`): your fork is public, and it can hold secrets. A factual voiceover, criterion by criterion, earns 🎙️ Narrated.
+Every pack leaves this, on any project; only how to make runtime evidence comes from `AGENTS.md`. Don't commit the agent session (`/export`): your fork is public, and it can hold secrets.
 
 #### What you push this week
 
@@ -314,6 +314,8 @@ Week 1's videos run too fast to follow, and a video nobody can follow proves not
 5. **Teach your pack to record runtime evidence**, in words that fit any project: "for each criterion a person can see, record runtime evidence the way `AGENTS.md` describes, and cite it as `runtime`." On island-hopper, after `verify` passes, the agent writes `tests/evidence/issue-<s>.spec.ts` with one moment per visible criterion (`caption()` names it, `highlight()` outlines the proof, `shot()` saves a screenshot), and runs `npm run evidence -- tests/evidence/issue-<s>.spec.ts`. The walkthrough is code, so it goes in the implementation commit: `AGENTS.md` says "with the evidence", so tell your pack, or it will break the commit order.
 6. **Watch your own video.** Does each frame show what its caption claims?
 7. **Keep the tests.** A video shows it worked once; a test shows it keeps working. A row with only runtime evidence says why no test can do the job.
+
+🎙️ **Stretch: add a voiceover.** Optional, for extra points. Have your pack turn each caption into speech with a text-to-speech tool and add it to the video with `ffmpeg`, or record it yourself. It goes criterion by criterion, in step with what's on screen, and never says more than the video shows: narration ahead of the frame is a false `Met`. It earns the [🎙️ Narrated](improving-your-pack.md#stretch-goals) badge.
 
 **Write in `NOTES.md`:** section 2C: how long the example video was before and after your fix, and one thing your feature's video showed that the tests didn't, or the other way round.
 

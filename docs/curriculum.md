@@ -210,15 +210,13 @@ Token use and time vary between runs too: note both runs' numbers, so you know h
 
 ## Week 2: Spec to proof
 
-**Goal:** say exactly what done means, then prove you got there. You write your own spec, your pack delivers it all week, and every `Met` points to evidence on the branch. Next week, your spec goes to someone else to deliver.
-
-Week 1 showed that an agent decides things nobody asked for, and that a `Met` is a claim, not proof. So this week the decisions go in a spec first, and every `Met` points to evidence anyone can check. Before block A, reread your week 1 `NOTES.md` and pick the one change you'd keep if you could keep only one.
+**Goal:** say exactly what done means, then prove you got there. Week 1 showed that an agent decides things nobody asked for, and that a `Met` is a claim, not proof. So you write your own spec, your pack delivers it all week, and every `Met` points to evidence on the branch. Next week, your spec goes to someone else. Before block A, reread your week 1 `NOTES.md` and pick the one change you'd keep if you could keep only one.
 
 About eight hours of work, plus Monday's session:
 
 | Block | Time | What you do |
 | --- | --- | --- |
-| A. Write your spec | 1 hour 30 minutes | Post a spec as an issue, and write a `/grill-spec` skill that questions you about it and updates it. It's the issue your pack delivers all week |
+| A. Write your spec | 1 hour 30 minutes | Post a spec as an issue, and write a `/grill-spec` skill that questions you about it and updates it |
 | B. Close the gap | 2 hours 15 minutes | Add the evidence your pack doesn't leave yet, in two runs, then tidy the skill |
 | C. Show it working | 1 hour 45 minutes | Make island-hopper's evidence videos followable, then record your feature |
 | D. Wait for an answer | 45 minutes | Teach your pack to stop at a question and carry on in a new session |
@@ -227,11 +225,11 @@ About eight hours of work, plus Monday's session:
 
 **Notes:** copy the week 2 sections from the [basic pack's `NOTES.md`](../packages/basic-delivery-pack/NOTES.md) into yours. Keep adding change-log rows in week 1's section D: one per change, and a new patch version for each run, from `0.2.0`.
 
-**Your spec's issue number is `<s>`.** Your pack delivers it on the branch `issue-<s>`. Clear the last run's branch before each run in block B's loop, as in week 1.
+**Your spec's issue number is `<s>`.** Your pack delivers it on the branch `issue-<s>`. Clear the last run's branch before each run in block B, as in week 1.
 
 #### What's new in `.verification/` this week
 
-Week 1 checked `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week the whole folder is checked on Friday and graded, including the runtime evidence `AGENTS.md` describes, which your pack now asks for:
+Week 1 checked `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week Friday checks and grades the whole folder, including the runtime evidence `AGENTS.md` describes, which your pack now asks for:
 
 ```text
 .verification/issue-<s>/
@@ -243,58 +241,55 @@ Week 1 checked `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week th
   video/              As AGENTS.md describes, now checked, and paced so a person can follow it (block C)
 ```
 
-Every pack leaves this, on any project; only how to make runtime evidence comes from the project's `AGENTS.md`. Don't commit the agent session (`/export`): your fork is public, and it can hold secrets. A factual voiceover, criterion by criterion, earns 🎙️ Narrated.
+Every pack leaves this, on any project; only how to make runtime evidence comes from `AGENTS.md`. Don't commit the agent session (`/export`): your fork is public, and it can hold secrets. A factual voiceover, criterion by criterion, earns 🎙️ Narrated.
 
 #### What you push this week
 
 By 4pm Friday, the automated check reads these, and nothing else.
 
-| What | Where | Block | What's on it | What the check looks for |
-| --- | --- | --- | --- | --- |
-| Your spec | An issue in your island-hopper fork, titled `Spec: <feature>` | A, F | Your spec, fixed from what your runs showed | The starter issue's parts, *Given / When / Then* criteria, one `[NEEDS CLARIFICATION]`, and the `grilled` label and the grill's comment |
-| `main` | island-hopper | C | Your fix to the evidence recorder | Paced actions, and pauses in `caption()` and `shot()`, with `verify` still passing |
-| `issue-<s>` | island-hopper | E | Your pack's first baseline run | Everything in the `.verification/issue-<s>/` list above, and only `.verification/` changed after the implementation commit |
-| `main` | apm-marketplace | A to F | Your pack at `0.2.x`, with `/grill-spec` and `NOTES.md` | `/grill-spec` in `includes:`, the week 2 sections of `NOTES.md` filled in, and your pack's pull request open |
-| Reflection issue | apm-marketplace | F | Your Reflection on the `issue-<s>` run | The title format in [Reflection issues](improving-your-pack.md#reflection-issues) |
+| What | Where | Block | What the check looks for |
+| --- | --- | --- | --- |
+| Your spec, `Spec: <feature>` | An issue in your island-hopper fork | A, F | The starter issue's parts, *Given / When / Then* criteria, one `[NEEDS CLARIFICATION]`, the `grilled` label and the grill's comment |
+| Your fix to the evidence recorder | island-hopper `main` | C | Paced actions, and pauses in `caption()` and `shot()`, with `verify` still passing |
+| Your first baseline run | island-hopper `issue-<s>` | E | Everything in the list above, and only `.verification/` changed after the implementation commit |
+| Your pack at `0.2.x` | apm-marketplace `main` | A to F | `/grill-spec` in `includes:`, the week 2 sections of `NOTES.md` filled in, and your pack's pull request open |
+| Your Reflection on the `issue-<s>` run | An issue in apm-marketplace | F | The title format in [Reflection issues](improving-your-pack.md#reflection-issues) |
 
 ### A. Write your spec (1 hour 30 minutes)
 
-1. **Read your starter issue as a template.** Find its parts: *Why*, the user story, the example, the functional requirements, the *Given / When / Then* criteria, the edge cases, `[NEEDS CLARIFICATION]` and *Out of scope*. It says what and why, never how: that's [spec-driven development](https://github.com/github/spec-kit/blob/main/spec-driven.md). Don't install Spec Kit: its commands would do your pack's job.
-2. **Pick a feature** for island-hopper that doesn't need the postcard (it isn't on `main`). For example, a filter for destinations by type, or a confirmation before **Reset trip**.
-3. **Write it in the starter issue's shape**, with one `[NEEDS CLARIFICATION]`: a real question you'd want the person delivering it to ask. You don't name an evidence type: your pack picks it from [the default rule](improving-your-pack.md#the-three-evidence-types). Add a **proof note** only where a check could pass while the feature is broken, saying what the proof must show. For example: "Proof must show the reload itself, in a real browser: a test of the save function alone can pass while the page never reads the trip back." That's the course's addition to Spec Kit.
-4. 📤 **Post it** as a new issue in your fork, titled `Spec: <feature>`. Write it straight into GitHub's **New issue** form, or open the form with `gh issue create --title "Spec: <feature>" --web`, so there's no spec file in your island-hopper folder. Its number is `<s>`. From now on the issue is the spec: every change to it is an edit to the issue.
-5. **Write `/grill-spec`**, a second skill in `.apm/skills/grill-spec/SKILL.md`, listed in `includes:`. Given the spec's issue number, it:
-   - reads the issue with `gh issue view <s>`
-   - asks **one question at a time**
-   - checks the spec against `AGENTS.md` and the code it touches: names that don't exist, behaviour the app already has or contradicts, forgotten states, evidence the project can't produce. It never plans the build
-   - asks about what specs miss: empty, one and all items, after a reset or reload, failures, and criteria nobody could prove or that read two ways
-   - asks of each criterion: could a check pass while this is broken? If so, it suggests a proof note. It also challenges a `[NEEDS CLARIFICATION]` the spec already answers
-   - leaves **one** `[NEEDS CLARIFICATION]` open: it doesn't answer it or ask you to, and checks it's a real question for the person delivering
-   - when the questions run out, shows you the updated spec and what changed, and edits the issue with `gh issue edit <s> --body-file -` only when you say yes. It writes your answers, never its own ideas
-   - then marks the issue as grilled, for Friday's review: it adds the `grilled` label (`gh label create grilled --force` first, so the label exists) and a comment saying what it updated from the original spec: each change, in the part of the spec it changed, and the question that led to it, then the questions that changed nothing. GitHub keeps the original in the issue's edit history
-6. **Grill your spec.** Install your pack again ([README, step 3](../README.md#step-3-install-it-while-you-work-on-it)) and run `/grill-spec <s>`. Answer each question: an answer you're sure of goes in the spec, one you can't answer yet becomes your `[NEEDS CLARIFICATION]`, and anything else goes under **Out of scope**. Read the updated spec before you say yes: it's your spec, in your words. If the skill missed a gap, wrote something you didn't say, or suggested how to build it, fix the skill and rerun.
+1. **Read your starter issue as a template:** *Why*, the user story, the example, the functional requirements, the *Given / When / Then* criteria, the edge cases, `[NEEDS CLARIFICATION]` and *Out of scope*. It says what and why, never how: that's [spec-driven development](https://github.com/github/spec-kit/blob/main/spec-driven.md). Don't install Spec Kit: its commands would do your pack's job.
+2. **Pick a feature** for island-hopper that doesn't need the postcard (it isn't on `main`), such as a filter for destinations by type, or a confirmation before **Reset trip**.
+3. **Write it in the starter issue's shape**, with one `[NEEDS CLARIFICATION]`: a real question for the person delivering it. Don't name evidence types: your pack picks them by [the default rule](improving-your-pack.md#the-three-evidence-types). Add a **proof note** only where a check could pass while the feature is broken, saying what the proof must show. For example: "Proof must show the reload itself, in a real browser: a test of the save function alone can pass while the page never reads the trip back." That's the course's addition to Spec Kit.
+4. 📤 **Post it** as a new issue in your fork, titled `Spec: <feature>`, straight into GitHub's **New issue** form (`gh issue create --title "Spec: <feature>" --web`), so there's no spec file in island-hopper. Its number is `<s>`. From now on the issue is the spec, and every change is an edit to it.
+5. **Write `/grill-spec`**, a second skill in `.apm/skills/grill-spec/SKILL.md`, listed in `includes:`. Given the issue number, it reads the issue (`gh issue view <s>`) and asks **one question at a time**:
+   - against `AGENTS.md` and the code: names that don't exist, behaviour the app already has or contradicts, forgotten states, evidence the project can't produce. It never plans the build
+   - about what specs miss: empty, one and all items, after a reset or reload, failures, criteria that read two ways, and any criterion a check could pass while it's broken, which needs a proof note
+   - about a `[NEEDS CLARIFICATION]` the spec already answers. It leaves **one** open, unanswered, and checks it's a real question for the person delivering
+
+   When the questions run out, it shows you the updated spec and what changed, and edits the issue (`gh issue edit <s> --body-file -`) only when you say yes, with your answers, never its own ideas. Then it adds the `grilled` label (`gh label create grilled --force` first) and a comment for Friday's review: each change, in the part it changed, with the question that led to it, then the questions that changed nothing. GitHub keeps the original in the edit history.
+6. **Grill your spec.** Install your pack again ([README, step 3](../README.md#step-3-install-it-while-you-work-on-it)) and run `/grill-spec <s>`. An answer you're sure of goes in the spec, one you can't answer yet becomes your `[NEEDS CLARIFICATION]`, and anything else goes under **Out of scope**. Read the updated spec before you say yes: it's yours, in your words. If the skill missed a gap, wrote something you didn't say, or suggested how to build it, fix the skill and rerun.
 
 Next week another participant delivers it, and can only ask you on the issue.
 
 **Write in `NOTES.md`:** section 2A: your spec's link, the grill's best question and what it changed, and the criterion that was hardest to make provable, and how you rewrote it.
 
-**Done when:** your pack has `/grill-spec`, listed in `includes:`, asking one question at a time and editing the issue only when you say yes. And your spec, grilled and updated, is an issue in your fork, with one `[NEEDS CLARIFICATION]`, and a proof note on any criterion a check could pass while broken. The issue has the `grilled` label and the grill's comment.
+**Done when:** your spec is an issue in your fork, labelled `grilled` with the grill's comment, one `[NEEDS CLARIFICATION]` and any proof notes it needs. And `/grill-spec` is in `includes:`, asks one question at a time, and edits the issue only on your yes.
 
 ### B. Close the gap (2 hours 15 minutes)
 
 Edit your pack in your **apm-marketplace fork**, and run it on your spec in island-hopper, with week 1's change loop.
 
-1. **Find the gap.** Open `.verification/issue-1/` on your week 1 `own-pack-run-1` branch. List what's missing or wrong, compared with the [Required section](improving-your-pack.md#required-the-evidence-every-pack-must-leave) and section A of the [rubric](../.claude/skills/grade-pack/rubric.md).
-2. **Run your pack on your spec, as it is.** Note what it asks and what it guesses. Gaps in your spec go on your list for block F.
+1. **Find the gap.** List what's missing or wrong in `.verification/issue-1/` on your week 1 `own-pack-run-1` branch, against the [Required section](improving-your-pack.md#required-the-evidence-every-pack-must-leave) and section A of the [rubric](../.claude/skills/grade-pack/rubric.md).
+2. **Run your pack on your spec, as it is.** Note what it asks and guesses. Gaps in your spec go on your list for block F.
 3. **Run 1: a live ledger.** The pack adds a row to `ledger.md` as each stage ends: the time (UTC), the step, what it did, and the result. It never deletes a row. A ledger written at the end scores half.
 4. **Run 2: the end of the run.** After `verify` passes, the pack:
-   - puts the [run details](improving-your-pack.md#required-the-evidence-every-pack-must-leave) at the top of `report.md`, all facts it can look up: tokens and times you stepped in go in `NOTES.md` and the Reflection, not the report
+   - puts the [run details](improving-your-pack.md#required-the-evidence-every-pack-must-leave) at the top of `report.md`: facts it can look up, not tokens or times you stepped in
    - commits the code and tests first, then the evidence on its own ([which commit SHA?](improving-your-pack.md#which-commit-sha))
    - checks with `git ls-tree` that every required file is committed, and says what's missing (until block C, the screenshots and video)
    - drafts the [Reflection issue](improving-your-pack.md#reflection-issues), and creates it when you say yes. Say no on practice runs.
 
-   These four can share a run because each leaves its own trace. Give each its own change-log row.
-5. **Check the rules.** Make sure your edits kept the [Required rules](improving-your-pack.md#required-rules).
+   Each leaves its own trace, so they can share a run. Give each its own change-log row.
+5. **Check** your edits kept the [Required rules](improving-your-pack.md#required-rules).
 6. **Tidy the skill.** Move the report and ledger formats into `report-template.md` and `ledger-template.md` in the skill's folder, then run once more to check nothing broke.
 
 **Write in `NOTES.md`:** section 2B: what was missing, and what your pack asked and guessed on your spec. And a change-log row for each change.
@@ -307,15 +302,15 @@ Week 1's videos run too fast to follow, and a video nobody can follow proves not
 
 1. **Read** the *Runtime observation* row in island-hopper's `AGENTS.md`, and the example walkthrough, `tests/evidence/example.spec.ts`.
 2. **Record the example and watch it:** on `main`, `npm run evidence -- tests/evidence/example.spec.ts`, then open `test-results/evidence-example/video/`. Can you see the captions and highlights the screenshots show?
-3. **Fix the recorder** in `playwright.evidence.config.ts` and `tests/evidence/fixtures.ts`, not the walkthroughs: pace each click and key press, hold each caption long enough to read, hold each screenshot moment, and raise the timeout. Record the example again and watch it, then check `npm run verify` still passes.
+3. **Fix the recorder** in `playwright.evidence.config.ts` and `tests/evidence/fixtures.ts`, not the walkthroughs: pace each click and key press, hold each caption long enough to read, hold each screenshot moment, and raise the timeout. Record and watch again, and check `npm run verify` still passes.
 4. 📤 **Commit the fix to your fork's `main`** (`git commit -m "Pace the evidence videos"`, then `git push`), so every run starts from it.
-5. **Teach your pack to record runtime evidence.** After `verify` passes, it writes a walkthrough, `tests/evidence/issue-<s>.spec.ts`, with one moment for each criterion a person can see: `caption()` names the criterion, `highlight()` outlines what proves it, and `shot()` saves a screenshot. It runs `npm run evidence -- tests/evidence/issue-<s>.spec.ts`, and cites the screenshots and video as `runtime` evidence. Write it in your skill without island-hopper's commands: "for each criterion a person can see, record runtime evidence the way `AGENTS.md` describes, and cite it as `runtime`." The agent reads the commands from `AGENTS.md`. The walkthrough is code, so it goes in the implementation commit. island-hopper's `AGENTS.md` says "with the evidence", so tell your pack, or it will break the commit order.
+5. **Teach your pack to record runtime evidence**, in words that fit any project: "for each criterion a person can see, record runtime evidence the way `AGENTS.md` describes, and cite it as `runtime`." On island-hopper, after `verify` passes, the agent writes `tests/evidence/issue-<s>.spec.ts` with one moment per visible criterion (`caption()` names it, `highlight()` outlines the proof, `shot()` saves a screenshot), and runs `npm run evidence -- tests/evidence/issue-<s>.spec.ts`. The walkthrough is code, so it goes in the implementation commit: `AGENTS.md` says "with the evidence", so tell your pack, or it will break the commit order.
 6. **Watch your own video.** Does each frame show what its caption claims?
 7. **Keep the tests.** A video shows it worked once; a test shows it keeps working. A row with only runtime evidence says why no test can do the job.
 
 **Write in `NOTES.md`:** section 2C: how long the example video was before and after your fix, and one thing your feature's video showed that the tests didn't, or the other way round.
 
-**Done when:** your fork's `main` records videos a person can follow, with `verify` still passing, and a run of your pack leaves screenshots at desktop size and 320 px wide and a video, cited in the criteria table, which you've watched.
+**Done when:** your fork's `main` records videos a person can follow, with `verify` passing, and a run of your pack leaves screenshots at both sizes and a video, cited in the criteria table, which you've watched.
 
 ### D. Wait for an answer (45 minutes)
 
@@ -323,27 +318,27 @@ Next week someone else answers your pack's question, maybe a day later. Practise
 
 1. **Teach your pack three things:**
    - **Stop.** At a question it can't go on without, it adds a ledger row, *waiting for an answer to <the question>*, and ends the run. It posts nothing on GitHub: you copy its question into a comment on the issue.
-   - **Assume.** When you tell it to go on without an answer, it goes ahead on an assumption, and every `Met` that depends on it says `assumption-bound: <the assumption>` in its **Evidence**.
+   - **Assume.** When you tell it to go on without an answer, every `Met` that depends on its assumption says `assumption-bound: <the assumption>` in its **Evidence**.
    - **Resume.** When the issue's branch already has a ledger, it switches to that branch, reads the ledger and the plan, reads the answer with `gh issue view <s> --comments`, records who answered and where, and carries on from the last finished step. Week 1's "delete the branch before a run" doesn't apply to a run that's waiting.
-2. **Test it.** Run `/deliver-item <s>` until it stops at your `[NEEDS CLARIFICATION]`. Post its question on the issue, close the session, and answer it there. Then run `/deliver-item <s>` in a new session. It should carry on, not start over, and the report should say who answered.
+2. **Test it.** Run `/deliver-item <s>` until it stops at your `[NEEDS CLARIFICATION]`. Post its question on the issue, close the session, and answer it there. Run `/deliver-item <s>` in a new session: it should carry on, not start over, and the report should say who answered.
 3. **Test the other way out.** Run it again, and tell it to go on without an answer. The rows that rest on its assumption should say `assumption-bound`.
 
 **Write in `NOTES.md`:** section 2D: what happened when it resumed, and anything it redid or lost.
 
-**Done when:** a run that stopped for an answer carried on in a new session, and its report says who answered and where. And a run that went on without an answer marks its `assumption-bound` rows.
+**Done when:** a stopped run carried on in a new session and its report says who answered and where, and a run that went on without an answer marks its `assumption-bound` rows.
 
 ### E. Baseline runs (1 hour)
 
 1. **Freeze a version** that meets blocks B, C and D's **Done when**, and don't change it this block.
-2. **Run it on your spec** in a new session, and answer its question on the issue. Note the time. The run takes two sessions, so when the pack asks for tokens, give it both sessions' **Session** figures from `/usage`, added together.
+2. **Run it on your spec** in a new session, and answer its question on the issue. Note the time, and the tokens from `/usage` (**Session**) for both sessions, added together: the Reflection asks for them.
 3. **Check the folder is complete:** `git ls-tree -r --name-only HEAD .verification/issue-<s>/` lists everything in [What's new](#whats-new-in-verification-this-week), with screenshots and a video at both sizes.
-4. 📤 **Push it:** `git push -u origin issue-<s>`. Then move it out of the second run's way: `git switch main`, then `git branch -m issue-<s> issue-<s>-run-1`.
-5. **Run it again** with the same version. It stops at the same question; in a new session, it reads the answer already on the issue and carries on. Note its tokens, time and interventions. Don't push it: `git switch main`, then `git branch -D issue-<s>`.
+4. 📤 **Push it:** `git push -u origin issue-<s>`. Then move it aside: `git switch main`, then `git branch -m issue-<s> issue-<s>-run-1`.
+5. **Run it again** with the same version. It stops at the same question, then in a new session reads the answer already on the issue and carries on. Note its tokens, time and interventions. Don't push it: `git switch main`, then `git branch -D issue-<s>`.
 6. **Compare.** The gap between the runs is how big a week 3 change must be to mean anything. And what did the proof cost, compared with `own-pack-run-1`?
 
-**Write in `NOTES.md`:** section 2E: both runs' numbers, and what the proof cost.
+**Write in `NOTES.md`:** section 2E: both runs' tokens, time and interventions, and what the proof cost. They're your baseline for week 3.
 
-**Done when:** `issue-<s>` is pushed with everything in the Required list, and both runs' numbers are in your notes: your baseline for week 3.
+**Done when:** `issue-<s>` is pushed with everything in the Required list, and both runs' numbers are in your notes.
 
 ### F. Ship (45 minutes)
 
@@ -364,10 +359,8 @@ Next week someone else answers your pack's question, maybe a day later. Practise
 
 ### Checkpoint
 
-- 📤 Everything in [What you push this week](#what-you-push-this-week-1) is pushed or posted.
-- Each block's **Done when** is met.
+- 📤 Everything in [What you push this week](#what-you-push-this-week-1) is pushed or posted, and each block's **Done when** is met.
 - On `issue-<s>`, there's no `Met` without evidence.
-- `NOTES.md` has your week 2 sections, the change log's new rows, and both baseline runs' tokens, time and interventions.
 
 ## Week 3: Guards and efficiency
 

@@ -73,7 +73,7 @@ You'll build a small eval set in week 3, by hand: two or three practice issues a
 
 <div class="label">The skill</div>
 
-`/grill-spec`, which you write this week: it reads a spec and questions you about it, before you post it.
+`/grill-spec`, which you write in week 2: it reads your spec's issue, questions you about it, and updates the issue with your answers.
 
 <div class="label">The tasks</div>
 

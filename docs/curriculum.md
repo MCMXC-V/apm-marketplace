@@ -218,7 +218,7 @@ About eight hours of work, plus Monday's session:
 
 | Block | Time | What you do |
 | --- | --- | --- |
-| A. Write your spec | 1 hour 30 minutes | Write a small spec, and a `/grill-spec` skill that questions you about it. It's the issue your pack delivers all week |
+| A. Write your spec | 1 hour 30 minutes | Post a spec as an issue, and write a `/grill-spec` skill that questions you about it and updates it. It's the issue your pack delivers all week |
 | B. Close the gap | 2 hours 15 minutes | Add the evidence your pack doesn't leave yet, in two runs, then tidy the skill |
 | C. Show it working | 1 hour 45 minutes | Make island-hopper's evidence videos followable, then record your feature |
 | D. Wait for an answer | 45 minutes | Teach your pack to stop at a question and carry on in a new session |
@@ -236,7 +236,7 @@ Week 1 asked for `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week 
 ```text
 .verification/issue-<s>/
   plan.md, tasks.md   As in week 1: written before any code
-  report.md           Now with run details at the top, and an evidence type for every criterion
+  report.md           As in week 1, now with run details at the top
   ledger.md           Now written as it goes: a row as each stage ends, with the time (block B)
   verify.log          As in week 1
   screenshots/        Now required: one per visible criterion, at desktop size and 320 px wide (block C)
@@ -251,7 +251,7 @@ By 4pm Friday, the automated check reads these, and nothing else.
 
 | What | Where | Block | What's on it | What the check looks for |
 | --- | --- | --- | --- | --- |
-| Your spec | An issue in your island-hopper fork, titled `Spec: <feature>` | A, F | Your spec, fixed from what your runs showed | The starter issue's parts, three to five *Given / When / Then* criteria each with an evidence type, and one `[NEEDS CLARIFICATION]` |
+| Your spec | An issue in your island-hopper fork, titled `Spec: <feature>` | A, F | Your spec, fixed from what your runs showed | The starter issue's parts, *Given / When / Then* criteria, one `[NEEDS CLARIFICATION]`, and the `grilled` label and the grill's comment |
 | `main` | island-hopper | C | Your fix to the evidence recorder | Paced actions, and pauses in `caption()` and `shot()`, with `verify` still passing |
 | `issue-<s>` | island-hopper | E | Your pack's first baseline run | Everything in the `.verification/issue-<s>/` list above, and only `.verification/` changed after the implementation commit |
 | `main` | apm-marketplace | A to F | Your pack at `0.2.x`, with `/grill-spec` and `NOTES.md` | `/grill-spec` in `includes:`, the week 2 sections of `NOTES.md` filled in, and your pack's pull request open |
@@ -260,26 +260,25 @@ By 4pm Friday, the automated check reads these, and nothing else.
 ### A. Write your spec (1 hour 30 minutes)
 
 1. **Read your starter issue as a template.** Find its parts: *Why*, the user story, the example, the functional requirements, the *Given / When / Then* criteria, the edge cases, `[NEEDS CLARIFICATION]` and *Out of scope*. It says what and why, never how: that's [spec-driven development](https://github.com/github/spec-kit/blob/main/spec-driven.md). Don't install Spec Kit: its commands would do your pack's job.
-2. **Pick a small feature** for island-hopper: one screen, three to five criteria, smaller than the postcard and not needing it (it isn't on `main`). For example, a filter for destinations by type, or a confirmation before **Reset trip**.
-3. **Write it in the starter issue's shape**, with one `[NEEDS CLARIFICATION]`: a real question you'd want the person delivering it to ask. Next to each criterion, write the evidence type that would prove it: `test`, `runtime` or `static`. That's the course's addition to Spec Kit.
-4. **Write `/grill-spec`**, a second skill in `.apm/skills/grill-spec/SKILL.md`, listed in `includes:`. Given a spec file or issue number, it:
-   - asks **one question at a time**, hardest first
+2. **Pick a feature** for island-hopper that doesn't need the postcard (it isn't on `main`). For example, a filter for destinations by type, or a confirmation before **Reset trip**.
+3. **Write it in the starter issue's shape**, with one `[NEEDS CLARIFICATION]`: a real question you'd want the person delivering it to ask. You don't name an evidence type: your pack picks it from [the default rule](improving-your-pack.md#the-three-evidence-types). Add a **proof note** only where a check could pass while the feature is broken, saying what the proof must show. For example: "Proof must show the reload itself, in a real browser: a test of the save function alone can pass while the page never reads the trip back." That's the course's addition to Spec Kit.
+4. 📤 **Post it** as a new issue in your fork, titled `Spec: <feature>`. Write it straight into GitHub's **New issue** form, or open the form with `gh issue create --title "Spec: <feature>" --web`, so there's no spec file in your island-hopper folder. Its number is `<s>`. From now on the issue is the spec: every change to it is an edit to the issue.
+5. **Write `/grill-spec`**, a second skill in `.apm/skills/grill-spec/SKILL.md`, listed in `includes:`. Given the spec's issue number, it:
+   - reads the issue with `gh issue view <s>`
+   - asks **one question at a time**
    - checks the spec against `AGENTS.md` and the code it touches: names that don't exist, behaviour the app already has or contradicts, forgotten states, evidence the project can't produce. It never plans the build
    - asks about what specs miss: empty, one and all items, after a reset or reload, failures, and criteria nobody could prove or that read two ways
-   - challenges weak evidence types, such as `static` for something a person sees, and a `[NEEDS CLARIFICATION]` the spec already answers
-   - never edits the spec, and ends with a list of the changes your answers imply
-5. **Grill your spec.** Install your pack again ([README, step 3](../README.md#step-3-install-it-while-you-work-on-it)) and run `/grill-spec ../spec.md`. Fix the spec yourself: an answer you're sure of goes in the spec, one you can't answer yet becomes your `[NEEDS CLARIFICATION]`, and anything else goes under **Out of scope**. If the skill missed a gap or suggested how to build it, fix the skill and rerun.
-6. 📤 **Post it** as a new issue in your fork, titled `Spec: <feature>`, from **New issue**, or with `gh` and the spec saved outside your island-hopper folder:
-
-   ```sh
-   gh issue create --title "Spec: <feature>" --body-file ../spec.md
-   ```
+   - asks of each criterion: could a check pass while this is broken? If so, it suggests a proof note. It also challenges a `[NEEDS CLARIFICATION]` the spec already answers
+   - leaves **one** `[NEEDS CLARIFICATION]` open: it doesn't answer it or ask you to, and checks it's a real question for the person delivering
+   - when the questions run out, shows you the updated spec and what changed, and edits the issue with `gh issue edit <s> --body-file -` only when you say yes. It writes your answers, never its own ideas
+   - then marks the issue as grilled, for Friday's review: it adds the `grilled` label (`gh label create grilled --force` first, so the label exists) and a comment saying what it updated from the original spec: each change, in the part of the spec it changed, and the question that led to it, then the questions that changed nothing. GitHub keeps the original in the issue's edit history
+6. **Grill your spec.** Install your pack again ([README, step 3](../README.md#step-3-install-it-while-you-work-on-it)) and run `/grill-spec <s>`. Answer each question: an answer you're sure of goes in the spec, one you can't answer yet becomes your `[NEEDS CLARIFICATION]`, and anything else goes under **Out of scope**. Read the updated spec before you say yes: it's your spec, in your words. If the skill missed a gap, wrote something you didn't say, or suggested how to build it, fix the skill and rerun.
 
 Next week another participant delivers it, and can only ask you on the issue.
 
 **Write in `NOTES.md`:** section 2A: your spec's link, the grill's best question and what it changed, and the criterion that was hardest to make provable, and how you rewrote it.
 
-**Done when:** your pack has `/grill-spec`, listed in `includes:`, asking one question at a time and never editing the spec. And your spec, grilled and fixed, is an issue in your fork, with three to five criteria, an evidence type for each, and one `[NEEDS CLARIFICATION]`.
+**Done when:** your pack has `/grill-spec`, listed in `includes:`, asking one question at a time and editing the issue only when you say yes. And your spec, grilled and updated, is an issue in your fork, with one `[NEEDS CLARIFICATION]`, and a proof note on any criterion a check could pass while broken. The issue has the `grilled` label and the grill's comment.
 
 ### B. Close the gap (2 hours 15 minutes)
 
@@ -289,7 +288,7 @@ Edit your pack in your **apm-marketplace fork**, and run it on your spec in isla
 2. **Run your pack on your spec, as it is.** Note what it asks and what it guesses. Gaps in your spec go on your list for block F.
 3. **Run 1: a live ledger.** The pack adds a row to `ledger.md` as each stage ends: the time (UTC), the step, what it did, and the result. It never deletes a row. A ledger written at the end scores half.
 4. **Run 2: the end of the run.** After `verify` passes, the pack:
-   - puts the [run details](improving-your-pack.md#required-the-evidence-every-pack-must-leave) at the top of `report.md`, asking you for the token use from `/usage` and how many times you stepped in
+   - puts the [run details](improving-your-pack.md#required-the-evidence-every-pack-must-leave) at the top of `report.md`, all facts it can look up: tokens and times you stepped in go in `NOTES.md` and the Reflection, not the report
    - commits the code and tests first, then the evidence on its own ([which commit SHA?](improving-your-pack.md#which-commit-sha))
    - checks with `git ls-tree` that every required file is committed, and says what's missing (until block C, the screenshots and video)
    - drafts the [Reflection issue](improving-your-pack.md#reflection-issues), and creates it when you say yes. Say no on practice runs.
@@ -428,7 +427,7 @@ Read each one when you reach the moment in the first column, not before. Starred
 
 - **Setup:** send the ready-to-start checklist a few days before week 1, and offer a drop-in session for anyone who gets stuck. Installing tools can take a whole session for some people.
 - **Weekly rhythm:** Monday's session sets the week's theme and goal. Wednesday is an open drop-in for anyone stuck or with questions. At 4pm on Friday, run the automated check on everyone's forks against the week's checkpoint, and send each person feedback on anything that doesn't look right, so they can align before the next week.
-- **The bottle draw:** before week 3's Monday, check that every island-hopper fork has Issues turned on, then draw one chain through everyone (A's spec goes to B, B's to C, and the last to A), never pairs swapping with each other. Post it at the start of Monday's session. On Wednesday, answer any clarification still waiting for its author. In week 2, look over the specs at Friday's check: a spec that's too big or can't be proven is easier to fix before it's swapped.
+- **The bottle draw:** before week 3's Monday, check that every island-hopper fork has Issues turned on, then draw one chain through everyone (A's spec goes to B, B's to C, and the last to A), never pairs swapping with each other. Post it at the start of Monday's session. On Wednesday, answer any clarification still waiting for its author. In week 2, look over the specs at Friday's check: a spec that can't be proven is easier to fix before it's swapped.
 - **Runtime evidence:** leave island-hopper's evidence recorder unpaced upstream: fixing it is part of week 2's block C. Have a fixed copy ready to show on Monday, and check at Friday's check that each fork's `main` has the fix and still passes `verify`.
 - **Pairing:** pair people at the start of week 4 for swapping reviewer agents. Week 3's bottle chain already has everyone checking someone else's work.
 - **Mystery issue:** post a small new spec at the start of week 3. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.

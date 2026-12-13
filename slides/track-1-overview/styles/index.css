@@ -705,6 +705,7 @@
   background: #eef3f6;
 }
 .pf-when.new { color: #ffffff; background: var(--rust); }
+.pf-when.wk1 { color: #ffffff; background: var(--navy); }
 .pf-side { display: flex; flex-direction: column; gap: 0.7rem; }
 .pf-card {
   background: var(--sand);

@@ -16,13 +16,15 @@ island-hopper's `CLAUDE.md` loads `AGENTS.md` into every Claude Code session, so
 
 ### The three evidence types
 
-Every row of your criteria table names one of these:
+Every row of your criteria table names one of these. Your pack picks the type, in `plan.md` before any code, by the default rule below; a spec doesn't name it.
 
 | Type | What it proves | In island-hopper |
 | --- | --- | --- |
 | **Test** | Automated, repeatable behaviour | Vitest, React Testing Library and Playwright tests |
 | **Runtime observation** | It really works when running | Screenshots and a video of the running app, at desktop size and 320 px wide (`npm run evidence`) |
 | **Static check** | The code is well formed | Lint and type-check lines in `verify.log` |
+
+**The default rule.** A criterion about behaviour needs a test. A criterion a person can see needs a test **and** runtime evidence; a row with runtime evidence alone says why no test can do the job. A static check is enough only for criteria about the code itself. Where a spec adds a **proof note**, the evidence must show what the note asks for.
 
 ### For scripts: the block in `AGENTS.md`
 
@@ -55,7 +57,7 @@ Since week 1, your pack also writes `plan.md` and `tasks.md` in the same folder.
 
 | File | It must contain |
 | --- | --- |
-| `report.md` | **Run details:** the issue link, branch, [implementation commit SHA](#which-commit-sha), pack name and version, agent and model, date, the toolchain versions that matter for the project (for island-hopper, Node and npm), and token use if your agent shows it (in Claude Code, `/usage`, under **Session**).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
+| `report.md` | **Run details:** the issue link, branch, [implementation commit SHA](#which-commit-sha), pack name and version, agent and model, date, and the toolchain versions that matter for the project (for island-hopper, Node and npm). All facts your pack can look up: token use and times you stepped in go in `NOTES.md` and your Reflection issue.<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
 | `ledger.md` | One row per step: the time (UTC), the step, what the agent did, and the result. Append as you go, not at the end. |
 | `verify.log` | The full output of the final run of the project's `verify` command, including whether it passed. |
 | Runtime evidence | What `AGENTS.md` describes as runtime evidence. For island-hopper: screenshots and a video of the feature in the running app, at desktop size and 320 px wide. `npm run evidence` records both from a short walkthrough your pack writes (see island-hopper's `AGENTS.md`). The walkthrough is code: commit it with the change, in the implementation commit, even though `AGENTS.md` says "with the evidence". |
@@ -152,7 +154,7 @@ Make the screenshots and video easy to check. island-hopper's `npm run evidence`
 
 ### 🪙 Spend tokens wisely
 
-- **Measure.** Record the token counts from `/usage` (under **Session**) in every report, and compare across versions.
+- **Measure.** Record the token counts from `/usage` (under **Session**) for every run in `NOTES.md`, and compare across versions.
 - **Right model, right job.** Use a small model in a subagent for summarising and formatting, and a larger one for planning and tricky code.
 - **Read less, print less.** Search instead of opening whole files, and send long command output to a log file.
 - **Keep skills lean.** Short `SKILL.md`, with reference material in separate files loaded only when needed.

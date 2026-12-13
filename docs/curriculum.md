@@ -212,14 +212,14 @@ Token use and time vary between runs too: note both runs' numbers, so you know h
 
 **Goal:** say exactly what done means, then prove you got there. Week 1 showed that an agent decides things nobody asked for, and that a `Met` is a claim, not proof. So you write your own spec, your pack delivers it all week, and every `Met` points to evidence on the branch. Next week, your spec goes to someone else.
 
-About seven and a half hours of work, plus Monday's session:
+The week is about eight hours, including Monday's session.
 
 | Block | Time | What you do |
 | --- | --- | --- |
-| A. Write your spec | 1 hour 30 minutes | Post a spec as an issue, and write a `/grill-spec` skill that questions you about it and updates it |
-| B. Close the gap | 3 hours | Add the evidence your pack doesn't leave yet, teach it to wait for an answer, then tidy the skill |
-| C. Show it working | 1 hour 45 minutes | Make island-hopper's evidence videos followable, then record your feature |
-| D. Baseline and ship | 1 hour 15 minutes | Deliver your spec with a frozen version and raise your first Reflection, then fix the spec |
+| A. Write your spec | 1 hour 15 minutes | Post a spec as an issue, and write a `/grill-spec` skill that questions you about it and updates it |
+| B. Close the gap | 3 hours 15 minutes | Add the evidence your pack doesn't leave yet, teach it to wait for an answer, then tidy the skill |
+| C. Show it working | 1 hour 30 minutes | Make island-hopper's evidence videos followable, then record your feature |
+| D. Baseline and ship | 1 hour | Deliver your spec with a frozen version and raise your first Reflection, then fix the spec |
 
 **Your pack:** carry on from week 1, on your apm-marketplace fork's `main`.
 
@@ -255,7 +255,7 @@ By 4pm Friday, the automated check reads these, and nothing else.
 | Your pack at `0.2.x` | apm-marketplace `main` | A to D | `/grill-spec` in `includes:`, and the week 2 sections of `NOTES.md` filled in |
 | Your Reflection on the `issue-<s>` run | An issue in apm-marketplace | D | The title format in [Reflection issues](improving-your-pack.md#reflection-issues) |
 
-### A. Write your spec (1 hour 30 minutes)
+### A. Write your spec (1 hour 15 minutes)
 
 1. **Read your starter issue as a template:** *Why*, the user story, the example, the functional requirements, the *Given / When / Then* criteria, the edge cases, `[NEEDS CLARIFICATION]` and *Out of scope*. It says what and why, never how: that's [spec-driven development](https://github.com/github/spec-kit/blob/main/spec-driven.md). Don't install Spec Kit: its commands would do your pack's job.
 2. **Pick a feature** for island-hopper that doesn't need the postcard (it isn't on `main`), such as a filter for destinations by type, or a confirmation before **Reset trip**.
@@ -275,7 +275,7 @@ Next week another participant delivers it, and can only ask you on the issue.
 
 **Done when:** your spec is an issue in your fork, labelled `grilled` with the grill's comment, one `[NEEDS CLARIFICATION]` and any proof notes it needs. And `/grill-spec` is in `includes:`, asks one question at a time, and edits the issue only on your yes.
 
-### B. Close the gap (3 hours)
+### B. Close the gap (3 hours 15 minutes)
 
 Edit your pack in your **apm-marketplace fork**, and run it on your spec in island-hopper, with week 1's change loop. Give each change its own change-log row.
 
@@ -303,7 +303,7 @@ Edit your pack in your **apm-marketplace fork**, and run it on your spec in isla
 
 **Done when:** one run of your tidied pack leaves run details, a typed criteria table, a ledger with times from during the run, and `verify.log`, committed after the code and tests. A stopped run carried on in a new session, and its report says who answered and where. A run that went on without an answer marks its `assumption-bound` rows.
 
-### C. Show it working (1 hour 45 minutes)
+### C. Show it working (1 hour 30 minutes)
 
 Week 1's videos run too fast to follow, and a video nobody can follow proves nothing.
 
@@ -321,7 +321,7 @@ Week 1's videos run too fast to follow, and a video nobody can follow proves not
 
 **Done when:** your fork's `main` records videos a person can follow, with `verify` passing, and a run of your pack leaves screenshots at both sizes and a video, cited in the criteria table, which you've watched.
 
-### D. Baseline and ship (1 hour 15 minutes)
+### D. Baseline and ship (1 hour)
 
 This block sets up week 3. Week 3 measures every change to your pack against this run, so it's one run of a version you don't touch. And on Monday your spec goes to someone who can only ask you on the issue, so fix it now, from what your own pack tripped over.
 

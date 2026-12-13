@@ -615,22 +615,22 @@ Rubric changes this week: the rules are graded on the delivery skill and the ski
 
 ---
 
-# Your week: about seven and a half hours of work
+# Your week: about eight hours
 
 <div class="agenda week-blocks">
 
-<div v-click><span class="t">1½ h</span><div><strong>A · Write your spec</strong> Post it, then grill it with your own <code>/grill-spec</code> skill</div><span class="push-tag">📤 spec issue</span></div>
+<div v-click><span class="t">1¼ h</span><div><strong>A · Write your spec</strong> Post it, then grill it with your own <code>/grill-spec</code> skill</div><span class="push-tag">📤 spec issue</span></div>
 
-<div v-click><span class="t">3 h</span><div><strong>B · Close the gap</strong> A live ledger, the end of the run, waiting for an answer, then tidy</div><span class="push-tag">📤 apm-marketplace <code>main</code></span></div>
+<div v-click><span class="t">3¼ h</span><div><strong>B · Close the gap</strong> A live ledger, the end of the run, waiting for an answer, then tidy</div><span class="push-tag">📤 apm-marketplace <code>main</code></span></div>
 
-<div v-click><span class="t">1¾ h</span><div><strong>C · Show it working</strong> Fix the evidence videos, then record your feature</div><span class="push-tag">📤 island-hopper <code>main</code></span></div>
+<div v-click><span class="t">1½ h</span><div><strong>C · Show it working</strong> Fix the evidence videos, then record your feature</div><span class="push-tag">📤 island-hopper <code>main</code></span></div>
 
-<div v-click><span class="t">1¼ h</span><div><strong>D · Baseline and ship</strong> One frozen run for your week 3 numbers and its Reflection, then fix your spec</div><span class="push-tag">📤 <code>issue-&lt;s&gt;</code> · issues</span></div>
+<div v-click><span class="t">1 h</span><div><strong>D · Baseline and ship</strong> One frozen run for your week 3 numbers and its Reflection, then fix your spec</div><span class="push-tag">📤 <code>issue-&lt;s&gt;</code> · issues</span></div>
 
 </div>
 
 <!--
-~1:30. The curriculum's week 2, in order: about seven and a half hours of work, plus today. Copy the week 2 sections of the basic pack's NOTES.md into yours first: your copy only has week 1's.
+~1:30. The curriculum's week 2, in order: about eight hours, including today. Copy the week 2 sections of the basic pack's NOTES.md into yours first: your copy only has week 1's.
 -->
 
 ---

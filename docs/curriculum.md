@@ -8,9 +8,9 @@ The Cyprus AI Upskilling Program - Agentic Software Delivery runs over four week
 | --- | --- | --- |
 | ⚓ Before week 1 | Ready to start | Every box on the [checklist](#before-week-1-ready-to-start) ticked |
 | 🏝️ 1 | First delivery | The basic pack delivering your issue, and your own pack following the process stages |
-| 📜 2 | Spec to proof | Your own spec, delivered by your pack with all the required evidence, your first Reflection, your pack's pull request and a baseline grade |
+| 📜 2 | Spec to proof | Your own spec, delivered by your pack with all the required evidence, and your first Reflection |
 | 🛡️ 3 | Guards and efficiency | A Python check, a token comparison, evals, someone else's spec delivered and yours audited, and the mystery-issue test |
-| 🎉 4 | Level up and show off | A bigger pack improvement, stretch goals, a final grade and a demo |
+| 🎉 4 | Level up and show off | A bigger pack improvement, stretch goals, a grade and a demo |
 
 ## What you'll be able to do
 
@@ -219,7 +219,7 @@ About seven and a half hours of work, plus Monday's session:
 | A. Write your spec | 1 hour 30 minutes | Post a spec as an issue, and write a `/grill-spec` skill that questions you about it and updates it |
 | B. Close the gap | 3 hours | Add the evidence your pack doesn't leave yet, teach it to wait for an answer, then tidy the skill |
 | C. Show it working | 1 hour 45 minutes | Make island-hopper's evidence videos followable, then record your feature |
-| D. Baseline and ship | 1 hour 15 minutes | Deliver your spec with a frozen version, fix the spec, then your first Reflection, your pack's pull request and a baseline grade |
+| D. Baseline and ship | 1 hour 15 minutes | Deliver your spec with a frozen version and raise your first Reflection, then fix the spec |
 
 **Your pack:** carry on from week 1, on your apm-marketplace fork's `main`.
 
@@ -229,7 +229,7 @@ About seven and a half hours of work, plus Monday's session:
 
 #### What's new in `.verification/` this week
 
-Week 1 checked `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week Friday checks and grades the whole folder, including the runtime evidence `AGENTS.md` describes, which your pack now asks for:
+Week 1 checked `plan.md`, `tasks.md`, `report.md` and `verify.log`. This week Friday checks the whole folder, including the runtime evidence `AGENTS.md` describes, which your pack now asks for:
 
 ```text
 .verification/issue-<s>/
@@ -251,8 +251,8 @@ By 4pm Friday, the automated check reads these, and nothing else.
 | --- | --- | --- | --- |
 | Your spec, `Spec: <feature>` | An issue in your island-hopper fork | A, D | The starter issue's parts, *Given / When / Then* criteria, one `[NEEDS CLARIFICATION]`, the `grilled` label and the grill's comment |
 | Your fix to the evidence recorder | island-hopper `main` | C | Paced actions, and pauses in `caption()` and `shot()`, with `verify` still passing |
-| Your baseline run | island-hopper `issue-<s>` | D | Everything in the list above, and only `.verification/` changed after the implementation commit |
-| Your pack at `0.2.x` | apm-marketplace `main` | A to D | `/grill-spec` in `includes:`, the week 2 sections of `NOTES.md` filled in, and your pack's pull request open |
+| Your baseline run | island-hopper `issue-<s>` | D | Everything in the list above, and the code doesn't change after the evidence |
+| Your pack at `0.2.x` | apm-marketplace `main` | A to D | `/grill-spec` in `includes:`, and the week 2 sections of `NOTES.md` filled in |
 | Your Reflection on the `issue-<s>` run | An issue in apm-marketplace | D | The title format in [Reflection issues](improving-your-pack.md#reflection-issues) |
 
 ### A. Write your spec (1 hour 30 minutes)
@@ -284,7 +284,7 @@ Edit your pack in your **apm-marketplace fork**, and run it on your spec in isla
 3. **Run 1: a live ledger.** The pack adds a row to `ledger.md` as each stage ends: the time (UTC), the step, what it did, and the result. It never deletes a row. A ledger written at the end scores half.
 4. **Run 2: the end of the run.** After `verify` passes, the pack:
    - puts the [run details](improving-your-pack.md#required-the-evidence-every-pack-must-leave) at the top of `report.md`: facts it can look up, not tokens or times you stepped in
-   - commits the code and tests first, then the evidence on its own ([which commit SHA?](improving-your-pack.md#which-commit-sha))
+   - commits the code and tests first, then the evidence on its own ([commit order](improving-your-pack.md#commit-order))
    - checks with `git ls-tree` that every required file is committed, and says what's missing (until block C, the screenshots and video)
    - drafts the [Reflection issue](improving-your-pack.md#reflection-issues), and creates it only when you say yes. Say no until your baseline run in block D.
 
@@ -301,7 +301,7 @@ Edit your pack in your **apm-marketplace fork**, and run it on your spec in isla
 
 **Write in `NOTES.md`:** section 2B: what was missing, what your pack asked and guessed on your spec, and what happened when it resumed, including anything it redid or lost.
 
-**Done when:** one run of your tidied pack leaves run details, a typed criteria table, a ledger with times from during the run, and `verify.log`, with only `.verification/` changed after the implementation commit. A stopped run carried on in a new session, and its report says who answered and where. A run that went on without an answer marks its `assumption-bound` rows.
+**Done when:** one run of your tidied pack leaves run details, a typed criteria table, a ledger with times from during the run, and `verify.log`, committed after the code and tests. A stopped run carried on in a new session, and its report says who answered and where. A run that went on without an answer marks its `assumption-bound` rows.
 
 ### C. Show it working (1 hour 45 minutes)
 
@@ -321,25 +321,20 @@ Week 1's videos run too fast to follow, and a video nobody can follow proves not
 
 ### D. Baseline and ship (1 hour 15 minutes)
 
-1. **Freeze a version** that meets blocks B and C's **Done when**, and don't change it this block.
-2. **Run it on your spec** in a new session. When it stops at its question, answer on the issue, and carry on in a new session. Note the time, the times you stepped in, and the tokens from `/usage` (**Session**) for both sessions, added together: the Reflection asks for them.
-3. **Say yes to its Reflection.** This is the run it's for. If your pack doesn't offer one, don't raise it by hand: fix that step in your pack, and have it raise the Reflection for this run.
-4. **Check the folder is complete:** `git ls-tree -r --name-only HEAD .verification/issue-<s>/` lists everything in [What's new](#whats-new-in-verification-this-week), with screenshots and a video at both sizes.
-5. 📤 **Push it:** `git push -u origin issue-<s>`, then `git switch main`.
-6. **Compare.** Your week 1 runs showed how far two runs of the same version drift apart: a week 3 change has to beat that gap to mean anything. And what did the proof cost, compared with `own-pack-run-1`?
-7. **Fix your spec** from what your pack asked, guessed and got wrong, and add any question `/grill-spec` missed to the skill. 📤 Edit the issue, and comment what you changed and why. This is the version someone else gets.
-8. **Open your pack's pull request** ([README, step 6](../README.md#step-6-share-your-pack)). It's the only one you open: it stays open for the rest of the course, and each version you push updates it.
-9. **Ask for a baseline grade** ([README, step 7](../README.md#step-7-get-graded)) on the `issue-<s>` run. Expect a modest score: the stretch badges come later.
+1. **Freeze and run.** Freeze a version that meets blocks B and C's **Done when**, and run it on your spec in a new session. When it stops at its question, answer on the issue, and carry on in a new session. Note the time, the times you stepped in, and the tokens from `/usage` (**Session**) for both sessions, added together: the Reflection asks for them.
+2. **Say yes to its Reflection**, and check its `git ls-tree` check reports nothing missing. If it offers no Reflection or something is missing, the version doesn't meet block B yet: fix it, freeze again and rerun. Don't raise the Reflection by hand.
+3. 📤 **Push it:** `git push -u origin issue-<s>`, then `git switch main`.
+4. **Fix your spec** from what your pack asked, guessed and got wrong, and add any question `/grill-spec` missed to the skill. 📤 Edit the issue, and comment what you changed and why. This is the version someone else gets.
 
-**Write in `NOTES.md`:** section 2D: the run's tokens, time and interventions, and what the proof cost: they're your baseline for week 3. And what you changed in your spec, and why.
+**Write in `NOTES.md`:** section 2D: the run's tokens, time and interventions: they're your baseline for week 3. What the proof cost compared with `own-pack-run-1`, and whether the gap is bigger than the drift between your two week 1 runs: a week 3 change has to beat that drift to mean anything. And what you changed in your spec, and why.
 
-**Done when:** `issue-<s>` is pushed with everything in the Required list, its Reflection is raised, its numbers are in your notes, your spec is fixed for next week, your pull request is open, and you've asked for a grade.
+**Done when:** `issue-<s>` is pushed with everything in the Required list, its Reflection is raised, its numbers are in your notes, and your spec is fixed for next week.
 
 ### Sessions
 
 - **Monday:** spec-driven development and Spec Kit, writing and grilling a spec, evidence and videos a person can follow, and everyone starts block A.
 - **Wednesday:** the drop-in. Bring a `Met` you're not sure about, or a criterion you can't make provable.
-- **Friday, 4pm:** the automated check, then baseline grades and feedback.
+- **Friday, 4pm:** the automated check, then feedback.
 
 ### Checkpoint
 
@@ -359,7 +354,7 @@ Week 1's videos run too fast to follow, and a video nobody can follow proves not
    2. **Deliver the one that lands on yours.** Call its number `<b>`, and don't edit it. Run `/deliver-item <b>`. When your pack asks about its `[NEEDS CLARIFICATION]` item and ends the run, post its question as a comment on the issue yourself, mentioning its author. When they answer, carry on in a new session, as in week 2's block B. No answer by Wednesday's drop-in? Ask your facilitator, or let your pack go on with its assumption, marked `assumption-bound`.
    3. 📤 **Push it** (branch `issue-<b>`) **by the end of Thursday,** and comment on the issue with a link to the branch.
    4. **Answer your own spec's question** when the person delivering it asks: you're its product owner this week.
-   5. **Audit the delivery of yours** by Friday. In your island-hopper folder, on a clean `main`, fetch it: `git fetch https://github.com/<recipient>/island-hopper issue-<their number>:audit`, then `git switch audit`. Run `npm run verify`. Follow every `Met` into the test, the log and the video: does it prove what **your** criterion says? Check that only `.verification/` changed after the implementation commit. Then try to break one criterion, as in week 1's block B, and put it back with `git restore .`. Comment on your spec's issue with one line per criterion, and the break you tried. Then `git switch main` and `git branch -D audit`.
+   5. **Audit the delivery of yours** by Friday. In your island-hopper folder, on a clean `main`, fetch it: `git fetch https://github.com/<recipient>/island-hopper issue-<their number>:audit`, then `git switch audit`. Run `npm run verify`. Follow every `Met` into the test, the log and the video: does it prove what **your** criterion says? Check that the code doesn't change after the evidence. Then try to break one criterion, as in week 1's block B, and put it back with `git restore .`. Comment on your spec's issue with one line per criterion, and the break you tried. Then `git switch main` and `git branch -D audit`.
    6. **Fix what your auditor found** in your pack.
 5. Take the **mystery-issue test**: your facilitator posts a new spec in island-hopper at the start of the week. Copy it into your fork, and see if your pack delivers it without changes. Note what broke.
 
@@ -373,10 +368,10 @@ Week 1's videos run too fast to follow, and a video nobody can follow proves not
 1. Fix in the pack whatever went wrong on the mystery issue, run it again, and re-run your eval set.
 2. **Make one bigger improvement** from [Automate your pack](improving-your-pack.md#-automate-your-pack): run your pack headless from a script (🤖 Headless), or give it a tool through an MCP server you write (🔌 Tool Maker).
 3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example splitting the pack into skills, a reviewer agent, labelled screenshots and video, an evidence gallery, `report.json`, an accessibility scan, or trying it on another repository you know.
-4. Bump your pack's version, push it to your pull request, push the delivery branch, and ask for your final grade. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
+4. Bump your pack's version and push it to your fork's `main`, push the delivery branch, and ask for a grade ([README, step 7](../README.md#step-7-get-graded)): the grader reads your pack from your fork. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
 5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your bigger improvement, and your grade.
 
-**Checkpoint:** your final version is pushed to your pull request and you've asked for a grade. Once the grade is merged, your pack's newest score shows on the [leaderboard](../LEADERBOARD.md).
+**Checkpoint:** your final version is on your fork's `main` and you've asked for a grade. Once the grade is merged, your pack's newest score shows on the [leaderboard](../LEADERBOARD.md).
 
 ## Skills to pick up along the way
 
@@ -408,7 +403,7 @@ Read each one when you reach the moment in the first column, not before. Starred
 - **Runtime evidence:** leave island-hopper's evidence recorder unpaced upstream: fixing it is part of week 2's block C. Have a fixed copy ready to show on Monday, and check at Friday's check that each fork's `main` has the fix and still passes `verify`.
 - **Pairing:** pair people at the start of week 4 for swapping reviewer agents. Week 3's bottle chain already has everyone checking someone else's work.
 - **Mystery issue:** post a small new spec at the start of week 3. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.
-- **Grading:** grade at the end of week 2 and again at the end of week 4. The week 2 grade is a baseline: the required evidence is all there by then, but the stretch badges come later, so expect modest scores and say so. Each new pack version can be graded, so people can see their progress.
-- **Staffed mid-course?** Bench engineers may join a project before the end. Whatever they've finished stays useful: their pack's pull request, its latest grade and their reflections show what they can do. Grade their latest version before they go, if you can.
-- **End of the course:** merge each participant's pull request, then list the finished packs in the marketplace in one commit ([README, step 6](../README.md#step-6-share-your-pack)), so they can be installed by name afterwards.
-- **Prizes, if you like:** top of the leaderboard, Most Improved (week 2 grade to week 4 grade), Thriftiest (best result with the fewest tokens), Best Reflection and Best Bottle (the spec whose criteria were clearest to prove).
+- **Grading:** grade at the end of week 4. `/grade-pack` reads the pack from the participant's fork's `main`: participants never open a pull request. Until then, Friday's automated checks give the feedback.
+- **Staffed mid-course?** Bench engineers may join a project before the end. Whatever they've finished stays useful: their pack, its notes and their reflections show what they can do. Grade their latest version before they go, if you can.
+- **End of the course:** copy each finished pack in from its fork, and list them all in the marketplace in one commit ([README, step 6](../README.md#step-6-share-your-pack)), so they can be installed by name afterwards.
+- **Prizes, if you like:** top of the leaderboard, Thriftiest (best result with the fewest tokens), Best Reflection and Best Bottle (the spec whose criteria were clearest to prove).

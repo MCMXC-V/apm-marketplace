@@ -32,7 +32,8 @@ delivered: <link to the fork branch, or a short description if not public>
 
 | Item | Points | Why |
 | --- | --- | --- |
-| Run details | <n>/10 | |
+| Run details | <n>/8 | |
+| Commit order | <n>/2 | |
 | Criteria table | <n>/10 | |
 | `ledger.md` | <n>/10 | |
 | `verify.log` | <n>/10 | |

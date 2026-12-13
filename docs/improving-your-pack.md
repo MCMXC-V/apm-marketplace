@@ -57,7 +57,7 @@ Since week 1, your pack also writes `plan.md` and `tasks.md` in the same folder.
 
 | File | It must contain |
 | --- | --- |
-| `report.md` | **Run details:** the issue link, branch, [implementation commit SHA](#which-commit-sha), pack name and version, agent and model, date, and the toolchain versions that matter for the project (for island-hopper, Node and npm). All facts your pack can look up: token use and times you stepped in go in `NOTES.md` and your Reflection issue.<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
+| `report.md` | **Run details:** the issue link, the pack's name and version, and the date. Token use and times you stepped in go in `NOTES.md` and your Reflection issue.<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
 | `ledger.md` | One row per step: the time (UTC), the step, what the agent did, and the result. Append as you go, not at the end. |
 | `verify.log` | The full output of the final run of the project's `verify` command, including whether it passed. |
 | Runtime evidence | What `AGENTS.md` describes as runtime evidence. For island-hopper: screenshots and a video of the feature in the running app, at desktop size and 320 px wide. `npm run evidence` records both from a short walkthrough your pack writes (see island-hopper's `AGENTS.md`). The walkthrough is code: commit it with the change, in the implementation commit, even though `AGENTS.md` says "with the evidence". |
@@ -81,9 +81,9 @@ A ledger looks like this:
 | 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
 ```
 
-### Which commit SHA?
+### Commit order
 
-A file can't contain the SHA of the commit it's in. So commit the code and tests first, then write the report naming that **implementation commit**, and commit the evidence after it. Commits after the implementation commit should change only `.verification/`; the grader checks this.
+Commit the code and tests first: that's the **implementation commit**, the last commit that changes anything outside `.verification/`. Then commit the evidence after it, so the report and `verify.log` describe the final code. The grader checks that the code doesn't change after the evidence.
 
 ### Required rules
 
@@ -110,7 +110,7 @@ This is what your pack does. The starter issue is written as a **spec** ([spec-d
 | 5. Implement | Make the smallest change that makes the tests pass. |
 | 6. Verify | Run the project's `verify` command and capture the runtime evidence `AGENTS.md` describes. |
 | 7. Self-review | Read your own diff. Is anything out of scope? Were any tests weakened? |
-| 8. Evidence | Commit the code and tests. Write the report, naming that implementation commit, then commit the evidence folder and check it's all there. |
+| 8. Evidence | Commit the code and tests. Write the report, then commit the evidence folder and check it's all there. |
 | 9. Pull request and reflect | Draft the pull request description (open it only when the person says yes). Say what went well, what didn't, and what to change, and raise a Reflection issue. |
 
 ## Stretch goals

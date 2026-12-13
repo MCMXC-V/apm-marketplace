@@ -64,7 +64,7 @@ Version:
 | --- | --- | --- |
 |  |  |  |
 
-- What did the proof cost, compared with `own-pack-run-1`?
+- What did the proof cost, compared with `own-pack-run-1`? Is the gap bigger than the drift between your two week 1 runs?
 - What I changed in my spec after the run, and why:
 
 ## 3. The bottle

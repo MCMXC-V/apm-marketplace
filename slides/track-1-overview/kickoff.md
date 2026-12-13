@@ -141,7 +141,7 @@ Useful commands you'll meet in week 1: /help, and /usage for the session's token
 
 <div class="label">Why you need it</div>
 
-You'll fork two repositories, deliver each issue on its own branch, commit the evidence, and open pull requests. The grader reads your forks.
+You'll fork two repositories, deliver each issue on its own branch, and commit the evidence. The grader reads your forks.
 
 <div class="label">You need</div>
 

@@ -151,6 +151,30 @@ None of this is new: requirements before design is decades old. What's new is wh
 
 ---
 
+# How long the spec lives
+
+<div class="toolbox">
+
+<div class="tool-card" v-click><div class="tool-ic">📝</div><strong>Spec-first</strong><span>A well thought-out spec is written first, then used in the AI-assisted workflow for the task at hand.</span></div>
+
+<div class="tool-card" v-click><div class="tool-ic">⚓</div><strong>Spec-anchored</strong><span>The spec is kept after the task is done, and used again to evolve and maintain that feature.</span></div>
+
+<div class="tool-card" v-click><div class="tool-ic">📜</div><strong>Spec-as-source</strong><span>The spec is the main source file over time. The human edits only the spec, never the code.</span></div>
+
+</div>
+
+<div class="note" v-click>Each level keeps the spec longer, and trusts the code to it more.</div>
+
+<div class="slide-src"><a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html" target="_blank">Böckeler, “Understanding Spec-Driven Development: Kiro, spec-kit, and Tessl”, martinfowler.com, 2025 ↗</a></div>
+
+<!--
+~1:30. Three levels of spec-driven development, from Birgitta Böckeler's "Understanding Spec-Driven Development: Kiro, spec-kit, and Tessl" on martinfowler.com (2025).
+Spec-first: the spec drives one task, then it's done with. Spec-anchored: the spec stays next to the feature, and the next change starts by editing it. Spec-as-source: the code is generated from the spec, like compiled output, and nobody edits it by hand.
+Ask the room which level they'd trust today, and for what kind of code.
+-->
+
+---
+
 # A short history of specs
 
 <svg class="spec-map" viewBox="0 0 900 362" role="img" aria-label="Six ideas from 1970 to 2025, each pointing to the part of starter issue 1 it shaped">
@@ -760,6 +784,8 @@ class: text-center closing
 **Improving your pack: Required** [github.com/calum-tomeny-epam/apm-marketplace/blob/main/docs/improving-your-pack.md](https://github.com/calum-tomeny-epam/apm-marketplace/blob/main/docs/improving-your-pack.md)
 
 **Spec Kit** [github.com/github/spec-kit](https://github.com/github/spec-kit)
+
+**Three levels of spec-driven development** [martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)
 
 </div>
 

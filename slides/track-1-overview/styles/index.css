@@ -793,6 +793,8 @@
 .spec-map .yr { fill: #ffffff; font-size: 12px; font-weight: 700; text-anchor: middle; }
 .spec-map .t { fill: var(--navy); font-size: 14px; font-weight: 800; }
 .spec-map .d { fill: var(--muted); font-size: 11.5px; }
+.slide-src { margin-top: 0.75rem; font-size: 0.7rem; }
+.slide-src a { color: var(--sea); text-decoration: underline dotted; }
 .spec-map .src { fill: var(--sea); font-size: 9.5px; text-decoration: underline dotted; }
 .spec-map .arrow { fill: none; stroke: var(--rust); stroke-width: 1.6; }
 .spec-map .arrow-head { fill: var(--rust); }

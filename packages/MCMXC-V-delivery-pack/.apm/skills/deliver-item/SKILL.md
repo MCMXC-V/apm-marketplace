@@ -20,14 +20,7 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
 - A row written later than its stage says so in its Action (`added late: ...`).
 - The commit is a stage too, and its row must be in the commit: append the row for it just before you run `git commit` (Action: the commit message; Result: `committing`; the hash isn't known yet). Never skip it because the commit hasn't happened.
 
-```markdown
-# Ledger: issue #<number>
-
-| Time (UTC) | Step | Action | Result |
-| --- | --- | --- | --- |
-| 14:02 | Check the start | npm run verify | Passed, 38 tests |
-| 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
-```
+The layout, with examples of each kind of row, is in `ledger-template.md` in this skill's folder. Copy its header (the title and the table header) when you create the file.
 
 ## Resume a waiting run (check this before step 1)
 
@@ -46,7 +39,7 @@ Decide by the branch `issue-<number>` only, never by what the current checkout c
 When an open question blocks the work (a `[NEEDS CLARIFICATION]` or a missing decision from step 1, or one that comes up later), don't guess and don't wait in the chat. Unless the user told you to go on without an answer (see **Go on without an answer**), stop the run so it can be carried on in a new session, maybe a day later, by someone else answering:
 
 1. Check `git status`. If the tree isn't clean, ask the user what to do with it first. If you aren't on `issue-<number>` yet, run `git switch main` and `git switch -c issue-<number> main`. (If `issue-<number>` already exists, stop and ask the user.)
-2. Create `.verification/issue-<number>/ledger.md` if it doesn't exist yet (header as below), with the rows for the stages so far, marked `added after the branch was created`. Then append the waiting row with the usual command: Step = the current step, Action = `waiting for an answer to <the question>` (with every open question, in short), Result = `Waiting`.
+2. Create `.verification/issue-<number>/ledger.md` if it doesn't exist yet (header from `ledger-template.md`), with the rows for the stages so far, marked `added after the branch was created`. Then append the waiting row with the usual command: Step = the current step, Action = `waiting for an answer to <the question>` (with every open question, in short), Result = `Waiting`.
 3. Commit what exists so the branch holds the state: the ledger, and `plan.md`, `tasks.md` and any code if you already have them. Message: `Waiting for an answer on #<number>`.
 4. Print the questions, each in its own block with the part of the issue it is about, why it matters, and your recommended answer. One question per block, so each can be answered on its own. Tell the user: post these as a comment on issue #<number>, get them answered there, then run `/deliver-item <number>` in a new session.
 5. Post nothing on GitHub yourself: no comment, no label, no edit. End the run. Never delete the branch of a waiting run.
@@ -117,7 +110,7 @@ If the user tells you to go on without an answer (in the arguments or in chat), 
 
 ## 7. Write the evidence
 
-Only after `verify` has passed, write `.verification/issue-<number>/report.md`. Put the **run details** at the top, as facts you looked up, not guesses:
+Only after `verify` has passed, write `.verification/issue-<number>/report.md` in the layout of `report-template.md` in this skill's folder. Put the **run details** at the top, as facts you looked up, not guesses:
 
 - Issue: title and link.
 - Pack: its name and version, read from the installed pack's `apm.yml` (under `apm_modules/`, or `apm.lock.yaml`).
@@ -131,7 +124,7 @@ Don't put token use or the times the user stepped in in the report: the user rec
 
 Then:
 
-- a table with one row per acceptance criterion and the columns **Criterion**, **Result**, **Evidence type** and **Evidence**
+- the criteria table: one row per acceptance criterion, with the columns of the template
   - **Result** is `Met`, `Not met` or `Not verified`
   - **Evidence type** is exactly one of `test`, `runtime` or `static`, as described in `AGENTS.md`. If a criterion has evidence of two types, make two rows, one per type: never `test` and a screenshot in the same row.
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`

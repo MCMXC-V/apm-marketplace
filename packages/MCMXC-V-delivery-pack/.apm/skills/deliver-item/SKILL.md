@@ -10,6 +10,24 @@ Issue to deliver: `$ARGUMENTS`
 
 You are delivering one GitHub issue in the current repository. Work through the steps in order. Be honest: never say something passed unless you saw it pass in this session.
 
+## Live ledger (applies to every step)
+
+Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards.
+- When each stage ends (read the issue, check the start, plan, tests first, implement, verify, evidence, commit), append one row: the time (UTC), the step, what you did, and the result.
+- Get the time from the clock at that moment: `date -u +%H:%M`. Never write a time from memory or invent one.
+- Append only (`>>`, or an edit that adds a line). Never delete, reorder or rewrite a row. If a row was wrong, add a new row that corrects it.
+- Create the file in step 2, as soon as the branch exists, with this header. The rows for stages that ended before the branch existed (step 1 and the start of step 2) are added then, with their real times, and their Action says `added after the branch was created`.
+
+```markdown
+# Ledger: issue #<number>
+
+| Time (UTC) | Step | Action | Result |
+| --- | --- | --- | --- |
+| 14:02 | Check the start | npm run verify | Passed, 38 tests |
+| 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
+```
+- A row that is written later than its stage says so in its Action (`added late: ...`). Don't write the whole ledger at the end.
+
 ## 1. Read the issue
 
 - If no issue number was given, ask for one and stop.

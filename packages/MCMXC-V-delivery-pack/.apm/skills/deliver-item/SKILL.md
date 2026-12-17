@@ -18,6 +18,7 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
 - Append only. Never delete, reorder or rewrite a row. If a row was wrong, add a new row that corrects it.
 - Stages that end before the branch exists (step 1 and the start of step 2): run `date -u +%H:%M` when each ends and remember the output. Once the branch exists, create the file with the header below and add those rows with the times you noted. Their Action says `added after the branch was created`. Never use a time you didn't read from the clock; if you didn't note one, write `not recorded`.
 - A row written later than its stage says so in its Action (`added late: ...`).
+- The commit is a stage too, and its row must be in the commit: append the row for it just before you run `git commit` (Action: the commit message; Result: `committing`; the hash isn't known yet). Never skip it because the commit hasn't happened.
 
 ```markdown
 # Ledger: issue #<number>

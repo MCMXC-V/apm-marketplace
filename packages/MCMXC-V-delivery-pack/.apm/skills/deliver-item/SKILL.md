@@ -40,8 +40,8 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
   - **Requirements:** what the change must do, from the whole issue text, as a numbered list.
   - **Acceptance criteria:** numbered as in the issue.  
 - Mark every requirement or criterion that is ambiguous, contradictory or missing a decision as `[NEEDS CLARIFICATION]`.
-- A behaviour the issue says nothing about is a missing decision too. For each new UI element, check: how it opens, how it closes, what pressing its button again does, and what survives a reload. Every one the issue doesn't answer goes into the question, numbered, with your recommended answer.
-- If there is at least one such item, ask about it and end your turn. Don't create a branch or change any file until the user answers.
+- A behaviour the issue says nothing about is a missing decision too. For each new UI element, check: how it opens, how it closes, what pressing its button again does, and what survives a reload. Every one the issue doesn't answer is its own question, with your recommended answer.
+- If there is at least one such item, ask the questions **one at a time**: one question per message, with your recommended answer, then wait for the answer. Never list several questions in one message and never number a batch. After each answer, ask the next question; end your turn only after the last one is answered. Don't create a branch or change any file until all are answered.
 
 ## 2. Check the starting point
 

@@ -69,28 +69,52 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
 - Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
 - Don't delete, skip or weaken existing tests.
 
-## 5. Verify
+## 5. Commit the code and tests
+
+- Append the ledger row for this stage, then commit the change, the tests and the evidence walkthrough (`tests/evidence/issue-<number>.spec.ts`, it is code) with the message `Deliver #<number>: <issue title>`. Leave everything under `.verification/` out of this commit: it goes in step 8.
+- This is the **implementation commit**: the last commit that changes anything outside `.verification/`. Check that `git status --porcelain -- . ':!.verification'` prints nothing. If you must change code later, commit it again and run step 6 again.
+
+## 6. Verify
 
 - Run the adapter's `verify` command with its output saved: `<verify> > .verification/issue-<number>/verify.log 2>&1`. Read the result.
-- If it fails, fix the problem and run it again. If it still fails after three attempts, stop and report what is failing.
-- Print how many token were spend during verification step
+- If it fails, fix the problem, commit the fix as a new implementation commit (step 5) and run it again. If it still fails after three attempts, stop and report what is failing.
+- Then capture the runtime evidence `AGENTS.md` describes.
+- Print how many tokens were spent during the verification step.
 
-## 6. Write the evidence
+## 7. Write the evidence
 
-Write `.verification/issue-<number>/report.md` with:
+Only after `verify` has passed, write `.verification/issue-<number>/report.md`. Put the **run details** at the top, as facts you looked up, not guesses:
 
-- the issue title and link
+- Issue: title and link.
+- Pack: its name and version, read from the installed pack's `apm.yml` (under `apm_modules/`, or `apm.lock.yaml`).
+- Date (UTC): `date -u +%F`.
+- Repository and branch: `gh repo view --json nameWithOwner -q .nameWithOwner` and `git branch --show-current`.
+- Implementation commit: `git rev-parse --short HEAD`, taken right after step 5.
+- Verify: the command, whether it passed, and the counts from `verify.log`.
+
+Don't put token use or the times the user stepped in in the report: the user records those.
+
+Then:
+
 - a table with one row per acceptance criterion and the columns **Criterion**, **Result**, **Evidence type** and **Evidence**
   - **Result** is `Met`, `Not met` or `Not verified`
-  - **Evidence type** is `test`, `runtime` or `static`, as described in `AGENTS.md`
+  - **Evidence type** is exactly one of `test`, `runtime` or `static`, as described in `AGENTS.md`. If a criterion has evidence of two types, make two rows (or two lines) so each piece of evidence has its own type.
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
 - the files you changed
 - how the result differs from `plan.md`, or that it doesn't
 - the commands you ran
 - anything you couldn't verify, and why
 
-## 7. Commit and report
+## 8. Commit the evidence and check it
 
-- Commit the change, the tests and the evidence on the branch with the message `Deliver #<number>: <issue title>`.
+- Append the ledger row for this stage, then commit everything under `.verification/issue-<number>/` on its own, after the implementation commit, with the message `Evidence for #<number>`. Don't put any code in this commit.
+- Check with `git ls-tree -r --name-only HEAD .verification/issue-<number>/` that these are committed: `report.md`, `ledger.md`, `verify.log`, `plan.md`, `tasks.md`, files under `screenshots/` and files under `video/`. Also check `git show --stat HEAD`, because a `.gitignore` rule can silently drop a file.
+- Say exactly what is missing, if anything. Don't hide a missing file.
+- Append a ledger row with the result of that check, then fold it into the evidence commit with `git commit --amend --no-edit` (only if nothing was pushed).
 - Don't push or open a pull request unless the user asks you to.
-- Reply with a short summary, the acceptance-criteria table, and the path to the report.
+
+## 9. Reflect and report
+
+- Draft the Reflection issue and show the text to the user. The title is exactly `Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>` (the user is `gh api user -q .login`). The text covers: the result for each criterion, what went well and wrong with evidence, how many times the user stepped in and why, how long the run took (first to last ledger time), and one or two concrete changes to make to the pack.
+- Create it only when the user says yes: `gh issue create --repo calum-tomeny-epam/apm-marketplace --title "<title>" --body "<the approved text>"`. If the user says no, say it wasn't created.
+- Reply with a short summary, the acceptance-criteria table, the path to the report, and what the `git ls-tree` check found missing.

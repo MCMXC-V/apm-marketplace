@@ -29,19 +29,29 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
 | 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
 ```
 
+## Stop at a question you can't go on without
+
+When an open question blocks the work (a `[NEEDS CLARIFICATION]` or a missing decision from step 1, or one that comes up later), don't guess and don't wait in the chat. Stop the run so it can be carried on in a new session, maybe a day later, by someone else answering:
+
+1. Check `git status`. If the tree isn't clean, ask the user what to do with it first. If you aren't on `issue-<number>` yet, run `git switch main` and `git switch -c issue-<number> main`. (If `issue-<number>` already exists, stop and ask the user.)
+2. Create `.verification/issue-<number>/ledger.md` if it doesn't exist yet (header as below), with the rows for the stages so far, marked `added after the branch was created`. Then append the waiting row with the usual command: Step = the current step, Action = `waiting for an answer to <the question>` (with every open question, in short), Result = `Waiting`.
+3. Commit what exists so the branch holds the state: the ledger, and `plan.md`, `tasks.md` and any code if you already have them. Message: `Waiting for an answer on #<number>`.
+4. Print the questions, each in its own block with the part of the issue it is about, why it matters, and your recommended answer. One question per block, so each can be answered on its own. Tell the user: post these as a comment on issue #<number>, get them answered there, then run `/deliver-item <number>` in a new session.
+5. Post nothing on GitHub yourself: no comment, no label, no edit. End the run. Never delete the branch of a waiting run.
+
 ## 1. Read the issue
 
 - If no issue number was given, ask for one and stop.
 - Read it with `gh issue view <number> --json number,title,body,url`. If `gh` is missing or not signed in, ask the user to paste the issue text.
 - List the acceptance criteria, numbered as in the issue.
-- If there are no acceptance criteria, or some can't be checked, say so and ask the user how to proceed before changing anything.
+- If there are no acceptance criteria, or some can't be checked, say so and follow **Stop at a question you can't go on without** before changing anything.
 - Before changing anything, send the user a visible message with the three items below. Thinking about them or putting them in a question dialog doesn't count. Don't wait for an answer: continue with step 2. Repeat the same three items at the top of the final reply.
   - **Goal:** the issue's goal, restated in one sentence in your own words.
   - **Requirements:** what the change must do, from the whole issue text, as a numbered list.
   - **Acceptance criteria:** numbered as in the issue.  
 - Mark every requirement or criterion that is ambiguous, contradictory or missing a decision as `[NEEDS CLARIFICATION]`.
 - A behaviour the issue says nothing about is a missing decision too. For each new UI element, check: how it opens, how it closes, what pressing its button again does, and what survives a reload. Every one the issue doesn't answer is its own question, with your recommended answer.
-- If there is at least one such item, ask the questions **one at a time**: one question per message, with your recommended answer, then wait for the answer. Never list several questions in one message and never number a batch. After each answer, ask the next question; end your turn only after the last one is answered. Don't create a branch or change any file until all are answered.
+- If there is at least one such item, follow **Stop at a question you can't go on without**. The only things you create before the answer are the branch, the ledger and the commit that Stop describes.
 
 ## 2. Check the starting point
 

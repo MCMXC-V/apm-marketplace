@@ -1,12 +1,12 @@
 ---
 name: deliver-item
 description: Deliver a GitHub issue in this repository from start to finish. Reads the issue, implements it with tests, runs the project's verify command, and saves evidence for each acceptance criterion. Use when the user runs /deliver-item <issue-number>.
-argument-hint: <issue-number>
+argument-hint: <issue-number> [go on without an answer]
 ---
 
 # /deliver-item
 
-Issue to deliver: `$ARGUMENTS`
+Issue to deliver: `$ARGUMENTS` (the issue number, and optionally the words "go on without an answer"; the user may also say that in chat).
 
 You are delivering one GitHub issue in the current repository. Work through the steps in order. Be honest: never say something passed unless you saw it pass in this session.
 
@@ -36,20 +36,29 @@ Run `git branch --list issue-<number>`. If the branch exists, read its ledger wi
 - If the last row is `Waiting`, this is a run that stopped for an answer. Carry it on, don't start over:
   1. Check `git status`; if the tree isn't clean, ask the user. Then `git switch issue-<number>`.
   2. Read the ledger, and `plan.md` and `tasks.md` if they exist. Read the issue and its comments with `gh issue view <number> --comments`.
-  3. Find the answer: the comments posted after the waiting commit (its time: `git log -1 --format=%cI -- .verification/issue-<number>/ledger.md`). For who and where, read `gh issue view <number> --json comments` and take the author's login and the comment's URL. If there is no such comment, append a row `Still waiting for an answer to <question>` (Result `Waiting`), commit the ledger with the message `Still waiting for an answer on #<number>`, say so, and end the run. If the comments don't clearly answer the question, ask the user which one does; don't pick.
+  3. Find the answer: the comments posted after the waiting commit (its time: `git log -1 --format=%cI -- .verification/issue-<number>/ledger.md`). For who and where, read `gh issue view <number> --json comments` and take the author's login and the comment's URL. If there is no such comment and the user told you to go on without an answer, follow **Go on without an answer**. Otherwise append a row `Still waiting for an answer to <question>` (Result `Waiting`), commit the ledger with the message `Still waiting for an answer on #<number>`, say so, and end the run. If the comments don't clearly answer the question, ask the user which one does; don't pick.
   4. Append a ledger row: Step = `Resume`, Action = `switched to issue-<number>, read the ledger and the plan, answer by @<login> at <comment URL>`, Result = `Carrying on from <step>`.
   5. Record the answer: in `plan.md` **Decisions** (the answer, `@<login>`, the URL), and in the report's run details (the `Clarification` line). If the answer changes the plan, add it under **Changes to the plan**. Never record it as anything but what that comment says.
   6. Carry on from the last finished step: the last ledger row whose Result isn't `Waiting`. Don't redo finished steps: don't re-run the plan, re-tick tasks or rewrite tests that exist. From step 2 skip only `git switch main` and creating the branch. Everything else in step 2 still happens, in order, before the plan: `setup` if needed and the baseline `verify`, with a `Check the start` ledger row, unless the ledger already has a `Check the start` row that passed. Never skip the baseline `verify` because the branch already exists. If a step was half done, say in a ledger row what you kept and what you redo, and why.
 
 ## Stop at a question you can't go on without
 
-When an open question blocks the work (a `[NEEDS CLARIFICATION]` or a missing decision from step 1, or one that comes up later), don't guess and don't wait in the chat. Stop the run so it can be carried on in a new session, maybe a day later, by someone else answering:
+When an open question blocks the work (a `[NEEDS CLARIFICATION]` or a missing decision from step 1, or one that comes up later), don't guess and don't wait in the chat. Unless the user told you to go on without an answer (see **Go on without an answer**), stop the run so it can be carried on in a new session, maybe a day later, by someone else answering:
 
 1. Check `git status`. If the tree isn't clean, ask the user what to do with it first. If you aren't on `issue-<number>` yet, run `git switch main` and `git switch -c issue-<number> main`. (If `issue-<number>` already exists, stop and ask the user.)
 2. Create `.verification/issue-<number>/ledger.md` if it doesn't exist yet (header as below), with the rows for the stages so far, marked `added after the branch was created`. Then append the waiting row with the usual command: Step = the current step, Action = `waiting for an answer to <the question>` (with every open question, in short), Result = `Waiting`.
 3. Commit what exists so the branch holds the state: the ledger, and `plan.md`, `tasks.md` and any code if you already have them. Message: `Waiting for an answer on #<number>`.
 4. Print the questions, each in its own block with the part of the issue it is about, why it matters, and your recommended answer. One question per block, so each can be answered on its own. Tell the user: post these as a comment on issue #<number>, get them answered there, then run `/deliver-item <number>` in a new session.
 5. Post nothing on GitHub yourself: no comment, no label, no edit. End the run. Never delete the branch of a waiting run.
+
+## Go on without an answer (Assume)
+
+If the user tells you to go on without an answer (in the arguments or in chat), don't stop at an open question and don't wait for one: take your recommended answer and carry on.
+- Use it only when no answer was given in this run. If a resumed run finds a real answer in the comments, use that one instead.
+- For each open question append a ledger row: Step = `Assumed`, Action = the question and the assumption (your recommended answer), Result = `assumption-bound`.
+- In `plan.md` **Decisions**, record each as `assumed by the pack, not answered`. Never present it as the user's choice.
+- In `report.md`, every `Met` whose proof depends on an assumption starts its Evidence with `assumption-bound: <the assumption>`. A criterion depends on an assumption when its test or evidence would change if the answer were different. List the assumptions in the `Clarification` line of the run details too.
+- In a resumed run (a branch with a `Waiting` ledger) with no answer in the comments, do this in place of the `Still waiting` row, and say in the `Resume` row that no answer was found and you are assuming.
 
 ## 1. Read the issue
 
@@ -116,7 +125,7 @@ Only after `verify` has passed, write `.verification/issue-<number>/report.md`. 
 - Repository and branch: `gh repo view --json nameWithOwner -q .nameWithOwner` and `git branch --show-current`.
 - Implementation commit: `git rev-parse --short HEAD`, taken right after step 5.
 - Verify: the command, whether it passed, and the counts from `verify.log`.
-- Clarification: who answered the open question and where (`@<login>`, the comment URL), or `none needed`.
+- Clarification: who answered the open question and where (`@<login>`, the comment URL), or `assumed, not answered: <the assumptions>`, or `none needed`.
 
 Don't put token use or the times the user stepped in in the report: the user records those.
 
@@ -126,6 +135,7 @@ Then:
   - **Result** is `Met`, `Not met` or `Not verified`
   - **Evidence type** is exactly one of `test`, `runtime` or `static`, as described in `AGENTS.md`. If a criterion has evidence of two types, make two rows, one per type: never `test` and a screenshot in the same row.
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
+  - A `Met` that depends on an assumption starts its Evidence with `assumption-bound: <the assumption>`.
 - the files you changed
 - how the result differs from `plan.md`, or that it doesn't
 - the commands you ran

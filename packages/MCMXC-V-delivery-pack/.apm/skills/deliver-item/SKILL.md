@@ -136,6 +136,7 @@ Then:
   - **Evidence type** is exactly one of `test`, `runtime` or `static`, as described in `AGENTS.md`. If a criterion has evidence of two types, make two rows, one per type: never `test` and a screenshot in the same row.
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
   - A `Met` that depends on an assumption starts its Evidence with `assumption-bound: <the assumption>`.
+  - Mark every row that depends on the assumption: also a row that only says "same tests" as another row, and every runtime row (screenshots and videos show the result of the assumption). Don't merge criteria into one row to save space, and never leave a dependent row unmarked.
 - the files you changed
 - how the result differs from `plan.md`, or that it doesn't
 - the commands you ran

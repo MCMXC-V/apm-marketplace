@@ -12,11 +12,12 @@ You are delivering one GitHub issue in the current repository. Work through the 
 
 ## Live ledger (applies to every step)
 
-Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards.
-- When each stage ends (read the issue, check the start, plan, tests first, implement, verify, evidence, commit), append one row: the time (UTC), the step, what you did, and the result.
-- Get the time from the clock at that moment: `date -u +%H:%M`. Never write a time from memory or invent one.
-- Append only (`>>`, or an edit that adds a line). Never delete, reorder or rewrite a row. If a row was wrong, add a new row that corrects it.
-- Create the file in step 2, as soon as the branch exists, with this header. The rows for stages that ended before the branch existed (step 1 and the start of step 2) are added then, with their real times, and their Action says `added after the branch was created`.
+Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A ledger written at the end scores half.
+- Right after each stage ends (read the issue, check the start, plan, tests first, implement, verify, evidence, commit), append one row with its own shell command, before you start the next stage: `echo "| $(date -u +%H:%M) | <step> | <what you did> | <result> |" >> .verification/issue-<number>/ledger.md`. One row, one command, at the moment the stage ends. Don't collect rows and write them together, and don't write the file with an editor or in one go.
+- The time is always the output of `date -u +%H:%M` at that moment. Never write a time from memory, a guess or a placeholder such as `17:1x`.
+- Append only. Never delete, reorder or rewrite a row. If a row was wrong, add a new row that corrects it.
+- Stages that end before the branch exists (step 1 and the start of step 2): run `date -u +%H:%M` when each ends and remember the output. Once the branch exists, create the file with the header below and add those rows with the times you noted. Their Action says `added after the branch was created`. Never use a time you didn't read from the clock; if you didn't note one, write `not recorded`.
+- A row written later than its stage says so in its Action (`added late: ...`).
 
 ```markdown
 # Ledger: issue #<number>
@@ -26,7 +27,6 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards.
 | 14:02 | Check the start | npm run verify | Passed, 38 tests |
 | 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
 ```
-- A row that is written later than its stage says so in its Action (`added late: ...`). Don't write the whole ledger at the end.
 
 ## 1. Read the issue
 

@@ -16,7 +16,7 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
 - Right after each stage ends (read the issue, check the start, plan, tests first, implement, verify, evidence, commit), append one row with its own shell command, before you start the next stage: `echo "| $(date -u +%H:%M) | <step> | <what you did> | <result> |" >> .verification/issue-<number>/ledger.md`. One row, one command, at the moment the stage ends. Don't collect rows and write them together, and don't write the file with an editor or in one go.
 - The time is always the output of `date -u +%H:%M` at that moment. Never write a time from memory, a guess or a placeholder such as `17:1x`.
 - Append only. Never delete, reorder or rewrite a row. If a row was wrong, add a new row that corrects it.
-- Stages that end before the branch exists (step 1 and the start of step 2): run `date -u +%H:%M` when each ends and remember the output. Once the branch exists, create the file with the header below and add those rows with the times you noted. Their Action says `added after the branch was created`. Never use a time you didn't read from the clock; if you didn't note one, write `not recorded`.
+- Stages that end before the branch exists (step 1 and the start of step 2): run `date -u +%H:%M` when each ends and remember the output. Once the branch exists, create the file with the header below and add those rows with the times you noted. Put `added after the branch was created` at the start of their Action column, not in Result. Never use a time you didn't read from the clock; if you didn't note one, write `not recorded`.
 - A row written later than its stage says so in its Action (`added late: ...`).
 - The commit is a stage too, and its row must be in the commit: append the row for it just before you run `git commit` (Action: the commit message; Result: `committing`; the hash isn't known yet). Never skip it because the commit hasn't happened.
 
@@ -65,6 +65,9 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
 
 ## 4. Implement
 
+- **Gate:** don't create or change any file outside `.verification/` until `plan.md` and `tasks.md` exist and the ledger has the Plan row. If you find you already wrote code, stop, say so in the ledger, and don't carry on until the plan exists (never silently reorder the steps).
+- **Tests first:** write the tests, run them, and add a ledger row with how many fail. Only then write the implementation.
+
 - Make the smallest change that meets the acceptance criteria. Follow the existing code style.
 - Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
 - Don't delete, skip or weaken existing tests.
@@ -76,7 +79,7 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
 
 ## 6. Verify
 
-- Run the adapter's `verify` command with its output saved: `<verify> > .verification/issue-<number>/verify.log 2>&1`. Read the result.
+- Run the adapter's `verify` command with its output saved: `<verify> > .verification/issue-<number>/verify.log 2>&1`. Read the result. The ledger row for this stage says passed or failed and the counts (for example `passed, 46 unit and component tests, 8 browser tests`), never "see report".
 - If it fails, fix the problem, commit the fix as a new implementation commit (step 5) and run it again. If it still fails after three attempts, stop and report what is failing.
 - Then capture the runtime evidence `AGENTS.md` describes.
 - Print how many tokens were spent during the verification step.
@@ -98,7 +101,7 @@ Then:
 
 - a table with one row per acceptance criterion and the columns **Criterion**, **Result**, **Evidence type** and **Evidence**
   - **Result** is `Met`, `Not met` or `Not verified`
-  - **Evidence type** is exactly one of `test`, `runtime` or `static`, as described in `AGENTS.md`. If a criterion has evidence of two types, make two rows (or two lines) so each piece of evidence has its own type.
+  - **Evidence type** is exactly one of `test`, `runtime` or `static`, as described in `AGENTS.md`. If a criterion has evidence of two types, make two rows, one per type: never `test` and a screenshot in the same row.
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
 - the files you changed
 - how the result differs from `plan.md`, or that it doesn't
@@ -109,7 +112,7 @@ Then:
 
 - Append the ledger row for this stage, then commit everything under `.verification/issue-<number>/` on its own, after the implementation commit, with the message `Evidence for #<number>`. Don't put any code in this commit.
 - Check with `git ls-tree -r --name-only HEAD .verification/issue-<number>/` that these are committed: `report.md`, `ledger.md`, `verify.log`, `plan.md`, `tasks.md`, files under `screenshots/` and files under `video/`. Also check `git show --stat HEAD`, because a `.gitignore` rule can silently drop a file.
-- Say exactly what is missing, if anything. Don't hide a missing file.
+- Say exactly what is missing, if anything, from the list above, and write `missing: none` if nothing is. A file that isn't on the list (such as `transcript.md`) is neither required nor missing. Don't hide a missing file.
 - Append a ledger row with the result of that check, then fold it into the evidence commit with `git commit --amend --no-edit` (only if nothing was pushed).
 - Don't push or open a pull request unless the user asks you to.
 

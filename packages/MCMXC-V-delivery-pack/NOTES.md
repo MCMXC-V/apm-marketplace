@@ -75,3 +75,59 @@ Also added in 0.1.9, for the smaller differences: an e2e test for everything the
 Tokens are summed from the session logs up to delivery, not read from `/usage`. Wall clock includes waiting for my answers, so the two times don't compare.
 
 
+## 2A. My spec
+
+- Spec: [MCMXC-V/island-hopper#3](https://github.com/MCMXC-V/island-hopper/issues/3), Show total travel time of the route in My Trip
+- The grill's best question, and what it changed:
+  > Today the `role="status"` live region holds one message, set by each action (for example "Added Paphos to My Trip." or "Moved Paphos to stop 1 of 3."). The spec says a change to the total is announced there, but not how that fits with those existing messages. This matters because the region can only announce one thing at a time, and a test needs to know the exact text.
+  >
+  > How should the announcement work?
+
+  What it changed: I chose to append the total to the action's own message. FR-5 now says that, and AC-8 now says the live region text contains the new total after the action's message. It also led to a second question, which made FR-5 and AC-8 say that an unchanged total (first stop added, swap of two stops, reset) is left out of the message. The last change was a new proof note: AC-8's proof must show the status region text.
+- What I fixed in `/grill-spec` after the first try:
+  > Questions that changed nothing: none. All 4 changed the spec.
+  > Two things to check:
+  >
+  > - Under Q2, I wrote the second half of AC-8 ("given the total does not change, the message contains no total") as the direct consequence of your answer. I also treated reset as covered by the same rule.
+  > - For Q4, I took your "Show 'approx.' label?" as the open question itself, not as a decision.
+  >
+  > Apply this to issue #3?
+- The criterion that was hardest to make provable, and how I rewrote it:
+
+## 2B. The gap
+
+- What my week 1 run was missing, or had wrong, against the Required table:
+  (`own-pack-run-1`, `.verification/issue-2/`: my fork's postcard issue is #2, not #1)
+  - No `ledger.md` at all (rubric A: 0 of 10).
+  - `report.md` has the issue link but no pack name, pack version or date (2 of 8). It also has a token-use section, which belongs in `NOTES.md`, not the report.
+  - Commit order: one commit (`f55800b`) holds the code, the tests, `report.md` and `verify.log`, so the implementation commit doesn't come before the last change to the evidence (0 of 2).
+  - Criteria table: results and evidence are specific, but evidence types are merged (`test, runtime`, `static, test`), so a row doesn't say which evidence has which type.
+  - `verify.log` and the runtime evidence (screenshots and video, desktop and 320 px, walkthrough committed) are fine; `plan.md` and `tasks.md` are there too.
+- What my pack asked and guessed on its first run of my spec:
+- What happened when it resumed in a new session, and anything it redid or lost:
+
+*(Add a change-log row in section D for each change.)*
+
+## 2C. Runtime evidence
+
+- The example video's length before my fix: · after:
+- What I changed in the recorder:
+- One thing my feature's video showed that the tests didn't, or the other way round:
+
+## 2D. Baseline and ship
+
+Version:
+
+| Tokens (`/usage`, both sessions) | Time | Times I stepped in |
+| --- | --- | --- |
+|  |  |  |
+
+- What did the proof cost, compared with `own-pack-run-1`? Is the gap bigger than the drift between your two week 1 runs?
+- What I changed in my spec after the run, and why:
+
+## 3. The bottle
+
+- The spec on my board: *(link)* · Question asked: · Answered by:
+- What went wrong on a spec my pack wasn't tuned for?
+- What my audit of my spec's delivery found, and the break I tried:
+- What my spec's auditor found in my delivery:

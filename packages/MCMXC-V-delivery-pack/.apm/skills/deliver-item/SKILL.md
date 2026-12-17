@@ -31,7 +31,7 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
 
 ## Resume a waiting run (check this before step 1)
 
-Run `git branch --list issue-<number>`. If the branch exists, read its ledger without switching: `git show issue-<number>:.verification/issue-<number>/ledger.md`.
+Decide by the branch `issue-<number>` only, never by what the current checkout contains: another branch may hold a finished `.verification/issue-<number>/`, which is not a reason to stop or ask. Run `git branch --list issue-<number>`. If it prints nothing, this is a new run: go to step 1 (and step 2 starts from `main`). If the branch exists, read its ledger without switching: `git show issue-<number>:.verification/issue-<number>/ledger.md`.
 - If the branch has no ledger, or the ledger's last row isn't `Waiting`, stop and ask the user. Never overwrite the branch.
 - If the last row is `Waiting`, this is a run that stopped for an answer. Carry it on, don't start over:
   1. Check `git status`; if the tree isn't clean, ask the user. Then `git switch issue-<number>`.
@@ -71,7 +71,7 @@ If the user tells you to go on without an answer (in the arguments or in chat), 
   - **Requirements:** what the change must do, from the whole issue text, as a numbered list.
   - **Acceptance criteria:** numbered as in the issue.  
 - Mark every requirement or criterion that is ambiguous, contradictory or missing a decision as `[NEEDS CLARIFICATION]`.
-- A behaviour the issue says nothing about is a missing decision too. For each new UI element, check: how it opens, how it closes, what pressing its button again does, and what survives a reload. Every one the issue doesn't answer is its own question, with your recommended answer.
+- A behaviour the issue says nothing about is a missing decision too. For each new UI element, check: where it appears in the interface, how it opens, how it closes, what pressing its button again does, and what survives a reload. Every one the issue doesn't answer is its own question, with your recommended answer.
 - If there is at least one such item, follow **Stop at a question you can't go on without**. The only things you create before the answer are the branch, the ledger and the commit that Stop describes.
 
 ## 2. Check the starting point
@@ -101,7 +101,7 @@ If the user tells you to go on without an answer (in the arguments or in chat), 
 
 - Make the smallest change that meets the acceptance criteria. Follow the existing code style.
 - Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
-- Don't delete, skip or weaken existing tests.
+- Don't delete, skip or weaken existing tests. If the spec forces an existing test to change (for example an exact text now has more in it), change it only to be at least as strict, and record it under **Changes to the plan** with the reason.
 
 ## 5. Commit the code and tests
 
@@ -137,6 +137,7 @@ Then:
   - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
   - A `Met` that depends on an assumption starts its Evidence with `assumption-bound: <the assumption>`.
   - Mark every row that depends on the assumption: also a row that only says "same tests" as another row, and every runtime row (screenshots and videos show the result of the assumption). Don't merge criteria into one row to save space, and never leave a dependent row unmarked.
+- for every criterion that has no test, the reason a test can't prove it (in its Evidence)
 - the files you changed
 - how the result differs from `plan.md`, or that it doesn't
 - the commands you ran

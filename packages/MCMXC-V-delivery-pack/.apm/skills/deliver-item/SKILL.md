@@ -29,6 +29,18 @@ Keep `.verification/issue-<number>/ledger.md` as you work, not afterwards. A led
 | 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
 ```
 
+## Resume a waiting run (check this before step 1)
+
+Run `git branch --list issue-<number>`. If the branch exists, read its ledger without switching: `git show issue-<number>:.verification/issue-<number>/ledger.md`.
+- If the branch has no ledger, or the ledger's last row isn't `Waiting`, stop and ask the user. Never overwrite the branch.
+- If the last row is `Waiting`, this is a run that stopped for an answer. Carry it on, don't start over:
+  1. Check `git status`; if the tree isn't clean, ask the user. Then `git switch issue-<number>`.
+  2. Read the ledger, and `plan.md` and `tasks.md` if they exist. Read the issue and its comments with `gh issue view <number> --comments`.
+  3. Find the answer: the comments posted after the waiting commit (its time: `git log -1 --format=%cI -- .verification/issue-<number>/ledger.md`). For who and where, read `gh issue view <number> --json comments` and take the author's login and the comment's URL. If there is no such comment, append a row `Still waiting for an answer to <question>` (Result `Waiting`), commit the ledger with the message `Still waiting for an answer on #<number>`, say so, and end the run. If the comments don't clearly answer the question, ask the user which one does; don't pick.
+  4. Append a ledger row: Step = `Resume`, Action = `switched to issue-<number>, read the ledger and the plan, answer by @<login> at <comment URL>`, Result = `Carrying on from <step>`.
+  5. Record the answer: in `plan.md` **Decisions** (the answer, `@<login>`, the URL), and in the report's run details (the `Clarification` line). If the answer changes the plan, add it under **Changes to the plan**. Never record it as anything but what that comment says.
+  6. Carry on from the last finished step: the last ledger row whose Result isn't `Waiting`. Don't redo finished steps: don't re-run the plan, re-tick tasks or rewrite tests that exist. The branch is already created, so skip the branch switch and creation in step 2. If a step was half done, say in a ledger row what you kept and what you redo, and why.
+
 ## Stop at a question you can't go on without
 
 When an open question blocks the work (a `[NEEDS CLARIFICATION]` or a missing decision from step 1, or one that comes up later), don't guess and don't wait in the chat. Stop the run so it can be carried on in a new session, maybe a day later, by someone else answering:
@@ -57,7 +69,7 @@ When an open question blocks the work (a `[NEEDS CLARIFICATION]` or a missing de
 
 - Run `git status`. If there are uncommitted changes, stop and ask the user what to do with them.
 - Read the project's stack adapter: the `evidence-adapter` block in `AGENTS.md`. Note its `setup` and `verify` commands. If there's no adapter, ask the user which command verifies the project.
-- Always start from `main`, whatever branch is checked out: `git switch main` before running `setup` and `verify`, then create the branch with `git switch -c issue-<number> main`. If `issue-<number>` already exists, stop and ask the user.
+- Always start from `main`, whatever branch is checked out: `git switch main` before running `setup` and `verify`, then create the branch with `git switch -c issue-<number> main`. (A waiting `issue-<number>` is handled by **Resume a waiting run**, before step 1.)
 - Run `setup` if the project isn't set up yet (for example, `node_modules` is missing), then `verify`. If it fails before you have changed anything, stop and report it. Don't fix unrelated problems.
 
 ## 3. Plan
@@ -104,6 +116,7 @@ Only after `verify` has passed, write `.verification/issue-<number>/report.md`. 
 - Repository and branch: `gh repo view --json nameWithOwner -q .nameWithOwner` and `git branch --show-current`.
 - Implementation commit: `git rev-parse --short HEAD`, taken right after step 5.
 - Verify: the command, whether it passed, and the counts from `verify.log`.
+- Clarification: who answered the open question and where (`@<login>`, the comment URL), or `none needed`.
 
 Don't put token use or the times the user stepped in in the report: the user records those.
 

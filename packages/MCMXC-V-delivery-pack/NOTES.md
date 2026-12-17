@@ -104,6 +104,15 @@ Tokens are summed from the session logs up to delivery, not read from `/usage`. 
   - Criteria table: results and evidence are specific, but evidence types are merged (`test, runtime`, `static, test`), so a row doesn't say which evidence has which type.
   - `verify.log` and the runtime evidence (screenshots and video, desktop and 320 px, walkthrough committed) are fine; `plan.md` and `tasks.md` are there too.
 - What my pack asked and guessed on its first run of my spec:
+  (the existing run on `issue-3`, commit `bf120fd`, pack 0.2.0; read from `plan.md` and `report.md`)
+  - **Asked** (3 decisions, each recorded as "User accepted my recommendation"): whether the total gets an "approx." label; where the total sits and whether it shows on an empty trip; the live-region format (action text, a space, `Total travel time: X.`, only when the total changed).
+  - **Guessed:**
+    - Added a small "Approximate driving time" note under the total, outside the figure. My answer didn't cover a new UI element; it is a compromise on the "approx." question.
+    - Changed an existing e2e assertion (`Moved Troodos to stop 2 of 3.`) to include the appended total. AC-8 requires it and the plan says so, but it is an edit of an existing test.
+    - Decided on its own that screenshots and video are produced only "if requested", and labelled every criterion `test`. The default rule asks for test and runtime for anything a person sees.
+  - **Left out:** no ledger, no run details (pack name, version, date), no screenshots or video, one commit for code and evidence, no token use.
+  - Could not check: the session itself, so "asked" comes from the Decisions table, not from the conversation.
+
 - What happened when it resumed in a new session, and anything it redid or lost:
 
 *(Add a change-log row in section D for each change.)*

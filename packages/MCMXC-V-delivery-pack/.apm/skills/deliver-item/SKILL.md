@@ -56,7 +56,8 @@ If the user tells you to go on without an answer (in the arguments or in chat), 
 ## 1. Read the issue
 
 - If no issue number was given, ask for one and stop.
-- Read it with `gh issue view <number> --json number,title,body,url`. If `gh` is missing or not signed in, ask the user to paste the issue text.
+- Read it with `gh issue view <number> --json number,title,body,url,comments`. If `gh` is missing or not signed in, ask the user to paste the issue text and its comments.
+- A comment can already answer an open question, even when the body still shows it as open. Use an answer that clearly settles it: don't stop for that question, and record it as a resumed run does (in `plan.md` **Decisions** and the report's `Clarification` line, with `@<login>` and the comment URL), plus a ledger row naming both. If the comments don't clearly settle it, or contradict each other, it is still open.
 - List the acceptance criteria, numbered as in the issue.
 - If there are no acceptance criteria, or some can't be checked, say so and follow **Stop at a question you can't go on without** before changing anything.
 - Before changing anything, send the user a visible message with the three items below. Thinking about them or putting them in a question dialog doesn't count. Don't wait for an answer: continue with step 2. Repeat the same three items at the top of the final reply.
@@ -65,7 +66,7 @@ If the user tells you to go on without an answer (in the arguments or in chat), 
   - **Acceptance criteria:** numbered as in the issue.  
 - Mark every requirement or criterion that is ambiguous, contradictory or missing a decision as `[NEEDS CLARIFICATION]`.
 - A behaviour the issue says nothing about is a missing decision too. For each new UI element, check: where it appears in the interface, how it opens, how it closes, what pressing its button again does, and what survives a reload. Every one the issue doesn't answer is its own question, with your recommended answer.
-- If there is at least one such item, follow **Stop at a question you can't go on without**. The only things you create before the answer are the branch, the ledger and the commit that Stop describes.
+- If at least one such item is left unanswered by the body and the comments, follow **Stop at a question you can't go on without**. The only things you create before the answer are the branch, the ledger and the commit that Stop describes.
 
 ## 2. Check the starting point
 

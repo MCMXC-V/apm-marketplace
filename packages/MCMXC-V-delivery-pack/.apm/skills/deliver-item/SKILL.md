@@ -80,6 +80,7 @@ If the user tells you to go on without an answer (in the arguments or in chat), 
 - Before writing any code or tests, write `.verification/issue-<number>/plan.md`.
 - Start with a **Decisions** section: each of those questions, the answer, and who decided it. Never record a choice as the user's if you didn't ask.
 - Add a table with one row per acceptance criterion and the columns **Criterion**, **How it's met** (files and approach) and **Proof** (test file, test name and evidence type).
+- Every criterion a person can see gets runtime evidence as well as a test (see **Runtime evidence** in step 6): the plan row says which moment will show it.
 - Every criterion about something the user sees or does gets a browser (e2e) test, besides any unit or component tests. If it has a success and a failure outcome, test both.
 - Give each non-functional requirement (for example, no network requests, no new dependencies) its own row in the table, with its proof.
 - Add a **Not provable by tests** section after the table: what can't be proved by a test and how else it will be checked, or "nothing".
@@ -94,6 +95,7 @@ If the user tells you to go on without an answer (in the arguments or in chat), 
 
 - Make the smallest change that meets the acceptance criteria. Follow the existing code style.
 - Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
+- If the runtime evidence needs a walkthrough or script, write it now, with the tests. It is code: it goes in the implementation commit, never in the evidence commit.
 - Don't delete, skip or weaken existing tests. If the spec forces an existing test to change (for example an exact text now has more in it), change it only to be at least as strict, and record it under **Changes to the plan** with the reason.
 
 ## 5. Commit the code and tests
@@ -105,8 +107,10 @@ If the user tells you to go on without an answer (in the arguments or in chat), 
 
 - Run the adapter's `verify` command with its output saved: `<verify> > .verification/issue-<number>/verify.log 2>&1`. Read the result. The ledger row for this stage says passed or failed and the counts (for example `passed, 46 unit and component tests, 8 browser tests`), never "see report".
 - If it fails, fix the problem, commit the fix as a new implementation commit (step 5) and run it again. If it still fails after three attempts, stop and report what is failing.
-- Then capture the runtime evidence `AGENTS.md` describes.
+- Then capture the runtime evidence (next paragraph).
 - Print how many tokens were spent during the verification step.
+
+**Runtime evidence.** For each criterion a person can see, record runtime evidence the way `AGENTS.md` describes, and cite it as `runtime` in the report. Name each moment after its criterion, show the thing the criterion claims (not a neighbouring screen), and record every size and mode `AGENTS.md` asks for. When you have recorded it, open at least one image per size and check that it shows what its caption says; a video you could not watch goes under **Not verified** ("the video was recorded but not watched"), never under `Met`. Runtime evidence adds to the tests and never replaces them: a row with only runtime evidence says why no test can do the job.
 
 ## 7. Write the evidence
 

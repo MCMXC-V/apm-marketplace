@@ -138,13 +138,14 @@ Tokens are summed from the session logs up to delivery, not read from `/usage`. 
 
 ## 2C. Runtime evidence
 
-- The example video's length before my fix: 1.32 s (desktop) and 1.36 s (320 px) · after: 17.9 s and 17.0 s (measured from the webm headers, no ffmpeg here)
+- The example video's length before my fix: 1.32 s (desktop) and 1.36 s (320 px) · after: 15.4 s and 13.7 s (measured from the webm headers, no ffmpeg here)
 - What I changed in the recorder:
-  - `tests/evidence/fixtures.ts`: `caption()` holds the caption for at least 2.2 s, longer for long text (70 ms per character); `highlight()` waits 0.9 s so the outline is seen before the click; `shot()` holds the moment for 1.8 s after the screenshot.
+  - `tests/evidence/fixtures.ts`: a caption stays at least 2.2 s, longer for long text (70 ms per character); `highlight()` waits 0.9 s so the outline is seen before the click; `shot()` holds the moment for 1.8 s after the screenshot.
   - `playwright.evidence.config.ts`: `slowMo: 500` so every click and key press is paced, and a 180 s test timeout.
-  - Committed to `main` of my fork as `559b9fc` "Pace the evidence videos"; `npm run verify` still passes (39 unit/component and 4 browser tests).
-  - Watched both sizes: the caption is readable in full (on 320 px it wraps to two lines) and the outline matches it. I first ran `verify` right after recording and it wiped `test-results/`, so I recorded again and copied the videos elsewhere to watch them.
-
+  - Committed to `main` of my fork as `559b9fc` "Pace the evidence videos".
+  - A second fix, `35640cd` "Hold evidence captions until the proof is on screen": in the first version `caption()` waited right away, so on 320 px the caption was held while the page still showed the previous place, and only then scrolled to the My Trip panel it described. Now `caption()` doesn't wait; `highlight()` (after it scrolls to the proof) and `shot()` wait until the caption has been on screen long enough. That moved the video from 17.9 s and 17.0 s to 15.4 s and 13.7 s.
+  - `npm run verify` passes after both (39 unit/component and 4 browser tests).
+  - Watched both sizes: the caption is readable in full (on 320 px it wraps to two lines) and, after the second fix, it is on screen together with the map and the numbered stops it names. Two things went wrong on the way and are mine: I ran `verify` right after recording and it wiped `test-results/`, and a video player holding a file made the next recording fail with `EBUSY`.
 - One thing my feature's video showed that the tests didn't, or the other way round:
 
 ## 2D. Baseline and ship

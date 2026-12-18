@@ -158,6 +158,8 @@ Version: 0.2.16, frozen. Branch `issue-3`: `88090dc` (waiting) → `5fec9d7` (co
 
 The baseline run on `issue-3` was against the spec before this block's fix, so its report has no AC-9 row. AC-9 came from that run (FR-7 had no criterion), and the report's `FR-7 320 px` rows cover the same check. I didn't edit the report or rerun, so the baseline stays as the pack left it.
 
+I watched both baseline videos (`a0611ef`, desktop and 320 px): each caption matches what is on screen at that moment. The report lists them as not watched because the pack itself didn't open them.
+
 | Tokens (`/usage`, both sessions) | Time | Times I stepped in |
 | --- | --- | --- |
 | Input 1.5K · Output 26.2K · Cache read 2.58M · Cache write 128.3K, about 2.74M in all, $1.04 (stop: 0.43M; resume: 2.31M, with the Reflection) | API 2.5 min; 7 min on the ledger (10:25–10:32 UTC), including the wait for my answer | 3: the answer comment on the issue, starting the second session, "yes" to the Reflection |

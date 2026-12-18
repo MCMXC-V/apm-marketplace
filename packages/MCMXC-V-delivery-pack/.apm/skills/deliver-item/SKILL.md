@@ -110,7 +110,7 @@ If the user tells you to go on without an answer (in the arguments or in chat), 
 - Then capture the runtime evidence (next paragraph).
 - Print how many tokens were spent during the verification step.
 
-**Runtime evidence.** For each criterion a person can see, record runtime evidence the way `AGENTS.md` describes, and cite it as `runtime` in the report. Name each moment after its criterion, show the thing the criterion claims (not a neighbouring screen), and record every size and mode `AGENTS.md` asks for. When you have recorded it, open at least one image per size and check that it shows what its caption says; a video you could not watch goes under **Not verified** ("the video was recorded but not watched"), never under `Met`. Runtime evidence adds to the tests and never replaces them: a row with only runtime evidence says why no test can do the job.
+**Runtime evidence.** For each criterion a person can see, record runtime evidence the way `AGENTS.md` describes, and cite it as `runtime` in the report. Every `runtime` row cites both the screenshots and the video files that show that criterion, for every size. Name each moment after its criterion, show the thing the criterion claims (not a neighbouring screen), and record every size and mode `AGENTS.md` asks for. When you have recorded it, open at least one image per size and check that it shows what its caption says; a video you could not watch goes under **Not verified** ("the video was recorded but not watched"), never under `Met`. Runtime evidence adds to the tests and never replaces them: a row with only runtime evidence says why no test can do the job.
 
 ## 7. Write the evidence
 

@@ -4,16 +4,18 @@ A deliberately simple `/deliver-item` skill for the Cyprus AI Upskilling Program
 
 ## What it does
 
-`/deliver-item <issue-number>` asks the agent to:
+`/deliver-item <issue-number>` (add `go on without an answer` to assume instead of stopping) asks the agent to:
 
-1. Read the GitHub issue and list its acceptance criteria.
-2. Read the project's stack adapter (`AGENTS.md`), and check that the repository is clean and its verify command passes before changing anything.
-3. Implement the issue on a new branch, with tests.
-4. Run the verify command and save the output.
-5. Write `.verification/issue-<number>/report.md`, with one row per acceptance criterion, its evidence type (test, runtime or static) and the evidence.
-6. Commit everything. It doesn't push.
+1. Read the GitHub issue, list its acceptance criteria and mark what is unclear. At a question it can't go on without, it stops: it commits a ledger row `waiting for an answer to <question>` on branch `issue-<n>` and prints the question. You post it on the issue.
+2. In a new session, `/deliver-item <n>` resumes from that branch: it reads the ledger, the plan and the answer (`gh issue view <n> --comments`), records who answered and where, and carries on.
+3. Check that the repository is clean and the verify command (from `AGENTS.md`) passes before changing anything.
+4. Write `plan.md` and `tasks.md`, then the tests (and watch them fail), then the change.
+5. Commit the code and tests, then run verify (`verify.log`) and capture the runtime evidence.
+6. Write `report.md`: run details (issue, pack name and version, date, branch, implementation commit, verify result, who answered), and one row per criterion with a result, one evidence type and the evidence. A row that rests on an assumption says `assumption-bound`.
+7. Commit the evidence on its own, check it with `git ls-tree` and say what is missing. Keep a live `ledger.md` all along.
+8. Draft the Reflection issue and create it only when you say yes. It never pushes.
 
-All of it is in one file: [`.apm/skills/deliver-item/SKILL.md`](.apm/skills/deliver-item/SKILL.md).
+The rules are in [`.apm/skills/deliver-item/SKILL.md`](.apm/skills/deliver-item/SKILL.md); the layouts are in `report-template.md` and `ledger-template.md` next to it.
 
 ## Install
 
@@ -34,11 +36,8 @@ Then start Claude Code and run `/deliver-item <issue-number>`.
 
 ## Known limits
 
-It's basic on purpose, and it does **not** meet all the [required evidence](../../docs/improving-your-pack.md#required-the-evidence-every-pack-must-leave). It writes `report.md` and `verify.log`, but:
-
-- the report has no run details (commit, pack version, agent, model)
-- there's no ledger, runtime evidence (screenshots and video) or transcript
-- it doesn't check that the evidence was committed
-- it doesn't raise a Reflection issue
-
-Adding those is the first step for your own pack. After that, try the [stretch goals](../../docs/improving-your-pack.md#stretch-goals).
+- Token use and the times you stepped in are not in the report: record them yourself (`NOTES.md`, the Reflection issue).
+- A waiting run lives on a local branch `issue-<n>`: don't delete it, and resume on the same machine. The pack never posts the question for you.
+- It finds an answer only in comments created after the waiting commit; an edited older comment isn't seen.
+- It has not been tested on a run that stops after the plan or after some code.
+- Screen-reader behaviour and other browsers are not verified.

@@ -61,7 +61,8 @@ The basic pack mainly added process discipline: it ran verify on a clean start b
 | 0.2.13 | Moved the ledger and report layouts into `ledger-template.md` and `report-template.md` in the skill's folder; `SKILL.md` keeps the rules and points to them | Nothing breaks: one more run gives the same ledger, report and commits | Run on issue #3 (Stop, then Resume, with the templates): nothing broke. Run details, typed criteria table (separate rows for `test`, `runtime` and `static`), ledger with `Waiting` and `Resume` rows, and `verify.log` were all there; code `a92c579` and `2593967`, evidence `887596d` on its own, `missing: none`. Two notes: it ran the evidence walkthrough before committing and verifying (the code did not change after, so the screenshots are valid), and the first `verify` failed on an existing test it had planned to update but had not |
 | 0.2.14 | Runtime evidence in words for any project: every criterion a person can see gets runtime evidence besides a test, recorded the way `AGENTS.md` describes and cited as `runtime`; a walkthrough is code, written with the tests and committed in the implementation commit; one image per size is checked; a video not watched goes under Not verified | Each visible criterion has a runtime row with screenshots at both sizes and a video, and the commit order holds | Run on issue #3 (Stop, then Resume): worked. Every criterion a person sees has its own `runtime` row, with 20 screenshots at both sizes named after the criterion and a video per size; the walkthrough was written with the tests and is in the implementation commit `a234a91`, evidence `04ff88d` on its own; two images were opened and the videos are under Not verified. The videos are about 60 s long |
 | 0.2.15 | Every `runtime` row cites the video files as well as the screenshots, at every size (also in `report-template.md`) | Block C's "Done when": the video is cited in the criteria table | Run on issue #3: worked. All 9 `runtime` rows cite the screenshots at both sizes and both videos; implementation `02373a7`, evidence `ea156fb` with no code. It did not stop: it read the comments and took the earlier answer, though the skill did not say to and the run before had stopped on the same comments. The videos are cited under `Met` but listed as not watched; the baseline `verify` ran on the new branch, not on `main` |
-| 0.2.16 | A fresh run reads the issue comments too: a comment that clearly answers an open question is used and recorded, and the run doesn't stop for it | Whether a fresh run stopped was left to chance | *(not run yet)* |
+| 0.2.16 | A fresh run reads the issue comments too: a comment that clearly answers an open question is used and recorded, and the run doesn't stop for it | Whether a fresh run stopped was left to chance | Run on issue #3 (frozen baseline, Stop then Resume): worked. It stopped on two questions, resumed from the ledger with the comment answer, and every criterion was Met with test and runtime evidence; Reflection #51; videos not watched |
+| 0.2.17 | `/grill-spec` also asks where a new visible thing appears (and whether it shows when empty), and which criterion checks each non-functional requirement | My pack stopped to ask where the total goes, and FR-7 (320 px) had no criterion; the grill missed both | *(not run yet)* |
 
 ## E. Run it twice
 
@@ -108,7 +109,7 @@ Tokens are summed from the session logs up to delivery, not read from `/usage`. 
   > - For Q4, I took your "Show 'approx.' label?" as the open question itself, not as a decision.
   >
   > Apply this to issue #3?
-- The criterion that was hardest to make provable, and how I rewrote it:
+- The criterion that was hardest to make provable, and how I rewrote it: AC-8, the live region. At first it only said the change is announced, which no test can check exactly, because the region already holds one message per action. After the grill it says the region's text contains the new total after the action's message, and no total when the total does not change, with a proof note that the proof must show the text of the `role="status"` region itself.
 
 ## 2B. The gap
 
@@ -153,20 +154,20 @@ Tokens are summed from the session logs up to delivery, not read from `/usage`. 
 
 ## 2D. Baseline and ship
 
-Version:
+Version: 0.2.16, frozen. Branch `issue-3`: `88090dc` (waiting) → `5fec9d7` (code) → `a0611ef` (evidence), pushed. Reflection: [apm-marketplace#51](https://github.com/calum-tomeny-epam/apm-marketplace/issues/51).
 
 | Tokens (`/usage`, both sessions) | Time | Times I stepped in |
 | --- | --- | --- |
-|  |  |  |
+| Input 1.5K · Output 26.2K · Cache read 2.58M · Cache write 128.3K, about 2.74M in all, $1.04 (stop: 0.43M; resume: 2.31M, with the Reflection) | API 2.5 min; 7 min on the ledger (10:25–10:32 UTC), including the wait for my answer | 3: the answer comment on the issue, starting the second session, "yes" to the Reflection |
 
-- What did the proof cost, compared with `own-pack-run-1`? Is the gap bigger than the drift between your two week 1 runs?
+- What did the proof cost, compared with `own-pack-run-1`? Is the gap bigger than the drift between your two week 1 runs? About 2.74M tokens against 1.12M (2.4 times, +1.6M), and 26.2K output against 19.4K. My two week 1 runs differed by about 0.04M (1.12M and 1.16M), so the gap is far bigger than the drift. It is not all the cost of proof: this is another spec (#3, not #2), two sessions instead of one, the count includes the Reflection, and the week 1 numbers were summed from session logs up to delivery, not read from `/usage`. Time doesn't compare either: both include waiting for my answers.
 - Spec gaps found while closing the gap (my list for this block):
   - The spec doesn't say where the total sits or whether it shows on an empty trip (FR-1 only says "My Trip shows"). The pack asked in some runs and decided alone in others.
   - AC-8 changes the text of the existing status messages, so an existing exact-text e2e assertion (`Moved Troodos to stop 2 of 3.`) must change. The spec doesn't say so.
   - The "approx." question leaves the wording and the position of the label open ("approx. 1 h 50 min" or a note beside it?), and the criteria assert the exact strings.
   - No proof note asks for runtime evidence for the criteria a person sees (AC-1 to AC-6), so the pack decided by itself whether to take screenshots and video.
   - 320 px is a requirement (FR-7) but has no acceptance criterion, so nothing says what its proof must show.
-- What I changed in my spec after the run, and why:
+- What I changed in my spec after the run, and why: FR-1 now says where the total is and that an empty trip shows it (the run stopped to ask); FR-5 says the existing status messages keep their text (an exact-text test had to change); added AC-9 for 320 px (FR-7 had no criterion, and the value wrapped); the [NEEDS CLARIFICATION] stays open but says what the text would be if the answer is yes. Commented the same on issue #3.
 
 ## 3. The bottle
 

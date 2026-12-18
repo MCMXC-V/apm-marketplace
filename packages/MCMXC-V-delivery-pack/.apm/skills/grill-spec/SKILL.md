@@ -47,6 +47,8 @@ Check the spec against each of these, and ask only where it is silent or unclear
 - after a reset, and after a reload;
 - failures (storage unavailable, bad data);
 - criteria that can be read two ways;
+- every new thing the user sees: where exactly it appears, and whether it shows when there is nothing to show;
+- every non-functional requirement (for example a screen width): the criterion that checks it, and what counts as passing;
 - any criterion a check could pass while the feature is broken. Such a criterion needs a proof note saying what the proof must show (for example: the reload itself, in a real browser, because a test of the save function alone can pass while the page never reads the data back). Ask the user what the proof must show; don't write it yourself.
 - Don't name evidence types in the spec: the delivery pack picks them by the default rule.
 
